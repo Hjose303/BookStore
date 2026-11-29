@@ -164,6 +164,9 @@
           <Properties>
             <Property name="text" type="java.lang.String" value="Consultar libros"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnBooksActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="btnJournals">
           <Properties>
@@ -184,11 +187,17 @@
           <Properties>
             <Property name="text" type="java.lang.String" value="Agregar libro"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnAddBookActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="btnAddJournal">
           <Properties>
             <Property name="text" type="java.lang.String" value="Agregar revista"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnAddJournalActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="btnEconomic">
           <Properties>

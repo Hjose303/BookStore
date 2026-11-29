@@ -69,6 +69,7 @@ public class FrmMenu extends javax.swing.JFrame {
         jLabel2.setText("Menú principal:");
 
         btnBooks.setText("Consultar libros");
+        btnBooks.addActionListener(this::btnBooksActionPerformed);
 
         btnJournals.setText("Consultar revistas");
 
@@ -77,8 +78,10 @@ public class FrmMenu extends javax.swing.JFrame {
         btnPurchase.setText("Registrar compra");
 
         btnAddBook.setText("Agregar libro");
+        btnAddBook.addActionListener(this::btnAddBookActionPerformed);
 
         btnAddJournal.setText("Agregar revista");
+        btnAddJournal.addActionListener(this::btnAddJournalActionPerformed);
 
         btnEconomic.setText("Estado económico");
 
@@ -183,6 +186,22 @@ public class FrmMenu extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnBooksActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBooksActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnBooksActionPerformed
+
+    private void btnAddBookActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddBookActionPerformed
+        FrmAddBook frmAddBook = new FrmAddBook();
+        this.setVisible(false);
+        frmAddBook.setVisible(true);
+    }//GEN-LAST:event_btnAddBookActionPerformed
+
+    private void btnAddJournalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddJournalActionPerformed
+        FrmAddJournal frmAddJournal = new FrmAddJournal();
+        this.setVisible(false);
+        frmAddJournal.setVisible(true);
+    }//GEN-LAST:event_btnAddJournalActionPerformed
 
     /**
      * @param args the command line arguments
