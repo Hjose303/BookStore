@@ -1,0 +1,266 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+package "model" {
+  interface ICalculable <<interface>> {
+    + computeTotal() : float
+  }
+
+  interface IReportable <<interface>> {
+    + generateReport(startDate : LocalDate, endDate : LocalDate) : String
+  }
+
+  class Administrator {
+    - idAdmin : int
+    - username : String
+    - password : String
+    + validateCredentials(username : String, password : String) : boolean
+  }
+
+  abstract class Product {
+    # idProduct : int
+    # title : String
+    # price : float
+    # stock : int
+    # state : String
+    # editorial : Editorial
+    + validateStock(quantity : int) : boolean
+    + updateStock(quantity : int) : void
+  }
+
+  class Book {
+    - author : ArrayList<Author>
+    - literaryGenre : LiteraryGenre
+    - educationalLevel : EducationalLevel
+  }
+
+  class Journal {
+    - yearOfPublication : LocalDate
+  }
+
+  class Editorial {
+    - idEditorial : int
+    - nameEditorial : String
+  }
+
+  class Author {
+    - idAuthor : int
+    - name : String
+  }
+
+  class LiteraryGenre {
+    - idLiteraryGenre : int
+    - literaryGenre : String
+  }
+
+  class EducationalLevel {
+    - idLevel : int
+    - nameEducationalLevel : String
+  }
+
+  class Customer {
+    - idCustomer : int
+    - name : String
+    - visitHistory : ArrayList<LocalDate>
+    + addVisitDate(date : LocalDate) : void
+    + getClientFrequency() : String
+    + getVisitHistory() : ArrayList<LocalDate>
+  }
+
+  class Sale {
+    - idSale : int
+    - date : LocalDate
+    - typeSale : String
+    - footerNote : String
+    - customer : Customer
+    - payment : Payment
+    - details : ArrayList<SaleDetail>
+    + addDetail(detail : SaleDetail) : void
+    + computeTotal() : float
+    + getDetails() : ArrayList<SaleDetail>
+    + generateInternalSaleNote() : String
+  }
+
+  class SaleDetail {
+    - idDetail : int
+    - quantityProduct : int
+    - product : Product
+    + validateProduct() : boolean
+    + computeSubtotal(unitPrice : float, quantityProduct : int) : float
+  }
+
+  class Payment {
+    - idPayment : int
+    - amountPayment : float
+    - paymentMethod : PaymentMethod
+    + validatePayment(total : float) : boolean
+    + getPaymentMethod() : PaymentMethod
+  }
+
+  class PaymentMethod {
+    - idPaymentMethod : int
+    - namePaymentMethod : String
+  }
+
+  class Supplier {
+    - idSupplier : int
+    - nameSupplier : String
+  }
+
+  class Purchase {
+    - idPurchase : int
+    - date : LocalDate
+    - supplier : Supplier
+    - details : ArrayList<PurchaseDetail>
+    + addDetailPurchase(detail : PurchaseDetail) : void
+    + computeTotal() : float
+  }
+
+  class PurchaseDetail {
+    - idPurchaseDetail : int
+    - stockPurchase : int
+    - purchasePrice : float
+    - product : Product
+    + computeSubtotal() : float
+  }
+}
+
+package "controller" {
+  class AuthController {
+    - currentAdmin : Administrator
+    + login(username : String, password : String) : boolean
+    + logout() : void
+  }
+
+  class InventoryController {
+    - products : ArrayList<Product>
+    + registerProduct(product : Product) : void
+    + getAllProducts() : ArrayList<Product>
+    + searchProductByTitle(title : String) : ArrayList<Product>
+    + searchBookByAuthor(author : String) : ArrayList<Book>
+    + searchJournalByName(name : String) : ArrayList<Journal>
+  }
+
+  class SaleController {
+    - sales : ArrayList<Sale>
+    - customers : ArrayList<Customer>
+    + registerCustomer(customer : Customer) : void
+    + recordSale(sale : Sale) : boolean
+    + getBestSellers() : ArrayList<Product>
+    + getSalesByPeriod(startDate : LocalDate, endDate : LocalDate) : ArrayList<Sale>
+  }
+
+  class PurchaseController {
+    - purchases : ArrayList<Purchase>
+    - suppliers : ArrayList<Supplier>
+    + registerSupplier(supplier : Supplier) : void
+    + recordPurchase(purchase : Purchase) : boolean
+    + getTotalPurchasesByPeriod(startDate : LocalDate, endDate : LocalDate) : float
+  }
+
+  class FinancialCalculator {
+    + calculateNetProfit(sales : ArrayList<Sale>, purchases : ArrayList<Purchase>) : float
+    + calculateProfitByPeriod(periodType : String, startDate : LocalDate, endDate : LocalDate) : float
+    + calculateInventoryMovements(sales : ArrayList<Sale>, purchases : ArrayList<Purchase>) : int
+  }
+
+  class ReportGenerator {
+    + generateReport(startDate : LocalDate, endDate : LocalDate) : String
+    + generateIncomeAndExpenseReport(sales : ArrayList<Sale>, purchases : ArrayList<Purchase>) : String
+  }
+}
+
+package "view" {
+  class LoginView {
+    - authController : AuthController
+    + displayLogin() : void
+    + showErrorMessage(message : String) : void
+  }
+
+  class MainMenuView {
+    + showMenu() : void
+    + navigateToModule(option : int) : void
+  }
+
+  class InventoryView {
+    - inventoryController : InventoryController
+    + showRegisterProductForm() : void
+    + displayInventory(products : ArrayList<Product>) : void
+    + displaySearchResults(results : ArrayList<Product>) : void
+  }
+
+  class SaleView {
+    - saleController : SaleController
+    + showRecordSaleForm() : void
+    + displayInternalSaleNote(note : String) : void
+  }
+
+  class PurchaseView {
+    - purchaseController : PurchaseController
+    + showRecordPurchaseForm() : void
+  }
+
+  class ReportView {
+    - financialCalculator : FinancialCalculator
+    - reportGenerator : ReportGenerator
+    + showFinancialSummary() : void
+    + displayReport(reportContent : String) : void
+  }
+}
+
+' Herencia
+Product <|-- Book
+Product <|-- Journal
+
+' Interfaces
+ICalculable <|.. Sale
+ICalculable <|.. Purchase
+IReportable <|.. ReportGenerator
+
+' Composición
+Sale "1" *-- "1..*" SaleDetail
+Sale "1" *-- "1" Payment
+Purchase "1" *-- "1..*" PurchaseDetail
+
+' Agregación
+Product "0..*" o-- "1" Editorial
+Book "0..*" o-- "1..*" Author
+Book "0..*" o-- "1" LiteraryGenre
+Book "0..*" o-- "1" EducationalLevel
+
+' Asociaciones en Model
+Sale "0..*" --> "1" Customer
+Payment "0..*" --> "1" PaymentMethod
+SaleDetail "0..*" --> "1" Product
+Purchase "0..*" --> "1" Supplier
+PurchaseDetail "0..*" --> "1" Product
+
+' Asociaciones Controller -> Model
+AuthController --> "0..1" Administrator
+InventoryController o-- "0..*" Product
+SaleController o-- "0..*" Sale
+SaleController o-- "0..*" Customer
+PurchaseController o-- "0..*" Purchase
+PurchaseController o-- "0..*" Supplier
+
+' Asociaciones View -> Controller
+LoginView --> "1" AuthController
+InventoryView --> "1" InventoryController
+SaleView --> "1" SaleController
+PurchaseView --> "1" PurchaseController
+ReportView --> "1" FinancialCalculator
+ReportView --> "1" ReportGenerator
+
+' Dependencias
+InventoryController ..> Book
+InventoryController ..> Journal
+SaleController ..> Product
+FinancialCalculator ..> Sale
+FinancialCalculator ..> Purchase
+FinancialCalculator ..> Product
+ReportGenerator ..> Sale
+ReportGenerator ..> Purchase
+InventoryView ..> Product
+
+@enduml
