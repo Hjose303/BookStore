@@ -112,6 +112,7 @@ public class FrmMenu extends javax.swing.JFrame {
         btnReport.setText("Reporte de compras (CSV)");
 
         btnExit.setText("Salir");
+        btnExit.addActionListener(this::btnExitActionPerformed);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -210,6 +211,10 @@ public class FrmMenu extends javax.swing.JFrame {
     private void btnBooksActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBooksActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_btnBooksActionPerformed
+
+    private void btnExitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExitActionPerformed
+        System.exit(0);
+    }//GEN-LAST:event_btnExitActionPerformed
 
     private void showPanel(JPanel p){                                
         Content.removeAll();
