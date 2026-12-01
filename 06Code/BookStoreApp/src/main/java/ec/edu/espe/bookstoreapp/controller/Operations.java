@@ -442,4 +442,12 @@ public class Operations {
     public static void registerPurchase(Purchase purchase, ArrayList<Purchase> purchases) {
         purchases.add(purchase);
     }
+    
+    public static String encryptPassword(String password) {
+        StringBuilder encrypted = new StringBuilder();
+        for (char character : password.toCharArray()) {
+            encrypted.append((char) (character + 1));
+        }
+        return encrypted.toString();
+    }
 }

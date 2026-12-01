@@ -862,4 +862,15 @@ public class OperationsTest {
 
         assertEquals(9.0f, sale.calculateProfit("MONTHLY"), 0.001f);
     }
+
+    @Test
+    public void encryptPasswordAddsOneToEachCharacter() {
+        assertEquals("bcd", Operations.encryptPassword("abc"));
+        assertEquals("Bcd2", Operations.encryptPassword("Abc1"));
+    }
+
+    @Test
+    public void encryptPasswordKeepsEmptyPasswordEmpty() {
+        assertEquals("", Operations.encryptPassword(""));
+    }
 }

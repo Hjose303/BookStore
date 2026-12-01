@@ -20,6 +20,10 @@ public class BookStoreSplash extends javax.swing.JFrame {
         lblName.setFont(new java.awt.Font("Georgia", java.awt.Font.BOLD, 30));
         lblName.setHorizontalAlignment(SwingConstants.CENTER);
         
+        lblVersion.setHorizontalAlignment(SwingConstants.CENTER);
+        lblCopyright.setHorizontalAlignment(SwingConstants.CENTER);
+        lblTeam.setHorizontalAlignment(SwingConstants.CENTER);
+        
         javax.swing.ImageIcon icon = new javax.swing.ImageIcon(getClass().getResource("/images/logo.PNG"));
         java.awt.Image img = icon.getImage().getScaledInstance(150, 150, java.awt.Image.SCALE_SMOOTH);
         lblLogo.setIcon(new javax.swing.ImageIcon(img));
@@ -48,9 +52,9 @@ public class BookStoreSplash extends javax.swing.JFrame {
 
         jPanel1 = new javax.swing.JPanel();
         lblName = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
-        jLabel4 = new javax.swing.JLabel();
+        lblVersion = new javax.swing.JLabel();
+        lblCopyright = new javax.swing.JLabel();
+        lblTeam = new javax.swing.JLabel();
         lblLogo = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -60,11 +64,11 @@ public class BookStoreSplash extends javax.swing.JFrame {
 
         lblName.setText("Olivo Cultural");
 
-        jLabel2.setText("0.9.1");
+        lblVersion.setText("0.1.7");
 
-        jLabel3.setText("(C) 2026");
+        lblCopyright.setText("(C) 2026");
 
-        jLabel4.setText("404 Founders");
+        lblTeam.setText("404 Founders");
 
         lblLogo.setText("logo");
 
@@ -74,15 +78,14 @@ public class BookStoreSplash extends javax.swing.JFrame {
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGap(0, 330, Short.MAX_VALUE)
             .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addComponent(lblName, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(lblVersion, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 330, Short.MAX_VALUE)
+                .addComponent(lblCopyright, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 330, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createSequentialGroup()
                     .addGap(77, 77, 77)
-                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
-                        .addComponent(jLabel2)
-                        .addComponent(jLabel4)
-                        .addComponent(jLabel3)
-                        .addComponent(lblLogo, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(lblLogo, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addContainerGap(103, Short.MAX_VALUE))
-                .addComponent(lblName, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(lblTeam, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 330, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -94,11 +97,11 @@ public class BookStoreSplash extends javax.swing.JFrame {
                     .addGap(5, 5, 5)
                     .addComponent(lblLogo, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                    .addComponent(jLabel2)
+                    .addComponent(lblVersion)
                     .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                    .addComponent(jLabel3)
+                    .addComponent(lblCopyright)
                     .addGap(12, 12, 12)
-                    .addComponent(jLabel4)
+                    .addComponent(lblTeam)
                     .addContainerGap(27, Short.MAX_VALUE)))
         );
 
@@ -144,11 +147,11 @@ public class BookStoreSplash extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JLabel lblCopyright;
     private javax.swing.JLabel lblLogo;
     private javax.swing.JLabel lblName;
+    private javax.swing.JLabel lblTeam;
+    private javax.swing.JLabel lblVersion;
     // End of variables declaration//GEN-END:variables
 }
