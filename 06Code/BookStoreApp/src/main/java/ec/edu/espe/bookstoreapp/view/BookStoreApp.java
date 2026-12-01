@@ -40,6 +40,8 @@ public class BookStoreApp {
                 new TypeToken<ArrayList<Sale>>() {}
         );
 
+        ec.edu.espe.bookstoreapp.controller.IdManager.repair(inventoryBook, inventoryJournal, customers, sales, purchases);
+
         Scanner input = new Scanner(System.in);
         
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {

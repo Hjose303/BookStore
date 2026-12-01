@@ -1,5 +1,8 @@
 package ec.edu.espe.bookstoreapp.view;
 
+import ec.edu.espe.bookstoreapp.controller.DataStore;
+import ec.edu.espe.bookstoreapp.controller.Operations;
+
 import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
 
@@ -14,6 +17,7 @@ public class PnlBooks extends javax.swing.JPanel {
      */
     public PnlBooks() {
         initComponents();
+        initLogic();
         
         lblBooks.setFont(new java.awt.Font("Georgia", java.awt.Font.BOLD, 20));
         lblBooks.setHorizontalAlignment(SwingConstants.CENTER);
@@ -219,6 +223,67 @@ public class PnlBooks extends javax.swing.JPanel {
         }
     }//GEN-LAST:event_btmCancelActionPerformed
 
+
+
+    // ---- Logic: connects the form with the model/controller classes ----
+    private void initLogic() {
+        btnSearch.addActionListener(e -> search());
+        btnShowAll.addActionListener(e -> {
+            txtTitle.setText("");
+            txtAuthor.setText("");
+            chkOnlyStock.setSelected(false);
+            search();
+        });
+        btmAdd.addActionListener(e -> {
+            java.awt.Window w = javax.swing.SwingUtilities.getWindowAncestor(this);
+            if (w instanceof FrmMenu menu) {
+                menu.showPanel(new PnlAddBook());
+            }
+        });
+        search();
+    }
+
+    private void search() {
+        java.util.ArrayList<ec.edu.espe.bookstoreapp.model.Book> all = DataStore.getBooks();
+        java.util.ArrayList<ec.edu.espe.bookstoreapp.model.Book> result = new java.util.ArrayList<>(all);
+
+        String title = txtTitle.getText().trim();
+        String author = txtAuthor.getText().trim();
+        if (!title.isEmpty()) {
+            result.retainAll(Operations.searchBookByTitle(title, all));
+        }
+        if (!author.isEmpty()) {
+            result.retainAll(Operations.searchBookByAuthor(author, all));
+        }
+        if (chkOnlyStock.isSelected()) {
+            result.removeIf(book -> !book.validateStock());
+        }
+
+        javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) tblBooks.getModel();
+        model.setRowCount(0);
+        for (ec.edu.espe.bookstoreapp.model.Book book : result) {
+            StringBuilder authors = new StringBuilder();
+            if (book.getAuthors() != null) {
+                for (ec.edu.espe.bookstoreapp.model.Author a : book.getAuthors()) {
+                    if (authors.length() > 0) {
+                        authors.append(", ");
+                    }
+                    authors.append(a.getName());
+                }
+            }
+            model.addRow(new Object[]{
+                book.getTitle(),
+                authors.toString(),
+                book.getEditorial() != null ? book.getEditorial().getNameEditorial() : "N/A",
+                book.getPrice(),
+                book.getStock(),
+                book.getLiteraryGenre() != null ? book.getLiteraryGenre().getLiteraryGenre() : "N/A",
+                book.getState(),
+                book.getEducationalLevel() != null ? book.getEducationalLevel().getNameEducationalLevel() : "N/A"
+            });
+        }
+        lblCount.setText("Mostrando " + result.size() + " de " + all.size() + " libros");
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btmAdd;

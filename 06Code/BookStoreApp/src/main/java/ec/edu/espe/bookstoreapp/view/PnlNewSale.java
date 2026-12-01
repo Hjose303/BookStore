@@ -1,5 +1,14 @@
 package ec.edu.espe.bookstoreapp.view;
 
+import ec.edu.espe.bookstoreapp.controller.DataStore;
+import ec.edu.espe.bookstoreapp.controller.Operations;
+import ec.edu.espe.bookstoreapp.exception.EmptyInventoryException;
+import ec.edu.espe.bookstoreapp.exception.InvalidValueException;
+import ec.edu.espe.bookstoreapp.model.Book;
+import ec.edu.espe.bookstoreapp.model.Customer;
+import ec.edu.espe.bookstoreapp.model.InvoiceCsvPersistence;
+import ec.edu.espe.bookstoreapp.model.Journal;
+import ec.edu.espe.bookstoreapp.model.Sale;
 import javax.swing.SwingConstants;
 
 /**
@@ -13,6 +22,7 @@ public class PnlNewSale extends javax.swing.JPanel {
      */
     public PnlNewSale() {
         initComponents();
+        initLogic();
         
         lblSaleData.setFont(new java.awt.Font("Georgia", java.awt.Font.BOLD, 15));
         lblSaleData.setHorizontalAlignment(SwingConstants.CENTER);
@@ -344,6 +354,175 @@ public class PnlNewSale extends javax.swing.JPanel {
         );
     }// </editor-fold>//GEN-END:initComponents
 
+
+
+    // ---- Logic: shopping cart + payment, connected to the model/controller ----
+    private static class CartLine {
+        final Book book;
+        final Journal journal;
+        final int quantity;
+
+        CartLine(Book book, Journal journal, int quantity) {
+            this.book = book;
+            this.journal = journal;
+            this.quantity = quantity;
+        }
+
+        float unitPrice() {
+            return book != null ? book.getPrice() : journal.getPrice();
+        }
+
+        String name() {
+            return book != null ? book.getTitle() : journal.getNameJournal();
+        }
+    }
+
+    private final java.util.ArrayList<CartLine> cart = new java.util.ArrayList<>();
+
+    private void initLogic() {
+        cmbProductType.addActionListener(e -> fillProducts());
+        btmAddToCart.addActionListener(e -> addToCart());
+        jButton1.addActionListener(e -> removeSelected());
+        btmProcess.addActionListener(e -> processSale());
+        spnQuantity.setModel(new javax.swing.SpinnerNumberModel(1, 1, 100000, 1));
+        fillProducts();
+    }
+
+    private boolean isBook() {
+        return cmbProductType.getSelectedIndex() == 0;
+    }
+
+    private void fillProducts() {
+        cmbProduct.removeAllItems();
+        if (isBook()) {
+            for (Book book : DataStore.getBooks()) {
+                cmbProduct.addItem(book.getTitle() + " - $" + book.getPrice() + " (stock " + book.getStock() + ")");
+            }
+        } else {
+            for (Journal journal : DataStore.getJournals()) {
+                cmbProduct.addItem(journal.getNameJournal() + " - $" + journal.getPrice() + " (stock " + journal.getStock() + ")");
+            }
+        }
+    }
+
+    private int inCart(Book book, Journal journal) {
+        int total = 0;
+        for (CartLine line : cart) {
+            if ((book != null && line.book == book) || (journal != null && line.journal == journal)) {
+                total += line.quantity;
+            }
+        }
+        return total;
+    }
+
+    private void addToCart() {
+        try {
+            java.util.List<?> inventory = isBook() ? DataStore.getBooks() : DataStore.getJournals();
+            Operations.requireNonEmptyInventory(inventory, isBook() ? "libros" : "revistas");
+
+            int index = cmbProduct.getSelectedIndex();
+            Operations.requireValidIndex(index, inventory.size(), "producto");
+            int quantity = (Integer) spnQuantity.getValue();
+            Operations.requirePositive(quantity, "cantidad");
+
+            Book book = isBook() ? DataStore.getBooks().get(index) : null;
+            Journal journal = isBook() ? null : DataStore.getJournals().get(index);
+            int stock = book != null ? book.getStock() : journal.getStock();
+            if (inCart(book, journal) + quantity > stock) {
+                throw new InvalidValueException("Stock insuficiente. Disponible: " + stock
+                        + ", ya en el carrito: " + inCart(book, journal) + ".");
+            }
+
+            CartLine line = new CartLine(book, journal, quantity);
+            cart.add(line);
+            ((javax.swing.table.DefaultTableModel) jTable1.getModel()).addRow(new Object[]{
+                isBook() ? "Libro" : "Revista", line.name(), quantity, line.unitPrice(), line.unitPrice() * quantity
+            });
+            refreshTotal();
+        } catch (EmptyInventoryException | InvalidValueException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this, ex.getMessage(), "No se pudo agregar",
+                    javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void removeSelected() {
+        int row = jTable1.getSelectedRow();
+        if (row < 0 || row >= cart.size()) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Seleccione una fila del carrito.");
+            return;
+        }
+        cart.remove(row);
+        ((javax.swing.table.DefaultTableModel) jTable1.getModel()).removeRow(row);
+        refreshTotal();
+    }
+
+    private float cartTotal() {
+        float total = 0;
+        for (CartLine line : cart) {
+            total += line.unitPrice() * line.quantity;
+        }
+        return total;
+    }
+
+    private void refreshTotal() {
+        lblTotal.setText(String.format("$%.2f", cartTotal()));
+    }
+
+    private void processSale() {
+        try {
+            String customerName = txtCustomer.getText().trim();
+            if (customerName.isEmpty()) {
+                throw new InvalidValueException("Ingrese el nombre del cliente.");
+            }
+            if (cart.isEmpty()) {
+                throw new InvalidValueException("El carrito esta vacio.");
+            }
+            float paid = Float.parseFloat(txtPaid.getText().trim());
+            float total = cartTotal();
+            if (paid < total) {
+                throw new InvalidValueException(String.format("El monto abonado ($%.2f) es menor al total ($%.2f).", paid, total));
+            }
+
+            Customer customer = Operations.findOrCreateCustomer(customerName, DataStore.getCustomers());
+            Sale sale = Operations.createSale(customer, String.valueOf(cmbSaleType.getSelectedItem()));
+            for (CartLine line : cart) {
+                boolean added = line.book != null
+                        ? Operations.addBookToSale(sale, line.book, line.quantity)
+                        : Operations.addJournalToSale(sale, line.journal, line.quantity);
+                if (!added) {
+                    throw new InvalidValueException("Stock insuficiente para " + line.name() + ".");
+                }
+            }
+            if (!Operations.registerPayment(sale, String.valueOf(cmbPayment.getSelectedItem()), paid, DataStore.getSales())) {
+                throw new InvalidValueException("No se pudo registrar el pago (stock o monto no validos).");
+            }
+
+            String invoiceInfo = "";
+            try {
+                invoiceInfo = "\nFactura: " + InvoiceCsvPersistence.generateInvoice(sale).toAbsolutePath();
+            } catch (java.io.IOException ex) {
+                invoiceInfo = "\nNo se pudo generar la factura CSV: " + ex.getMessage();
+            }
+            DataStore.save();
+
+            lblChange.setText(String.format("$%.2f", paid - total));
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    String.format("Venta procesada con exito.\nCambio a entregar: $%.2f", paid - total) + invoiceInfo);
+
+            cart.clear();
+            ((javax.swing.table.DefaultTableModel) jTable1.getModel()).setRowCount(0);
+            txtCustomer.setText("");
+            txtPaid.setText("");
+            refreshTotal();
+            fillProducts();
+        } catch (NumberFormatException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this, "El monto abonado debe ser un numero valido.",
+                    "Dato invalido", javax.swing.JOptionPane.ERROR_MESSAGE);
+        } catch (InvalidValueException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this, ex.getMessage(), "No se pudo procesar",
+                    javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btmAddToCart;

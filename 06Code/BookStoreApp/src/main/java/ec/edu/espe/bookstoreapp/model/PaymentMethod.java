@@ -5,7 +5,7 @@ package ec.edu.espe.bookstoreapp.model;
  * @author Dennis Noboa, 404 Founders, @ESPE
  */
 public class PaymentMethod {
-    private int idCurrent;
+    private static int idCurrent;
     private int idPaymentMethod;
     private String namePaymentMethod;
     
@@ -17,15 +17,15 @@ public class PaymentMethod {
     /**
      * @return the idCurrent
      */
-    public int getIdCurrent() {
+    public static int getIdCurrent() {
         return idCurrent;
     }
 
     /**
      * @param idCurrent the idCurrent to set
      */
-    public void setIdCurrent(int idCurrent) {
-        this.idCurrent = idCurrent;
+    public static void setIdCurrent(int idCurrent) {
+        PaymentMethod.idCurrent = idCurrent;
     }
 
     /**
@@ -58,6 +58,6 @@ public class PaymentMethod {
 
     @Override
     public String toString() {
-        return "PaymentMethod{" + "idPaymentMethod=" + idPaymentMethod + ", namePaymentMethod=" + namePaymentMethod + ", namePaymentMethod=" + namePaymentMethod + '}';
+        return "PaymentMethod{" + "idPaymentMethod=" + idPaymentMethod + ", namePaymentMethod=" + namePaymentMethod + '}';
     }
 }

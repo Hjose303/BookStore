@@ -1,5 +1,8 @@
 package ec.edu.espe.bookstoreapp.view;
 
+import ec.edu.espe.bookstoreapp.controller.DataStore;
+import ec.edu.espe.bookstoreapp.controller.Operations;
+
 import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
 
@@ -14,6 +17,7 @@ public class PnlJournals extends javax.swing.JPanel {
      */
     public PnlJournals() {
         initComponents();
+        initLogic();
         
         lblJournals.setFont(new java.awt.Font("Georgia", java.awt.Font.BOLD, 20));
         lblJournals.setHorizontalAlignment(SwingConstants.CENTER);
@@ -192,6 +196,44 @@ public class PnlJournals extends javax.swing.JPanel {
         }
     }//GEN-LAST:event_btmCancelActionPerformed
 
+
+
+    // ---- Logic: connects the form with the model/controller classes ----
+    private void initLogic() {
+        btmShowAll.addActionListener(e -> {
+            txtTitle.setText("");
+            search();
+        });
+        txtTitle.addActionListener(e -> search());
+        btmAddJournal.addActionListener(e -> {
+            java.awt.Window w = javax.swing.SwingUtilities.getWindowAncestor(this);
+            if (w instanceof FrmMenu menu) {
+                menu.showPanel(new PnlAddJournals());
+            }
+        });
+        search();
+    }
+
+    private void search() {
+        java.util.ArrayList<ec.edu.espe.bookstoreapp.model.Journal> all = DataStore.getJournals();
+        String title = txtTitle.getText().trim();
+        java.util.ArrayList<ec.edu.espe.bookstoreapp.model.Journal> result
+                = title.isEmpty() ? new java.util.ArrayList<>(all) : Operations.searchJournalByTitle(title, all);
+
+        javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) tblJournals.getModel();
+        model.setRowCount(0);
+        for (ec.edu.espe.bookstoreapp.model.Journal journal : result) {
+            model.addRow(new Object[]{
+                journal.getNameJournal(),
+                journal.getEditorial() != null ? journal.getEditorial().getNameEditorial() : "N/A",
+                journal.getYearOfPublication() != null ? journal.getYearOfPublication().getYear() : "",
+                journal.getPrice(),
+                journal.getStock(),
+                journal.getState()
+            });
+        }
+        lblCount.setText("Mostrando " + result.size() + " de " + all.size() + " revistas");
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btmAddJournal;

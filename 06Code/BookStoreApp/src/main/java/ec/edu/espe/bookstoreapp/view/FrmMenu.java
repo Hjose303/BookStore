@@ -18,6 +18,7 @@ public class FrmMenu extends javax.swing.JFrame {
      */
     public FrmMenu() {
         initComponents();
+        ec.edu.espe.bookstoreapp.controller.DataStore.load();
         setLocationRelativeTo(null);
         Content.setLayout(new BorderLayout());
         
@@ -254,7 +255,7 @@ public class FrmMenu extends javax.swing.JFrame {
         showPanel(new PnlCustomers());
     }//GEN-LAST:event_btmCustomersActionPerformed
 
-    private void showPanel(JPanel p){                                
+    void showPanel(JPanel p){                                
         Content.removeAll();
         Content.add(p, BorderLayout.CENTER);
         Content.revalidate();

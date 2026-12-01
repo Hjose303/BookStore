@@ -33,98 +33,98 @@
     "title": "Geometria Analitica",
     "authors": [
       {
-        "idAuthor": 0,
+        "idAuthor": 2,
         "name": "Joseph H. Kindle"
       }
     ],
     "editorial": {
-      "idEditorial": 0,
+      "idEditorial": 1,
       "nameEditorial": "Schaum"
     },
     "price": 15.0,
     "stock": 8,
     "state": "Usado",
     "literaryGenre": {
-      "idLiteraryGenre": 0,
+      "idLiteraryGenre": 1,
       "LiteraryGenre": "Matematicas"
     },
     "educationalLevel": {
-      "idLevel": 0,
+      "idLevel": 1,
       "nameEducationalLevel": "Colegial"
     }
   },
   {
-    "idBook": 0,
+    "idBook": 2,
     "title": "Ecuaciones Diferenciales",
     "authors": [
       {
-        "idAuthor": 0,
+        "idAuthor": 3,
         "name": "Joe Fred Garcia Arcos"
       }
     ],
     "editorial": {
-      "idEditorial": 0,
+      "idEditorial": 2,
       "nameEditorial": "NAN"
     },
     "price": 20.0,
     "stock": 0,
     "state": "Usado",
     "literaryGenre": {
-      "idLiteraryGenre": 0,
+      "idLiteraryGenre": 2,
       "LiteraryGenre": "Matematicas"
     },
     "educationalLevel": {
-      "idLevel": 0,
+      "idLevel": 2,
       "nameEducationalLevel": "Universitario"
     }
   },
   {
-    "idBook": 0,
+    "idBook": 3,
     "title": "Don Quijote",
     "authors": [
       {
-        "idAuthor": 0,
+        "idAuthor": 4,
         "name": "Miguel de Servantes"
       }
     ],
     "editorial": {
-      "idEditorial": 0,
+      "idEditorial": 3,
       "nameEditorial": "NAN"
     },
     "price": 20.0,
     "stock": 3,
     "state": "Nuevo",
     "literaryGenre": {
-      "idLiteraryGenre": 0,
+      "idLiteraryGenre": 3,
       "LiteraryGenre": "Aventura "
     },
     "educationalLevel": {
-      "idLevel": 0,
+      "idLevel": 3,
       "nameEducationalLevel": "Colegial"
     }
   },
   {
-    "idBook": 1,
+    "idBook": 4,
     "title": "Vistazo",
     "authors": [
       {
-        "idAuthor": 1,
+        "idAuthor": 5,
         "name": "NAN"
       }
     ],
     "editorial": {
-      "idEditorial": 1,
+      "idEditorial": 4,
       "nameEditorial": "Vistazo"
     },
     "price": 1.0,
     "stock": 60,
     "state": "Usado",
     "literaryGenre": {
-      "idLiteraryGenre": 1,
+      "idLiteraryGenre": 4,
       "LiteraryGenre": "nan"
     },
     "educationalLevel": {
-      "idLevel": 1,
+      "idLevel": 4,
       "nameEducationalLevel": "NAN"
     }
   }

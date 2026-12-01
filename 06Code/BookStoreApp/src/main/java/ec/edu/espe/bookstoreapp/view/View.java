@@ -115,9 +115,9 @@ public class View {
         while (true) {
             System.out.print(prompt);
             try {
-                return LocalDate.parse(input.nextLine());
-            } catch (DateTimeParseException e) {
-                System.out.println("ERROR: ingrese una fecha valida con el formato AAAA-MM-DD.");
+                return Operations.parseDate(input.nextLine());
+            } catch (InvalidValueException e) {
+                System.out.println("ERROR: " + e.getMessage());
             }
         }
     }
@@ -285,13 +285,11 @@ public class View {
                     + " | Stock: " + book.getStock()
             );
         }
-        System.out.print("Numero del libro: ");
-        int pos = Integer.parseInt(input.nextLine());
+        int pos = askInt("Numero del libro: ", 0, inventory.size() - 1, "numero del libro");
 
         if (pos >= 0 && pos < inventory.size()) {
             Book selectedBook = inventory.get(pos);
-            System.out.print("Ingrese la cantidad a vender: ");
-            int qty = Integer.parseInt(input.nextLine());
+            int qty = askPositiveInt("Ingrese la cantidad a vender: ", "cantidad");
 
             if (Operations.addBookToSale(sale, selectedBook, qty)) {
                 System.out.println("Libro agregado a la venta!");
@@ -319,13 +317,11 @@ public class View {
                     + " | Stock: " + journal.getStock()
             );
         }
-        System.out.print("Numero de la revista: ");
-        int pos = Integer.parseInt(input.nextLine());
+        int pos = askInt("Numero de la revista: ", 0, inventory.size() - 1, "numero de la revista");
 
         if (pos >= 0 && pos < inventory.size()) {
             Journal selectedJournal = inventory.get(pos);
-            System.out.print("Ingrese la cantidad a vender: ");
-            int qty = Integer.parseInt(input.nextLine());
+            int qty = askPositiveInt("Ingrese la cantidad a vender: ", "cantidad");
 
             if (Operations.addJournalToSale(sale, selectedJournal, qty)) {            
                 System.out.println("Revista agregada a la venta!");
@@ -474,8 +470,7 @@ public class View {
         while (again.equalsIgnoreCase("s")) {
             System.out.println("1.Comprar Libro");
             System.out.println("2.Comprar Revista");
-            System.out.print("Ingrese una Opcion: ");
-            int type = Integer.parseInt(input.nextLine());          
+            int type = askInt("Ingrese una Opcion: ", 1, 2, "tipo de producto");
 
             if (type == 1) {
                 addBookToPurchase(purchase, books);
@@ -496,47 +491,38 @@ public class View {
                 + purchase.getTotalPurchase());
     }
     
-    private static void addBookToPurchase(Purchase purchase, ArrayList<Book> books){
-        for (int i = 0; i < books.size(); i++){
-            System.out.println(i + "." + books.get(i).getTitle());
-        }
-        System.out.print("Numero del libro: ");
-        int pos = Integer.parseInt(input.nextLine());
-        Book book = books.get(pos);
-
-        System.out.print("Cantidad: ");
-        int quantity = Integer.parseInt(input.nextLine());
-
-        System.out.print("Precio de compra: ");
-        float price = Float.parseFloat(input.nextLine());
-        
-        Operations.addBookToPurchase(purchase, book, quantity, price);
-    }  
-    
-    private static void addJournalToPurchase(Purchase purchase, ArrayList<Journal> journals) {
-        for (int i = 0; i < journals.size(); i++) {
-            System.out.println(
-                    i + ". " + journals.get(i).getNameJournal()
-            );
-        }
-        System.out.print("Numero de la revista: ");
-        int pos = Integer.parseInt(input.nextLine());
-        Journal journal = journals.get(pos);
-
-        System.out.print("Cantidad: ");
-        int quantity = Integer.parseInt(input.nextLine());
-
-        System.out.print("Precio de compra: ");
-        float price = Float.parseFloat(input.nextLine());
-
-        if (quantity <= 0 || price < 0) {
-            System.out.println("Cantidad o precio no valido.");
+    private static void addBookToPurchase(Purchase purchase, ArrayList<Book> books) {
+        try {
+            Operations.requireNonEmptyInventory(books, "libros");
+        } catch (EmptyInventoryException e) {
+            System.out.println("ERROR: " + e.getMessage());
             return;
         }
+        for (int i = 0; i < books.size(); i++) {
+            System.out.println(i + "." + books.get(i).getTitle());
+        }
+        int pos = askInt("Numero del libro: ", 0, books.size() - 1, "numero del libro");
+        int quantity = askPositiveInt("Cantidad: ", "cantidad");
+        float price = askNonNegativeFloat("Precio de compra: ", "precio de compra");
 
-        Operations.addJournalToPurchase(
-                purchase, journals.get(pos), quantity, price
-        );
+        Operations.addBookToPurchase(purchase, books.get(pos), quantity, price);
+    }
+
+    private static void addJournalToPurchase(Purchase purchase, ArrayList<Journal> journals) {
+        try {
+            Operations.requireNonEmptyInventory(journals, "revistas");
+        } catch (EmptyInventoryException e) {
+            System.out.println("ERROR: " + e.getMessage());
+            return;
+        }
+        for (int i = 0; i < journals.size(); i++) {
+            System.out.println(i + ". " + journals.get(i).getNameJournal());
+        }
+        int pos = askInt("Numero de la revista: ", 0, journals.size() - 1, "numero de la revista");
+        int quantity = askPositiveInt("Cantidad: ", "cantidad");
+        float price = askNonNegativeFloat("Precio de compra: ", "precio de compra");
+
+        Operations.addJournalToPurchase(purchase, journals.get(pos), quantity, price);
     }
 
     public static void searchBooks(ArrayList<Book> inventory) {
@@ -594,11 +580,8 @@ public class View {
             ArrayList<Purchase> purchases,
             ArrayList<Sale> sales) {
 
-        System.out.print("Fecha inicio (AAAA-MM-DD): ");
-        LocalDate start = LocalDate.parse(input.nextLine());
-
-        System.out.print("Fecha fin (AAAA-MM-DD): ");
-        LocalDate end = LocalDate.parse(input.nextLine());
+        LocalDate start = askDate("Fecha inicio (AAAA-MM-DD): ");
+        LocalDate end = askDate("Fecha fin (AAAA-MM-DD): ");
 
         if (end.isBefore(start)) {
             System.out.println("La fecha final no puede ser anterior.");

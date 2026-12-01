@@ -1,5 +1,9 @@
 package ec.edu.espe.bookstoreapp.view;
 
+import ec.edu.espe.bookstoreapp.controller.DataStore;
+import ec.edu.espe.bookstoreapp.controller.Operations;
+import ec.edu.espe.bookstoreapp.exception.InvalidValueException;
+
 import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
 
@@ -14,6 +18,7 @@ public class PnlAddJournals extends javax.swing.JPanel {
      */
     public PnlAddJournals() {
         initComponents();
+        initLogic();
         
         lblAddJournal.setFont(new java.awt.Font("Georgia", java.awt.Font.BOLD, 20));
         lblAddJournal.setHorizontalAlignment(SwingConstants.CENTER);
@@ -221,6 +226,47 @@ public class PnlAddJournals extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtNameActionPerformed
 
+
+
+    // ---- Logic: connects the form with the model/controller classes ----
+    private void initLogic() {
+        btmSave.addActionListener(e -> saveJournal());
+    }
+
+    private void saveJournal() {
+        try {
+            String name = txtName.getText().trim();
+            String editorial = txtEditorial.getText().trim();
+            if (name.isEmpty() || editorial.isEmpty()) {
+                throw new InvalidValueException("Nombre y editorial son obligatorios.");
+            }
+            int year = Integer.parseInt(txtYear.getText().trim());
+            Operations.requireInRange(year, 1, java.time.LocalDate.now().getYear() + 1, "anio de publicacion");
+            float price = Float.parseFloat(txtPrice.getText().trim());
+            Operations.requireNonNegative(price, "precio");
+            int stock = Integer.parseInt(txtStock.getText().trim());
+            Operations.requireInRange(stock, 0, 1000000, "stock inicial");
+
+            Operations.addJournal(DataStore.getJournals(), name, editorial,
+                    java.time.LocalDate.of(year, 1, 1), price, stock,
+                    String.valueOf(cmbState.getSelectedItem()));
+            DataStore.save();
+
+            javax.swing.JOptionPane.showMessageDialog(this, "Revista agregada exitosamente al inventario.");
+            txtName.setText("");
+            txtEditorial.setText("");
+            txtPrice.setText("");
+            txtStock.setText("");
+            txtYear.setText("");
+            cmbState.setSelectedIndex(0);
+        } catch (NumberFormatException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Anio, precio y stock deben ser numeros validos.", "Dato invalido", javax.swing.JOptionPane.ERROR_MESSAGE);
+        } catch (InvalidValueException | IllegalArgumentException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    ex.getMessage(), "Dato invalido", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btmCancel;

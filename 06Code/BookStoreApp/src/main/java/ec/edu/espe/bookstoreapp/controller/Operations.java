@@ -48,6 +48,31 @@ public class Operations {
         }
     }
 
+    public static void requireValidIndex(int index, int size, String fieldName) throws InvalidValueException {
+        if (index < 0 || index >= size) {
+            throw new InvalidValueException("El " + fieldName + " seleccionado no existe. Elija un numero entre 0 y "
+                    + (size - 1) + ".");
+        }
+    }
+
+    public static void requireNonEmptyInventory(java.util.List<?> inventory, String productName)
+            throws EmptyInventoryException {
+        if (inventory == null || inventory.isEmpty()) {
+            throw new EmptyInventoryException("No hay " + productName + " registrados en el inventario.");
+        }
+    }
+
+    public static LocalDate parseDate(String text) throws InvalidValueException {
+        if (text == null || text.isBlank()) {
+            throw new InvalidValueException("La fecha es obligatoria (formato AAAA-MM-DD).");
+        }
+        try {
+            return LocalDate.parse(text.trim());
+        } catch (java.time.format.DateTimeParseException e) {
+            throw new InvalidValueException("Fecha no valida. Use el formato AAAA-MM-DD, por ejemplo 2026-12-01.");
+        }
+    }
+
     public static ArrayList<Book> searchBookByTitle(
             String titleQuery, ArrayList<Book> allBooks) {
 
@@ -440,6 +465,21 @@ public class Operations {
     }
 
     public static void registerPurchase(Purchase purchase, ArrayList<Purchase> purchases) {
+        if (purchase == null || purchases == null) {
+            throw new IllegalArgumentException("La compra y el listado de compras no pueden ser null.");
+        }
+        if (purchase.getDetails() != null) {
+            for (PurchaseDetail detail : purchase.getDetails()) {
+                if (detail == null) {
+                    continue;
+                }
+                if (detail.getBook() != null) {
+                    detail.getBook().setStock(detail.getBook().getStock() + detail.getStockPurchase());
+                } else if (detail.getJournal() != null) {
+                    detail.getJournal().setStock(detail.getJournal().getStock() + detail.getStockPurchase());
+                }
+            }
+        }
         purchases.add(purchase);
     }
     

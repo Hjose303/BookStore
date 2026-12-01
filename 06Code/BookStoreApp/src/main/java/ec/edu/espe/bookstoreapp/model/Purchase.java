@@ -17,6 +17,14 @@ public class Purchase {
     private Supplier supplier;
     private ArrayList<PurchaseDetail> details;
 
+    public static int getIdCurrent() {
+        return idCurrent;
+    }
+
+    public static void setIdCurrent(int idCurrent) {
+        Purchase.idCurrent = idCurrent;
+    }
+
     public Purchase(LocalDate date, Supplier supplier) {
         this.idPurchase = idCurrent++;
         this.date = date;

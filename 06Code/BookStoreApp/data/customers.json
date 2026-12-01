@@ -9,7 +9,7 @@
     ]
   },
   {
-    "idCustomer": 0,
+    "idCustomer": 1,
     "name": "",
     "visitHistory": [
       "2026-10-28",
@@ -18,7 +18,7 @@
     ]
   },
   {
-    "idCustomer": 0,
+    "idCustomer": 2,
     "name": "Jose",
     "visitHistory": [
       "2026-10-30"

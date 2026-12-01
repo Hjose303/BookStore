@@ -1,5 +1,9 @@
 package ec.edu.espe.bookstoreapp.view;
 
+import ec.edu.espe.bookstoreapp.controller.DataStore;
+import ec.edu.espe.bookstoreapp.controller.Operations;
+import ec.edu.espe.bookstoreapp.exception.InvalidValueException;
+
 import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
 
@@ -14,6 +18,7 @@ public class PnlAddBook extends javax.swing.JPanel {
      */
     public PnlAddBook() {
         initComponents();
+        initLogic();
         
         lblAddBook.setFont(new java.awt.Font("Georgia", java.awt.Font.BOLD, 20));
         lblAddBook.setHorizontalAlignment(SwingConstants.CENTER);
@@ -236,10 +241,67 @@ public class PnlAddBook extends javax.swing.JPanel {
             txtStock.setText("");
             txtGenre.setText("");
             cmbState.setSelectedIndex(0);
-            cmbLevel.setSelectedItem(0);
+            cmbLevel.setSelectedIndex(0);
         }
     }//GEN-LAST:event_btmCancelActionPerformed
 
+
+
+    // ---- Logic: connects the form with the model/controller classes ----
+    private void initLogic() {
+        btmSave.addActionListener(e -> saveBook());
+    }
+
+    private void saveBook() {
+        try {
+            String title = txtTitle.getText().trim();
+            String editorial = txtEditorial.getText().trim();
+            String genre = txtGenre.getText().trim();
+            if (title.isEmpty() || editorial.isEmpty() || genre.isEmpty()) {
+                throw new InvalidValueException("Titulo, editorial y genero literario son obligatorios.");
+            }
+
+            java.util.ArrayList<String> authors = new java.util.ArrayList<>();
+            for (String name : txtAuthor.getText().split(",")) {
+                if (!name.isBlank()) {
+                    authors.add(name.trim());
+                }
+            }
+            if (authors.isEmpty()) {
+                throw new InvalidValueException("Ingrese al menos un autor (separe varios con comas).");
+            }
+
+            float price = Float.parseFloat(txtPrice.getText().trim());
+            Operations.requireNonNegative(price, "precio");
+            int stock = Integer.parseInt(txtStock.getText().trim());
+            Operations.requireInRange(stock, 0, 1000000, "stock inicial");
+
+            Operations.addBook(DataStore.getBooks(), title, authors, editorial, price, stock,
+                    String.valueOf(cmbState.getSelectedItem()), genre,
+                    String.valueOf(cmbLevel.getSelectedItem()));
+            DataStore.save();
+
+            javax.swing.JOptionPane.showMessageDialog(this, "Libro agregado exitosamente al inventario.");
+            clearFields();
+        } catch (NumberFormatException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Precio y stock deben ser numeros validos.", "Dato invalido", javax.swing.JOptionPane.ERROR_MESSAGE);
+        } catch (InvalidValueException | IllegalArgumentException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    ex.getMessage(), "Dato invalido", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void clearFields() {
+        txtTitle.setText("");
+        txtAuthor.setText("");
+        txtEditorial.setText("");
+        txtPrice.setText("");
+        txtStock.setText("");
+        txtGenre.setText("");
+        cmbState.setSelectedIndex(0);
+        cmbLevel.setSelectedIndex(0);
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btmCancel;
