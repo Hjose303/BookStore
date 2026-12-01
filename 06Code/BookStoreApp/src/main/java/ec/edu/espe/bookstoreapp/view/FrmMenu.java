@@ -115,6 +115,7 @@ public class FrmMenu extends javax.swing.JFrame {
 
         btmPurchase.setText("Registrar compra");
         btmPurchase.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btmPurchase.addActionListener(this::btmPurchaseActionPerformed);
 
         btmAddBook.setText("Agregar libro");
         btmAddBook.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
@@ -126,9 +127,11 @@ public class FrmMenu extends javax.swing.JFrame {
 
         btmEconomic.setText("Estado económico");
         btmEconomic.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btmEconomic.addActionListener(this::btmEconomicActionPerformed);
 
         btmCustomers.setText("Frecuencia de clientes");
         btmCustomers.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btmCustomers.addActionListener(this::btmCustomersActionPerformed);
 
         btmReport.setText("Reporte de compras (CSV)");
         btmReport.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
@@ -238,6 +241,18 @@ public class FrmMenu extends javax.swing.JFrame {
     private void btmNewSaleActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btmNewSaleActionPerformed
         showPanel(new PnlNewSale());
     }//GEN-LAST:event_btmNewSaleActionPerformed
+
+    private void btmPurchaseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btmPurchaseActionPerformed
+        showPanel(new PnlPurchase());
+    }//GEN-LAST:event_btmPurchaseActionPerformed
+
+    private void btmEconomicActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btmEconomicActionPerformed
+        showPanel(new PnlEconomicStatus());
+    }//GEN-LAST:event_btmEconomicActionPerformed
+
+    private void btmCustomersActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btmCustomersActionPerformed
+        showPanel(new PnlCustomers());
+    }//GEN-LAST:event_btmCustomersActionPerformed
 
     private void showPanel(JPanel p){                                
         Content.removeAll();
