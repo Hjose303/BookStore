@@ -3,6 +3,7 @@ package ec.edu.espe.bookstoreapp.view;
 
 import java.awt.BorderLayout;
 import javax.swing.JPanel;
+import javax.swing.SwingConstants;
 
 /**
  *
@@ -21,6 +22,7 @@ public class FrmMenu extends javax.swing.JFrame {
         Content.setLayout(new BorderLayout());
         
         lblName.setFont(new java.awt.Font("Georgia", java.awt.Font.BOLD, 20));
+        lblName.setHorizontalAlignment(SwingConstants.CENTER);
         
         javax.swing.ImageIcon icon = new javax.swing.ImageIcon(getClass().getResource("/images/logo.PNG"));
         java.awt.Image img = icon.getImage().getScaledInstance(86, 64, java.awt.Image.SCALE_SMOOTH);
@@ -46,16 +48,16 @@ public class FrmMenu extends javax.swing.JFrame {
         lbl404FoundersLogo = new javax.swing.JLabel();
         lblBookStoreLogo = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
-        btnBooks = new javax.swing.JButton();
-        btnJournals = new javax.swing.JButton();
-        btnNewSale = new javax.swing.JButton();
-        btnPurchase = new javax.swing.JButton();
-        btnAddBook = new javax.swing.JButton();
-        btnAddJournal = new javax.swing.JButton();
-        btnEconomic = new javax.swing.JButton();
-        btnCustomers = new javax.swing.JButton();
-        btnReport = new javax.swing.JButton();
-        btnExit = new javax.swing.JButton();
+        btmBooks = new javax.swing.JButton();
+        btmJournals = new javax.swing.JButton();
+        btmNewSale = new javax.swing.JButton();
+        btmPurchase = new javax.swing.JButton();
+        btmAddBook = new javax.swing.JButton();
+        btmAddJournal = new javax.swing.JButton();
+        btmEconomic = new javax.swing.JButton();
+        btmCustomers = new javax.swing.JButton();
+        btmReport = new javax.swing.JButton();
+        btmExit = new javax.swing.JButton();
         Content = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -79,9 +81,9 @@ public class FrmMenu extends javax.swing.JFrame {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(33, 33, 33)
                 .addComponent(lbl404FoundersLogo, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(80, 80, 80)
-                .addComponent(lblName)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblName, javax.swing.GroupLayout.DEFAULT_SIZE, 482, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(lblBookStoreLogo, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(69, 69, 69))
         );
@@ -94,44 +96,45 @@ public class FrmMenu extends javax.swing.JFrame {
                     .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                         .addComponent(lblName, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(lbl404FoundersLogo, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap())
+                .addContainerGap(30, Short.MAX_VALUE))
         );
 
         jPanel2.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
-        btnBooks.setText("Consultar libros");
-        btnBooks.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
-        btnBooks.addActionListener(this::btnBooksActionPerformed);
+        btmBooks.setText("Consultar libros");
+        btmBooks.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btmBooks.addActionListener(this::btmBooksActionPerformed);
 
-        btnJournals.setText("Consultar revistas");
-        btnJournals.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btmJournals.setText("Consultar revistas");
+        btmJournals.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btmJournals.addActionListener(this::btmJournalsActionPerformed);
 
-        btnNewSale.setText("Nueva venta");
-        btnNewSale.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btmNewSale.setText("Nueva venta");
+        btmNewSale.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
-        btnPurchase.setText("Registrar compra");
-        btnPurchase.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btmPurchase.setText("Registrar compra");
+        btmPurchase.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
-        btnAddBook.setText("Agregar libro");
-        btnAddBook.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
-        btnAddBook.addActionListener(this::btnAddBookActionPerformed);
+        btmAddBook.setText("Agregar libro");
+        btmAddBook.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btmAddBook.addActionListener(this::btmAddBookActionPerformed);
 
-        btnAddJournal.setText("Agregar revista");
-        btnAddJournal.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
-        btnAddJournal.addActionListener(this::btnAddJournalActionPerformed);
+        btmAddJournal.setText("Agregar revista");
+        btmAddJournal.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btmAddJournal.addActionListener(this::btmAddJournalActionPerformed);
 
-        btnEconomic.setText("Estado económico");
-        btnEconomic.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btmEconomic.setText("Estado económico");
+        btmEconomic.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
-        btnCustomers.setText("Frecuencia de clientes");
-        btnCustomers.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btmCustomers.setText("Frecuencia de clientes");
+        btmCustomers.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
-        btnReport.setText("Reporte de compras (CSV)");
-        btnReport.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btmReport.setText("Reporte de compras (CSV)");
+        btmReport.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
-        btnExit.setText("Salir");
-        btnExit.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
-        btnExit.addActionListener(this::btnExitActionPerformed);
+        btmExit.setText("Salir");
+        btmExit.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btmExit.addActionListener(this::btmExitActionPerformed);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -140,54 +143,45 @@ public class FrmMenu extends javax.swing.JFrame {
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
-                    .addComponent(btnAddJournal)
-                    .addComponent(btnBooks)
-                    .addComponent(btnJournals)
-                    .addComponent(btnNewSale, javax.swing.GroupLayout.PREFERRED_SIZE, 88, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnPurchase)
-                    .addComponent(btnAddBook, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnEconomic)
-                    .addComponent(btnCustomers)
-                    .addComponent(btnReport)
-                    .addComponent(btnExit, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btmReport)
+                    .addComponent(btmExit, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btmCustomers)
+                    .addComponent(btmEconomic)
+                    .addComponent(btmAddJournal)
+                    .addComponent(btmAddBook, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btmPurchase)
+                    .addComponent(btmNewSale, javax.swing.GroupLayout.PREFERRED_SIZE, 88, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btmJournals)
+                    .addComponent(btmBooks))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGap(17, 17, 17)
-                .addComponent(btnBooks)
+                .addComponent(btmBooks)
                 .addGap(26, 26, 26)
-                .addComponent(btnJournals)
+                .addComponent(btmJournals)
                 .addGap(27, 27, 27)
-                .addComponent(btnNewSale)
+                .addComponent(btmNewSale)
                 .addGap(18, 18, 18)
-                .addComponent(btnPurchase)
+                .addComponent(btmPurchase)
                 .addGap(26, 26, 26)
-                .addComponent(btnAddBook)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 34, Short.MAX_VALUE)
-                .addComponent(btnAddJournal)
-                .addGap(18, 18, 18)
-                .addComponent(btnEconomic)
-                .addGap(35, 35, 35)
-                .addComponent(btnCustomers)
+                .addComponent(btmAddBook)
+                .addGap(29, 29, 29)
+                .addComponent(btmAddJournal)
+                .addGap(27, 27, 27)
+                .addComponent(btmEconomic)
+                .addGap(32, 32, 32)
+                .addComponent(btmCustomers)
                 .addGap(26, 26, 26)
-                .addComponent(btnReport)
-                .addGap(18, 18, 18)
-                .addComponent(btnExit)
+                .addComponent(btmReport)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 26, Short.MAX_VALUE)
+                .addComponent(btmExit)
                 .addContainerGap())
         );
 
-        javax.swing.GroupLayout ContentLayout = new javax.swing.GroupLayout(Content);
-        Content.setLayout(ContentLayout);
-        ContentLayout.setHorizontalGroup(
-            ContentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 575, Short.MAX_VALUE)
-        );
-        ContentLayout.setVerticalGroup(
-            ContentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
-        );
+        Content.setLayout(new java.awt.BorderLayout());
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -201,39 +195,44 @@ public class FrmMenu extends javax.swing.JFrame {
                         .addContainerGap())
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(Content, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(Content, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap(19, Short.MAX_VALUE)
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(Content, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addContainerGap())
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(Content, javax.swing.GroupLayout.PREFERRED_SIZE, 464, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap())))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void btnAddJournalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddJournalActionPerformed
+    private void btmAddJournalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btmAddJournalActionPerformed
         showPanel(new PnlAddJournals());
-    }//GEN-LAST:event_btnAddJournalActionPerformed
+    }//GEN-LAST:event_btmAddJournalActionPerformed
 
-    private void btnAddBookActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddBookActionPerformed
+    private void btmAddBookActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btmAddBookActionPerformed
         showPanel(new PnlAddBook());
-    }//GEN-LAST:event_btnAddBookActionPerformed
+    }//GEN-LAST:event_btmAddBookActionPerformed
 
-    private void btnBooksActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBooksActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnBooksActionPerformed
+    private void btmBooksActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btmBooksActionPerformed
+        showPanel(new PnlBooks());
+    }//GEN-LAST:event_btmBooksActionPerformed
 
-    private void btnExitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExitActionPerformed
+    private void btmExitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btmExitActionPerformed
         System.exit(0);
-    }//GEN-LAST:event_btnExitActionPerformed
+    }//GEN-LAST:event_btmExitActionPerformed
+
+    private void btmJournalsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btmJournalsActionPerformed
+        showPanel(new PnlJournals());
+    }//GEN-LAST:event_btmJournalsActionPerformed
 
     private void showPanel(JPanel p){                                
         Content.removeAll();
@@ -269,16 +268,16 @@ public class FrmMenu extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel Content;
-    private javax.swing.JButton btnAddBook;
-    private javax.swing.JButton btnAddJournal;
-    private javax.swing.JButton btnBooks;
-    private javax.swing.JButton btnCustomers;
-    private javax.swing.JButton btnEconomic;
-    private javax.swing.JButton btnExit;
-    private javax.swing.JButton btnJournals;
-    private javax.swing.JButton btnNewSale;
-    private javax.swing.JButton btnPurchase;
-    private javax.swing.JButton btnReport;
+    private javax.swing.JButton btmAddBook;
+    private javax.swing.JButton btmAddJournal;
+    private javax.swing.JButton btmBooks;
+    private javax.swing.JButton btmCustomers;
+    private javax.swing.JButton btmEconomic;
+    private javax.swing.JButton btmExit;
+    private javax.swing.JButton btmJournals;
+    private javax.swing.JButton btmNewSale;
+    private javax.swing.JButton btmPurchase;
+    private javax.swing.JButton btmReport;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPopupMenu jPopupMenu1;

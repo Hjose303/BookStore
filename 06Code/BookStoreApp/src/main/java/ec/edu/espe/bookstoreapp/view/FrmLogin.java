@@ -1,6 +1,8 @@
 
 package ec.edu.espe.bookstoreapp.view;
 
+import javax.swing.SwingConstants;
+
 /**
  *
  * @author Dennis Noboa, 404 Founders, @ESPE
@@ -17,6 +19,7 @@ public class FrmLogin extends javax.swing.JFrame {
         setLocationRelativeTo(null);
         
         lblRegister.setFont(new java.awt.Font("Georgia", java.awt.Font.BOLD, 20));
+        lblRegister.setHorizontalAlignment(SwingConstants.CENTER);
     }
 
     /**
@@ -49,10 +52,7 @@ public class FrmLogin extends javax.swing.JFrame {
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(lblRegister, javax.swing.GroupLayout.PREFERRED_SIZE, 227, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(54, 54, 54))
+            .addComponent(lblRegister, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
