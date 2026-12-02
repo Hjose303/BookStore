@@ -9,34 +9,39 @@ import java.nio.file.StandardOpenOption;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
+import org.apache.commons.csv.CSVFormat;
+import org.apache.commons.csv.CSVPrinter;
+import org.apache.commons.csv.QuoteMode;
 
 /**
+ * Generación de facturas en CSV usando Apache Commons CSV.
  *
  * @author Nestor Olivo, Found ERROR 404, @ESPE
  */
 public class InvoiceCsvPersistence {
 
-    private static final Path INVOICE_DIRECTORY =
-            Path.of("invoices");
+    private static final Path INVOICE_DIRECTORY = Path.of("invoices");
 
-    private static final DateTimeFormatter FILE_FORMAT =
-            DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss_SSS");
+    private static final DateTimeFormatter FILE_FORMAT = DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss_SSS");
+
+    private static final CSVFormat EXCEL_SEMICOLON_FORMAT = CSVFormat.DEFAULT.builder()
+            .setDelimiter(';')
+            .setQuote('"')
+            .setQuoteMode(QuoteMode.ALL_NON_NULL)
+            .setRecordSeparator("\r\n")
+            .build();
 
     public static Path generateInvoice(Sale sale) throws IOException {
-
         if (sale == null) {
-            throw new IllegalArgumentException(
-                    "La venta no puede ser null.");
+            throw new IllegalArgumentException("La venta no puede ser null.");
         }
 
         if (sale.getDetails() == null || sale.getDetails().isEmpty()) {
-            throw new IllegalArgumentException(
-                    "No se puede generar una factura sin productos.");
+            throw new IllegalArgumentException("No se puede generar una factura sin productos.");
         }
 
         if (sale.getPayment() == null) {
-            throw new IllegalArgumentException(
-                    "La venta todavía no tiene un pago registrado.");
+            throw new IllegalArgumentException("La venta todavía no tiene un pago registrado.");
         }
 
         Files.createDirectories(INVOICE_DIRECTORY);
@@ -54,113 +59,74 @@ public class InvoiceCsvPersistence {
                 StandardOpenOption.CREATE_NEW,
                 StandardOpenOption.WRITE)) {
 
-            // BOM para mejorar la compatibilidad con Excel y tildes.
             writer.write('\uFEFF');
-
-            // LÍNEA CLAVE: Le indica a Excel que las columnas usan punto y coma (;)
             writer.write("sep=;");
             writer.newLine();
 
-            writer.write("LIBRERIA OLIVO CULTURAL");
-            writer.newLine();
+            try (CSVPrinter printer = new CSVPrinter(writer, EXCEL_SEMICOLON_FORMAT)) {
+                printer.printRecord("LIBRERIA OLIVO CULTURAL");
+                printer.printRecord("Numero de venta", sale.getIdSale());
+                printer.printRecord("Fecha", sale.getDate() != null ? sale.getDate().toString() : "");
 
-            writer.write("Numero de venta;" + sale.getIdSale());
-            writer.newLine();
+                String customerName = sale.getCustomer() != null
+                        ? sale.getCustomer().getName()
+                        : "Consumidor Final";
+                printer.printRecord("Cliente", customerName);
+                printer.printRecord("Tipo de venta", sale.getTypeSale());
 
-            writer.write("Fecha;" + sale.getDate());
-            writer.newLine();
+                String paymentMethodName = sale.getPayment().getPaymentMethod() != null
+                        ? sale.getPayment().getPaymentMethod().getNamePaymentMethod()
+                        : "No especificado";
+                printer.printRecord("Metodo de pago", paymentMethodName);
 
-            String customerName = sale.getCustomer() != null
-                    ? sale.getCustomer().getName()
-                    : "Consumidor Final";
+                printer.println();
+                printer.printRecord(
+                        "Tipo de producto",
+                        "Codigo",
+                        "Producto",
+                        "Cantidad",
+                        "Precio unitario",
+                        "Subtotal"
+                );
 
-            writer.write("Cliente;" + csv(customerName));
-            writer.newLine();
+                for (SaleDetail detail : sale.getDetails()) {
+                    if (detail == null || detail.getProduct() == null) {
+                        throw new IllegalArgumentException("Hay un detalle sin producto asociado.");
+                    }
 
-            writer.write("Tipo de venta;" + csv(sale.getTypeSale()));
-            writer.newLine();
+                    Product product = detail.getProduct();
+                    String productType;
+                    if (product instanceof Book) {
+                        productType = "Libro";
+                    } else if (product instanceof Journal) {
+                        productType = "Revista";
+                    } else {
+                        productType = "Producto";
+                    }
 
-            writer.write("Metodo de pago;"
-                    + csv(sale.getPayment().getPaymentMethod()
-                            .getNamePaymentMethod()));
-            writer.newLine();
-
-            writer.newLine();
-
-            writer.write(
-                    "Tipo de producto;Codigo;Producto;"
-                    + "Cantidad;Precio unitario;Subtotal");
-            writer.newLine();
-
-            for (SaleDetail detail : sale.getDetails()) {
-
-                String productType;
-                String productCode;
-                String productName;
-                float unitPrice;
-
-                if (detail.getBook() != null) {
-
-                    Book book = detail.getBook();
-
-                    productType = "Libro";
-                    productCode = String.valueOf(book.getIdBook());
-                    productName = book.getTitle();
-                    unitPrice = book.getPrice();
-
-                } else if (detail.getJournal() != null) {
-
-                    Journal journal = detail.getJournal();
-
-                    productType = "Revista";
-                    productCode = String.valueOf(
-                            journal.getIdJournal());
-                    productName = journal.getNameJournal();
-                    unitPrice = journal.getPrice();
-
-                } else {
-                    throw new IllegalArgumentException(
-                            "Hay un detalle sin producto asociado.");
+                    printer.printRecord(
+                            productType,
+                            product.getIdProduct(),
+                            product.getTitle(),
+                            detail.getQuantityProduct(),
+                            money(product.getPrice()),
+                            money(detail.computeSubtotal())
+                    );
                 }
 
-                writer.write(
-                        csv(productType) + ";"
-                        + csv(productCode) + ";"
-                        + csv(productName) + ";"
-                        + detail.getQuantityProduct() + ";"
-                        + money(unitPrice) + ";"
-                        + money(detail.computeSubtotal()));
+                printer.println();
 
-                writer.newLine();
+                float total = sale.computeTotal();
+                float received = sale.getPayment().getAmountPayment();
+                float change = received - total;
+
+                printer.printRecord("TOTAL DE LA VENTA", "", "", "", "", money(total));
+                printer.printRecord("Monto recibido", money(received));
+                printer.printRecord("Cambio", money(change));
             }
-
-            writer.newLine();
-
-            float total = sale.computeTotal();
-            float received = sale.getPayment().getAmountPayment();
-            float change = received - total;
-
-            writer.write("TOTAL DE LA VENTA;;;;;"
-                    + money(total));
-            writer.newLine();
-
-            writer.write("Monto recibido;" + money(received));
-            writer.newLine();
-
-            writer.write("Cambio;" + money(change));
-            writer.newLine();
-
         }
 
         return file;
-    }
-
-    private static String csv(String value) {
-        if (value == null) {
-            return "\"\"";
-        }
-
-        return "\"" + value.replace("\"", "\"\"") + "\"";
     }
 
     private static String money(float value) {

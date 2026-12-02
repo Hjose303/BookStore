@@ -18,7 +18,7 @@ public class PnlJournals extends javax.swing.JPanel {
     public PnlJournals() {
         initComponents();
         initLogic();
-        
+
         lblJournals.setFont(new java.awt.Font("Georgia", java.awt.Font.BOLD, 20));
         lblJournals.setHorizontalAlignment(SwingConstants.CENTER);
     }
@@ -185,18 +185,16 @@ public class PnlJournals extends javax.swing.JPanel {
 
     private void btmCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btmCancelActionPerformed
         int option = JOptionPane.showConfirmDialog(
-            this, 
-            "Toda la informacion escrita se borrara.\nDesea continuar?", 
-            "Borrar datos", 
-            JOptionPane.YES_NO_OPTION
+                this,
+                "Toda la informacion escrita se borrara.\nDesea continuar?",
+                "Borrar datos",
+                JOptionPane.YES_NO_OPTION
         );
 
         if (option == JOptionPane.YES_OPTION) {
-            txtTitle.setText("");            
+            txtTitle.setText("");
         }
     }//GEN-LAST:event_btmCancelActionPerformed
-
-
 
     // ---- Logic: connects the form with the model/controller classes ----
     private void initLogic() {
@@ -216,15 +214,21 @@ public class PnlJournals extends javax.swing.JPanel {
 
     private void search() {
         java.util.ArrayList<ec.edu.espe.bookstoreapp.model.Journal> all = DataStore.getJournals();
+        java.util.ArrayList<ec.edu.espe.bookstoreapp.model.Journal> safeAll = new java.util.ArrayList<>(all);
+        safeAll.removeIf(java.util.Objects::isNull);
+
         String title = txtTitle.getText().trim();
-        java.util.ArrayList<ec.edu.espe.bookstoreapp.model.Journal> result
-                = title.isEmpty() ? new java.util.ArrayList<>(all) : Operations.searchJournalByTitle(title, all);
+        java.util.ArrayList<ec.edu.espe.bookstoreapp.model.Journal> result = title.isEmpty()
+                ? new java.util.ArrayList<>(safeAll)
+                : Operations.searchJournalByTitle(title, safeAll);
+        result.removeIf(java.util.Objects::isNull);
 
         javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) tblJournals.getModel();
         model.setRowCount(0);
+
         for (ec.edu.espe.bookstoreapp.model.Journal journal : result) {
             model.addRow(new Object[]{
-                journal.getNameJournal(),
+                journal.getTitle(),
                 journal.getEditorial() != null ? journal.getEditorial().getNameEditorial() : "N/A",
                 journal.getYearOfPublication() != null ? journal.getYearOfPublication().getYear() : "",
                 journal.getPrice(),
@@ -232,7 +236,8 @@ public class PnlJournals extends javax.swing.JPanel {
                 journal.getState()
             });
         }
-        lblCount.setText("Mostrando " + result.size() + " de " + all.size() + " revistas");
+
+        lblCount.setText("Mostrando " + result.size() + " de " + safeAll.size() + " revistas");
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
