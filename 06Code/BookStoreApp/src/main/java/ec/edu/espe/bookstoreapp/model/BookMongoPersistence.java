@@ -12,14 +12,10 @@ import org.bson.Document;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Stores books in MongoDB Atlas (database Bookly, collection books).
- * Uses the same connection (and MONGODB_PASSWORD variable) as UserMongoPersistence.
- */
 public class BookMongoPersistence {
 
     private static final String DATABASE = "Bookly";
-    private static final String COLLECTION = "books";
+    private static final String COLLECTION = "Books";
     private static final Gson GSON = new Gson();
 
     public static ArrayList<Book> loadBooks() {
@@ -34,11 +30,7 @@ public class BookMongoPersistence {
             return books;
         }
     }
-
-    /**
-     * Makes the collection match the given list: inserts or updates each book
-     * by idBook and removes the ones that are no longer in the list.
-     */
+    
     public static void saveBooks(List<Book> books) {
         try (MongoClient mongoClient = UserMongoPersistence.connect()) {
             MongoCollection<Document> collection = mongoClient.getDatabase(DATABASE).getCollection(COLLECTION);
@@ -46,9 +38,9 @@ public class BookMongoPersistence {
             List<Integer> ids = new ArrayList<>();
             List<WriteModel<Document>> operations = new ArrayList<>();
             for (Book book : books) {
-                ids.add(book.getIdBook());
+                ids.add(book.getIdProduct());
                 operations.add(new ReplaceOneModel<>(
-                        Filters.eq("idBook", book.getIdBook()),
+                        Filters.eq("idProduct", book.getIdProduct()),
                         Document.parse(GSON.toJson(book)),
                         new ReplaceOptions().upsert(true)));
             }
@@ -56,7 +48,7 @@ public class BookMongoPersistence {
             if (!operations.isEmpty()) {
                 collection.bulkWrite(operations);
             }
-            collection.deleteMany(Filters.nin("idBook", ids));
+            collection.deleteMany(Filters.nin("idProduct", ids));
         }
     }
 }

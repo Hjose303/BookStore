@@ -8,10 +8,6 @@ import org.bson.Document;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 
-/**
- * Stores login users in MongoDB Atlas. The database password is read from the
- * MONGODB_PASSWORD environment variable so it is not written in the source code.
- */
 public class UserMongoPersistence {
 
     private static final String URI = "mongodb+srv://jaolalla_db_user:%s@cluster0.qzrdwnw.mongodb.net/";

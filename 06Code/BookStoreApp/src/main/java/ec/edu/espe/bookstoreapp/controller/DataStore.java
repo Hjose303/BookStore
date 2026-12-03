@@ -31,24 +31,18 @@ public class DataStore {
         if (loaded) {
             return;
         }
-<<<<<<< HEAD
+
         books = BookMongoPersistence.loadBooks();
         if (books.isEmpty()) {
-            // First run with MongoDB: bring the books from the local JSON; save() below uploads them.
-            books = JsonPersistence.loadList("books.json", new TypeToken<ArrayList<Book>>() {});
+            // First run with MongoDB: bring the books from the local JSON; save() uploads them.
+            books = nonNull(JsonPersistence.loadList("books.json", new TypeToken<ArrayList<Book>>() {}));
         }
-        journals = JsonPersistence.loadList("journals.json", new TypeToken<ArrayList<Journal>>() {});
-        customers = JsonPersistence.loadList("customers.json", new TypeToken<ArrayList<Customer>>() {});
-        sales = JsonPersistence.loadList("sales.json", new TypeToken<ArrayList<Sale>>() {});
-        purchases = JsonPersistence.loadList("purchases.json", new TypeToken<ArrayList<Purchase>>() {});
-=======
-        books = nonNull(JsonPersistence.loadList("books.json", new TypeToken<ArrayList<Book>>() {}));
         journals = nonNull(JsonPersistence.loadList("journals.json", new TypeToken<ArrayList<Journal>>() {}));
         customers = nonNull(JsonPersistence.loadList("customers.json", new TypeToken<ArrayList<Customer>>() {}));
         sales = nonNull(JsonPersistence.loadList("sales.json", new TypeToken<ArrayList<Sale>>() {}));
         purchases = nonNull(JsonPersistence.loadList("purchases.json", new TypeToken<ArrayList<Purchase>>() {}));
 
->>>>>>> 45ffcb06dae4d46fa735aa642a6e6cf7b709864c
+
         IdManager.repair(books, journals, customers, sales, purchases);
         loaded = true;
     }
@@ -59,23 +53,15 @@ public class DataStore {
     }
 
     public static synchronized void save() {
-<<<<<<< HEAD
-        BookMongoPersistence.saveBooks(books);
-        JsonPersistence.saveList("journals.json", journals);
-        JsonPersistence.saveList("customers.json", customers);
-        JsonPersistence.saveList("sales.json", sales);
-        JsonPersistence.saveList("purchases.json", purchases);
-=======
         if (!loaded) {
             load();
         }
         IdManager.repair(books, journals, customers, sales, purchases);
-        JsonPersistence.saveList("books.json", nonNull(books));
+        BookMongoPersistence.saveBooks(nonNull(books));
         JsonPersistence.saveList("journals.json", nonNull(journals));
         JsonPersistence.saveList("customers.json", nonNull(customers));
         JsonPersistence.saveList("sales.json", nonNull(sales));
         JsonPersistence.saveList("purchases.json", nonNull(purchases));
->>>>>>> 45ffcb06dae4d46fa735aa642a6e6cf7b709864c
     }
 
     public static synchronized ArrayList<Product> getProducts() {
@@ -110,11 +96,7 @@ public class DataStore {
         load();
         return purchases;
     }
-<<<<<<< HEAD
-=======
-
     private static <T> ArrayList<T> nonNull(ArrayList<T> list) {
         return list == null ? new ArrayList<>() : list;
     }
->>>>>>> 45ffcb06dae4d46fa735aa642a6e6cf7b709864c
 }
