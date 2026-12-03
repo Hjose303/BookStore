@@ -18,7 +18,7 @@ public class UserMongoPersistence {
     private static final String DATABASE = "Bookly";
     private static final String COLLECTION = "Accounts";
 
-    private static MongoClient connect() {
+    static MongoClient connect() {
         String password = System.getenv("MONGODB_PASSWORD");
         if (password == null || password.isBlank()) {
             throw new IllegalStateException("Falta la variable de entorno MONGODB_PASSWORD.");
