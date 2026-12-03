@@ -5,9 +5,13 @@ package ec.edu.espe.bookstoreapp.model;
  * @author Nestor Olivo, 404 Founders, @ESPE
  */
 public class EducationalLevel {
-    private static int idCurrentLevel;
+    private static int idCurrentLevel = 1;
     private int idLevel;
     private String nameEducationalLevel;
+
+    public EducationalLevel() {
+        this.idLevel = idCurrentLevel++;
+    }
 
     public EducationalLevel(String nameEducationalLevel) {
         this.idLevel = idCurrentLevel++;
@@ -40,10 +44,9 @@ public class EducationalLevel {
 
     @Override
     public String toString() {
-        return "EducationalLevel{" 
-                + "idLevel=" + idLevel 
-                + ", nameEducationalLevel=" + nameEducationalLevel 
+        return "EducationalLevel{"
+                + "idLevel=" + idLevel
+                + ", nameEducationalLevel='" + nameEducationalLevel + '\''
                 + '}';
     }
-    
 }

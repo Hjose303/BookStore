@@ -5,13 +5,17 @@ package ec.edu.espe.bookstoreapp.model;
  * @author Nestor Olivo, 404 Founders, @ESPE
  */
 public class Author {
-    private static int idCurrent;
+    private static int idCurrent = 1;
     private int idAuthor;
     private String name;
 
-    public Author(String name) {
-        this.name = name;
+    public Author() {
         this.idAuthor = idCurrent++;
+    }
+
+    public Author(String name) {
+        this.idAuthor = idCurrent++;
+        this.name = name;
     }
 
     public static int getIdCurrent() {
@@ -40,12 +44,9 @@ public class Author {
 
     @Override
     public String toString() {
-        return "Author{" 
-                + "idAuthor=" + idAuthor 
-                + ", name=" + name 
+        return "Author{"
+                + "idAuthor=" + idAuthor
+                + ", name='" + name + '\''
                 + '}';
     }
-    
-    
-    
 }

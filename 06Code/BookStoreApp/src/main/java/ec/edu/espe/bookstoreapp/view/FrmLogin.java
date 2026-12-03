@@ -1,4 +1,3 @@
-
 package ec.edu.espe.bookstoreapp.view;
 
 import ec.edu.espe.bookstoreapp.controller.Operations;
@@ -11,7 +10,7 @@ import javax.swing.SwingConstants;
  * @author Dennis Noboa, 404 Founders, @ESPE
  */
 public class FrmLogin extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmLogin.class.getName());
 
     /**
@@ -19,12 +18,159 @@ public class FrmLogin extends javax.swing.JFrame {
      */
     public FrmLogin() {
         initComponents();
+
+
+        setTitle("BOOKLY - Iniciar sesión");
         setLocationRelativeTo(null);
-        
-        lblRegister.setFont(new java.awt.Font("Georgia", java.awt.Font.BOLD, 20));
+        setResizable(false);
+
+
+        java.awt.Color background = new java.awt.Color(24, 24, 24);
+        java.awt.Color panelColor = new java.awt.Color(36, 36, 36);
+        java.awt.Color white = new java.awt.Color(245, 245, 245);
+        java.awt.Color gray = new java.awt.Color(170, 170, 170);
+        java.awt.Color accent = new java.awt.Color(65, 105, 225);
+
+
+        getContentPane().setBackground(background);
+
+
+        jPanel1.setBackground(background);
+        jPanel1.setBorder(javax.swing.BorderFactory.createEmptyBorder(
+                12, 15, 12, 15
+        ));
+
+        lblRegister.setText("INICIAR SESIÓN");
+        lblRegister.setForeground(white);
+        lblRegister.setFont(new java.awt.Font(
+                "Segoe UI", java.awt.Font.BOLD, 25
+        ));
         lblRegister.setHorizontalAlignment(SwingConstants.CENTER);
-        
-        lblAskCreateAccount.setFont(new java.awt.Font("Dialog", java.awt.Font.ITALIC, 12));
+
+
+        jPanel2.setBackground(panelColor);
+        jPanel2.setBorder(javax.swing.BorderFactory.createEmptyBorder(
+                20, 15, 20, 15
+        ));
+
+
+        jLabel2.setText("Usuario");
+        jLabel3.setText("Contraseña");
+
+        jLabel2.setForeground(white);
+        jLabel3.setForeground(white);
+
+        jLabel2.setFont(new java.awt.Font(
+                "Segoe UI", java.awt.Font.PLAIN, 14
+        ));
+
+        jLabel3.setFont(new java.awt.Font(
+                "Segoe UI", java.awt.Font.PLAIN, 14
+        ));
+
+
+        txtUserName.setFont(new java.awt.Font(
+                "Segoe UI", java.awt.Font.PLAIN, 14
+        ));
+
+        txtUserName.setBackground(new java.awt.Color(50, 50, 50));
+        txtUserName.setForeground(white);
+        txtUserName.setCaretColor(white);
+        txtUserName.setBorder(javax.swing.BorderFactory.createCompoundBorder(
+                javax.swing.BorderFactory.createLineBorder(
+                        new java.awt.Color(75, 75, 75)
+                ),
+                javax.swing.BorderFactory.createEmptyBorder(7, 9, 7, 9)
+        ));
+
+
+        pwdPassword.setFont(new java.awt.Font(
+                "Segoe UI", java.awt.Font.PLAIN, 14
+        ));
+
+        pwdPassword.setBackground(new java.awt.Color(50, 50, 50));
+        pwdPassword.setForeground(white);
+        pwdPassword.setCaretColor(white);
+        pwdPassword.setBorder(javax.swing.BorderFactory.createCompoundBorder(
+                javax.swing.BorderFactory.createLineBorder(
+                        new java.awt.Color(75, 75, 75)
+                ),
+                javax.swing.BorderFactory.createEmptyBorder(7, 9, 7, 9)
+        ));
+
+
+        jPanel3.setBackground(panelColor);
+
+        btmLogin.setText("Iniciar sesión");
+        btmLogin.setFont(new java.awt.Font(
+                "Segoe UI", java.awt.Font.BOLD, 14
+        ));
+
+        btmLogin.setBackground(accent);
+        btmLogin.setForeground(java.awt.Color.WHITE);
+        btmLogin.setFocusPainted(false);
+        btmLogin.setBorder(javax.swing.BorderFactory.createEmptyBorder(
+                10, 25, 10, 25
+        ));
+        btmLogin.setCursor(new java.awt.Cursor(
+                java.awt.Cursor.HAND_CURSOR
+        ));
+
+
+        jPanel4.setBackground(panelColor);
+
+        lblAskCreateAccount.setForeground(gray);
+        lblAskCreateAccount.setFont(new java.awt.Font(
+                "Segoe UI", java.awt.Font.PLAIN, 12
+        ));
+        lblAskCreateAccount.setHorizontalAlignment(SwingConstants.CENTER);
+
+
+        jPanel5.setBackground(panelColor);
+        jPanel5.setBorder(javax.swing.BorderFactory.createEmptyBorder(
+                5, 10, 15, 10
+        ));
+
+        btmCreateAccount.setText("Crear cuenta");
+        btmCreateAccount.setFont(new java.awt.Font(
+                "Segoe UI", java.awt.Font.BOLD, 12
+        ));
+        btmCreateAccount.setBackground(new java.awt.Color(55, 55, 55));
+        btmCreateAccount.setForeground(white);
+        btmCreateAccount.setFocusPainted(false);
+        btmCreateAccount.setBorder(javax.swing.BorderFactory.createEmptyBorder(
+                9, 15, 9, 15
+        ));
+        btmCreateAccount.setCursor(new java.awt.Cursor(
+                java.awt.Cursor.HAND_CURSOR
+        ));
+
+        btmCancel.setText("Cancelar");
+        btmCancel.setFont(new java.awt.Font(
+                "Segoe UI", java.awt.Font.PLAIN, 12
+        ));
+        btmCancel.setBackground(new java.awt.Color(55, 55, 55));
+        btmCancel.setForeground(white);
+        btmCancel.setFocusPainted(false);
+        btmCancel.setBorder(javax.swing.BorderFactory.createEmptyBorder(
+                9, 15, 9, 15
+        ));
+        btmCancel.setCursor(new java.awt.Cursor(
+                java.awt.Cursor.HAND_CURSOR
+        ));
+
+
+        jPanel4.setBorder(javax.swing.BorderFactory.createEmptyBorder(
+                8, 5, 8, 5
+        ));
+
+        jPanel5.setBorder(javax.swing.BorderFactory.createEmptyBorder(
+                8, 10, 12, 10
+        ));
+
+
+        pack();
+        setLocationRelativeTo(null);
     }
 
     /**
@@ -53,8 +199,9 @@ public class FrmLogin extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jPanel1.setBackground(new java.awt.Color(102, 102, 255));
+        jPanel1.setBackground(new java.awt.Color(0, 0, 0));
 
+        lblRegister.setBackground(new java.awt.Color(0, 0, 0));
         lblRegister.setText("INICIAR SESIÓN");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -86,7 +233,7 @@ public class FrmLogin extends javax.swing.JFrame {
                     .addComponent(jLabel2, javax.swing.GroupLayout.Alignment.TRAILING))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(txtUserName, javax.swing.GroupLayout.DEFAULT_SIZE, 160, Short.MAX_VALUE)
+                    .addComponent(txtUserName, javax.swing.GroupLayout.DEFAULT_SIZE, 207, Short.MAX_VALUE)
                     .addComponent(pwdPassword))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
@@ -114,7 +261,7 @@ public class FrmLogin extends javax.swing.JFrame {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
                 .addGap(124, 124, 124)
                 .addComponent(btmLogin)
-                .addContainerGap(166, Short.MAX_VALUE))
+                .addContainerGap(149, Short.MAX_VALUE))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -222,34 +369,10 @@ public class FrmLogin extends javax.swing.JFrame {
     }//GEN-LAST:event_btmLoginActionPerformed
 
     private void btmCreateAccountActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btmCreateAccountActionPerformed
-        FrmCreateAccount frmCreateAccount = new FrmCreateAccount();        
+        FrmCreateAccount frmCreateAccount = new FrmCreateAccount();
         frmCreateAccount.setVisible(true);
     }//GEN-LAST:event_btmCreateAccountActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new FrmLogin().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btmCancel;

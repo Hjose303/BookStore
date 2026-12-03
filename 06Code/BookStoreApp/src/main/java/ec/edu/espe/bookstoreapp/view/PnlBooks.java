@@ -18,7 +18,7 @@ public class PnlBooks extends javax.swing.JPanel {
     public PnlBooks() {
         initComponents();
         initLogic();
-        
+
         lblBooks.setFont(new java.awt.Font("Georgia", java.awt.Font.BOLD, 20));
         lblBooks.setHorizontalAlignment(SwingConstants.CENTER);
     }
@@ -210,20 +210,18 @@ public class PnlBooks extends javax.swing.JPanel {
 
     private void btmCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btmCancelActionPerformed
         int option = JOptionPane.showConfirmDialog(
-            this, 
-            "Toda la informacion escrita se borrara.\nDesea continuar?", 
-            "Borrar datos", 
-            JOptionPane.YES_NO_OPTION
+                this,
+                "Toda la informacion escrita se borrara.\nDesea continuar?",
+                "Borrar datos",
+                JOptionPane.YES_NO_OPTION
         );
 
         if (option == JOptionPane.YES_OPTION) {
-            txtTitle.setText("");            
+            txtTitle.setText("");
             txtAuthor.setText("");
             chkOnlyStock.setSelected(false);
         }
     }//GEN-LAST:event_btmCancelActionPerformed
-
-
 
     // ---- Logic: connects the form with the model/controller classes ----
     private void initLogic() {
@@ -246,9 +244,11 @@ public class PnlBooks extends javax.swing.JPanel {
     private void search() {
         java.util.ArrayList<ec.edu.espe.bookstoreapp.model.Book> all = DataStore.getBooks();
         java.util.ArrayList<ec.edu.espe.bookstoreapp.model.Book> result = new java.util.ArrayList<>(all);
+        result.removeIf(java.util.Objects::isNull);
 
         String title = txtTitle.getText().trim();
         String author = txtAuthor.getText().trim();
+
         if (!title.isEmpty()) {
             result.retainAll(Operations.searchBookByTitle(title, all));
         }
@@ -256,21 +256,25 @@ public class PnlBooks extends javax.swing.JPanel {
             result.retainAll(Operations.searchBookByAuthor(author, all));
         }
         if (chkOnlyStock.isSelected()) {
-            result.removeIf(book -> !book.validateStock());
+            result.removeIf(book -> book.getStock() <= 0);
         }
 
         javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) tblBooks.getModel();
         model.setRowCount(0);
+
         for (ec.edu.espe.bookstoreapp.model.Book book : result) {
             StringBuilder authors = new StringBuilder();
-            if (book.getAuthors() != null) {
-                for (ec.edu.espe.bookstoreapp.model.Author a : book.getAuthors()) {
-                    if (authors.length() > 0) {
-                        authors.append(", ");
+            if (book.getAuthor() != null) {
+                for (ec.edu.espe.bookstoreapp.model.Author a : book.getAuthor()) {
+                    if (a != null && a.getName() != null && !a.getName().isBlank()) {
+                        if (authors.length() > 0) {
+                            authors.append(", ");
+                        }
+                        authors.append(a.getName().trim());
                     }
-                    authors.append(a.getName());
                 }
             }
+
             model.addRow(new Object[]{
                 book.getTitle(),
                 authors.toString(),
@@ -282,6 +286,7 @@ public class PnlBooks extends javax.swing.JPanel {
                 book.getEducationalLevel() != null ? book.getEducationalLevel().getNameEducationalLevel() : "N/A"
             });
         }
+
         lblCount.setText("Mostrando " + result.size() + " de " + all.size() + " libros");
     }
 

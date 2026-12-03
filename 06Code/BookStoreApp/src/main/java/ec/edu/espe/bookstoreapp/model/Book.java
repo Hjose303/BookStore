@@ -1,132 +1,38 @@
 package ec.edu.espe.bookstoreapp.model;
 
 import java.util.ArrayList;
-import java.util.stream.Collectors;
 
 /**
  *
  * @author Nestor Olivo, 404 Founders, @ESPE
  */
-public class Book {
-    private static int idCurrent;
-    private int idBook;
-    private String title;
-    private ArrayList<Author> authors;
-    private Editorial editorial;
-    private float price;
-    private int stock;
-    private String state;
+public class Book extends Product {
+    private ArrayList<Author> author;
     private LiteraryGenre literaryGenre;
     private EducationalLevel educationalLevel;
-    
-    
-    public boolean validateStock() {
-    return stock > 0;
-    }
-    
-    public Book(String title, ArrayList<Author> authors, Editorial editorial, 
-            float price, int stock, String state, LiteraryGenre literaryGenre, 
-            EducationalLevel educationalLevel) {
-        
-        this.idBook = idCurrent++;
-        this.title = title;
-        this.authors = authors;
-        this.editorial = editorial;
-        this.price = price;
-        this.stock = stock;
-        this.state = state;
+
+    public Book(String title, float price, int stock, String state, Editorial editorial,
+            ArrayList<Author> author, LiteraryGenre literaryGenre, EducationalLevel educationalLevel) {
+        super(title, price, stock, state, editorial);
+        this.author = author != null ? author : new ArrayList<>();
         this.literaryGenre = literaryGenre;
         this.educationalLevel = educationalLevel;
-        
-    }
-    
-    @Override
-    public String toString() {
-    String authorNames = "";
-    if (authors != null) {
-        for (int i = 0; i < authors.size(); i++) {
-            authorNames += authors.get(i).getName();
-            if (i < authors.size() - 1) {
-                authorNames += ", ";
-            }
-        }
     }
 
-    return "Book{" + "idBook=" + idBook
-            + ", title=" + title
-            + ", authors=" + authorNames
-            + ", editorial=" + (editorial != null ? editorial.getNameEditorial() : "N/A")
-            + ", price=" + price
-            + ", stock=" + stock
-            + ", state=" + state
-            + ", genre=" + (literaryGenre != null ? literaryGenre.getLiteraryGenre() : "N/A")
-            + ", level=" + (educationalLevel != null ? educationalLevel.getNameEducationalLevel() : "N/A")
-            + '}';
+    public ArrayList<Author> getAuthor() {
+        return author;
     }
 
-    
-    public static int getIdCurrent() {
-        return idCurrent;
-    }
-
-    public static void setIdCurrent(int idCurrent) {
-        Book.idCurrent = idCurrent;
-    }
-    
-    public int getIdBook() {
-        return idBook;
-    }
-
-    public void setIdBook(int idBook) {
-        this.idBook = idBook;
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public void setTitle(String title) {
-        this.title = title;
+    public void setAuthor(ArrayList<Author> author) {
+        this.author = author;
     }
 
     public ArrayList<Author> getAuthors() {
-        return authors;
+        return author;
     }
 
     public void setAuthors(ArrayList<Author> authors) {
-        this.authors = authors;
-    }
-
-    public Editorial getEditorial() {
-        return editorial;
-    }
-
-    public void setEditorial(Editorial editorial) {
-        this.editorial = editorial;
-    }
-
-    public float getPrice() {
-        return price;
-    }
-
-    public void setPrice(float price) {
-        this.price = price;
-    }
-
-    public int getStock() {
-        return stock;
-    }
-
-    public void setStock(int stock) {
-        this.stock = stock;
-    }
-
-    public String getState() {
-        return state;
-    }
-
-    public void setState(String state) {
-        this.state = state;
+        this.author = authors;
     }
 
     public LiteraryGenre getLiteraryGenre() {
@@ -144,5 +50,30 @@ public class Book {
     public void setEducationalLevel(EducationalLevel educationalLevel) {
         this.educationalLevel = educationalLevel;
     }
-    
+
+    @Override
+    public String toString() {
+        StringBuilder authorNames = new StringBuilder();
+        if (author != null) {
+            for (int i = 0; i < author.size(); i++) {
+                Author currentAuthor = author.get(i);
+                authorNames.append(currentAuthor != null ? currentAuthor.getName() : "N/A");
+                if (i < author.size() - 1) {
+                    authorNames.append(", ");
+                }
+            }
+        }
+
+        return "Book{"
+                + "idProduct=" + idProduct
+                + ", title='" + title + '\''
+                + ", author=[" + authorNames + ']'
+                + ", editorial=" + (editorial != null ? editorial.getNameEditorial() : "N/A")
+                + ", price=" + price
+                + ", stock=" + stock
+                + ", state='" + state + '\''
+                + ", literaryGenre=" + (literaryGenre != null ? literaryGenre.getLiteraryGenre() : "N/A")
+                + ", educationalLevel=" + (educationalLevel != null ? educationalLevel.getNameEducationalLevel() : "N/A")
+                + '}';
+    }
 }

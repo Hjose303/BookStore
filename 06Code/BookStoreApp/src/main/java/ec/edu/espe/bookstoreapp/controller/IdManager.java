@@ -9,18 +9,19 @@ import ec.edu.espe.bookstoreapp.model.Journal;
 import ec.edu.espe.bookstoreapp.model.LiteraryGenre;
 import ec.edu.espe.bookstoreapp.model.Payment;
 import ec.edu.espe.bookstoreapp.model.PaymentMethod;
+import ec.edu.espe.bookstoreapp.model.Product;
 import ec.edu.espe.bookstoreapp.model.Purchase;
 import ec.edu.espe.bookstoreapp.model.PurchaseDetail;
 import ec.edu.espe.bookstoreapp.model.Sale;
 import ec.edu.espe.bookstoreapp.model.SaleDetail;
 import ec.edu.espe.bookstoreapp.model.Supplier;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.IdentityHashMap;
 import java.util.Set;
 
 /**
- *
  * @author Dennis Noboa, 404 Founders, @ESPE
  */
 public class IdManager {
@@ -41,14 +42,17 @@ public class IdManager {
         sales = nonNull(sales);
         purchases = nonNull(purchases);
 
-        relinkReferences(books, journals, customers, sales, purchases);
-        repairDuplicates(books, journals, customers, sales, purchases);
-        restoreCounters(books, journals, customers, sales, purchases);
+        ArrayList<Product> allProducts = new ArrayList<>();
+        allProducts.addAll(books);
+        allProducts.addAll(journals);
+
+        relinkReferences(allProducts, customers, sales, purchases);
+        repairDuplicates(allProducts, customers, sales, purchases);
+        restoreCounters(allProducts, customers, sales, purchases);
     }
-    
+
     private static void relinkReferences(
-            ArrayList<Book> books,
-            ArrayList<Journal> journals,
+            ArrayList<Product> products,
             ArrayList<Customer> customers,
             ArrayList<Sale> sales,
             ArrayList<Purchase> purchases) {
@@ -57,9 +61,9 @@ public class IdManager {
             if (sale == null) {
                 continue;
             }
-            Customer canonical = findCustomer(customers, sale.getCustomer());
-            if (canonical != null) {
-                sale.setCustomer(canonical);
+            Customer canonicalCustomer = findCustomer(customers, sale.getCustomer());
+            if (canonicalCustomer != null) {
+                sale.setCustomer(canonicalCustomer);
             }
             if (sale.getDetails() == null) {
                 continue;
@@ -68,13 +72,9 @@ public class IdManager {
                 if (detail == null) {
                     continue;
                 }
-                Book book = findBook(books, detail.getBook());
-                if (book != null) {
-                    detail.setBook(book);
-                }
-                Journal journal = findJournal(journals, detail.getJournal());
-                if (journal != null) {
-                    detail.setJournal(journal);
+                Product canonicalProduct = findProduct(products, detail.getProduct());
+                if (canonicalProduct != null) {
+                    detail.setProduct(canonicalProduct);
                 }
             }
         }
@@ -87,13 +87,9 @@ public class IdManager {
                 if (detail == null) {
                     continue;
                 }
-                Book book = findBook(books, detail.getBook());
-                if (book != null) {
-                    detail.setBook(book);
-                }
-                Journal journal = findJournal(journals, detail.getJournal());
-                if (journal != null) {
-                    detail.setJournal(journal);
+                Product canonicalProduct = findProduct(products, detail.getProduct());
+                if (canonicalProduct != null) {
+                    detail.setProduct(canonicalProduct);
                 }
             }
         }
@@ -104,86 +100,69 @@ public class IdManager {
             return null;
         }
         for (Customer customer : customers) {
-            if (customer != null && copy.getName().equalsIgnoreCase(customer.getName())) {
+            if (customer != null && customer.getName() != null
+                    && copy.getName().trim().equalsIgnoreCase(customer.getName().trim())) {
                 return customer;
             }
         }
         return null;
     }
 
-    private static Book findBook(ArrayList<Book> books, Book copy) {
+    private static Product findProduct(ArrayList<Product> products, Product copy) {
         if (copy == null || copy.getTitle() == null) {
             return null;
         }
-        for (Book book : books) {
-            if (book != null && copy.getTitle().equalsIgnoreCase(book.getTitle())) {
-                return book;
-            }
-        }
-        return null;
-    }
-
-    private static Journal findJournal(ArrayList<Journal> journals, Journal copy) {
-        if (copy == null || copy.getNameJournal() == null) {
-            return null;
-        }
-        for (Journal journal : journals) {
-            if (journal != null && copy.getNameJournal().equalsIgnoreCase(journal.getNameJournal())) {
-                return journal;
+        for (Product product : products) {
+            if (product != null && product.getTitle() != null
+                    && product.getClass().equals(copy.getClass())
+                    && copy.getTitle().trim().equalsIgnoreCase(product.getTitle().trim())) {
+                return product;
             }
         }
         return null;
     }
 
     private static void repairDuplicates(
-            ArrayList<Book> books,
-            ArrayList<Journal> journals,
+            ArrayList<Product> products,
             ArrayList<Customer> customers,
             ArrayList<Sale> sales,
             ArrayList<Purchase> purchases) {
 
-        Set<Object> visited = java.util.Collections.newSetFromMap(new IdentityHashMap<>());
+        Set<Object> visited = Collections.newSetFromMap(new IdentityHashMap<>());
 
-        Set<Integer> bookIds = new HashSet<>();
+        Set<Integer> productIds = new HashSet<>();
         Set<Integer> authorIds = new HashSet<>();
         Set<Integer> editorialIds = new HashSet<>();
         Set<Integer> genreIds = new HashSet<>();
         Set<Integer> levelIds = new HashSet<>();
-        for (Book book : books) {
-            if (book == null || !visited.add(book)) {
+
+        for (Product product : products) {
+            if (product == null || !visited.add(product)) {
                 continue;
             }
-            book.setIdBook(unique(bookIds, book.getIdBook()));
-            if (book.getAuthors() != null) {
-                for (Author author : book.getAuthors()) {
-                    if (author != null && visited.add(author)) {
-                        author.setIdAuthor(unique(authorIds, author.getIdAuthor()));
+            product.setIdProduct(unique(productIds, product.getIdProduct()));
+
+            Editorial editorial = product.getEditorial();
+            if (editorial != null && visited.add(editorial)) {
+                editorial.setIdEditorial(unique(editorialIds, editorial.getIdEditorial()));
+            }
+
+            if (product instanceof Book book) {
+                if (book.getAuthor() != null) {
+                    for (Author author : book.getAuthor()) {
+                        if (author != null && visited.add(author)) {
+                            author.setIdAuthor(unique(authorIds, author.getIdAuthor()));
+                        }
                     }
                 }
-            }
-            Editorial editorial = book.getEditorial();
-            if (editorial != null && visited.add(editorial)) {
-                editorial.setIdEditorial(unique(editorialIds, editorial.getIdEditorial()));
-            }
-            LiteraryGenre genre = book.getLiteraryGenre();
-            if (genre != null && visited.add(genre)) {
-                genre.setIdLiteraryGenre(unique(genreIds, genre.getIdLiteraryGenre()));
-            }
-            EducationalLevel level = book.getEducationalLevel();
-            if (level != null && visited.add(level)) {
-                level.setIdLevel(unique(levelIds, level.getIdLevel()));
-            }
-        }
-
-        Set<Integer> journalIds = new HashSet<>();
-        for (Journal journal : journals) {
-            if (journal == null || !visited.add(journal)) {
-                continue;
-            }
-            journal.setIdJournal(unique(journalIds, journal.getIdJournal()));
-            Editorial editorial = journal.getEditorial();
-            if (editorial != null && visited.add(editorial)) {
-                editorial.setIdEditorial(unique(editorialIds, editorial.getIdEditorial()));
+                LiteraryGenre genre = book.getLiteraryGenre();
+                if (genre != null && visited.add(genre)) {
+                    genre.setIdLiteraryGenre(unique(genreIds, genre.getIdLiteraryGenre()));
+                }
+                EducationalLevel level = book.getEducationalLevel();
+                if (level != null && visited.add(level)) {
+                    level.setIdLevel(unique(levelIds, level.getIdLevel()));
+                }
             }
         }
 
@@ -206,7 +185,6 @@ public class IdManager {
 
             Customer customer = sale.getCustomer();
             if (customer != null && visited.add(customer)) {
-                // customer not present in customers.json
                 customer.setIdCustomer(unique(customerIds, customer.getIdCustomer()));
             }
             Payment payment = sale.getPayment();
@@ -261,105 +239,111 @@ public class IdManager {
     }
 
     private static void restoreCounters(
-            ArrayList<Book> books,
-            ArrayList<Journal> journals,
+            ArrayList<Product> products,
             ArrayList<Customer> customers,
             ArrayList<Sale> sales,
             ArrayList<Purchase> purchases) {
 
-        int book = -1, journal = -1, customer = -1, sale = -1, purchase = -1;
-        int author = -1, editorial = -1, genre = -1, level = -1;
-        int payment = -1, method = -1, saleDetail = -1, purchaseDetail = -1, supplier = -1;
+        int productMax = -1;
+        int customerMax = -1;
+        int saleMax = -1;
+        int purchaseMax = -1;
+        int authorMax = -1;
+        int editorialMax = -1;
+        int genreMax = -1;
+        int levelMax = -1;
+        int paymentMax = -1;
+        int methodMax = -1;
+        int saleDetailMax = -1;
+        int purchaseDetailMax = -1;
+        int supplierMax = -1;
 
-        for (Book b : books) {
-            if (b == null) {
+        for (Product product : products) {
+            if (product == null) {
                 continue;
             }
-            book = Math.max(book, b.getIdBook());
-            if (b.getAuthors() != null) {
-                for (Author a : b.getAuthors()) {
-                    if (a != null) {
-                        author = Math.max(author, a.getIdAuthor());
+            productMax = Math.max(productMax, product.getIdProduct());
+
+            if (product.getEditorial() != null) {
+                editorialMax = Math.max(editorialMax, product.getEditorial().getIdEditorial());
+            }
+
+            if (product instanceof Book book) {
+                if (book.getAuthor() != null) {
+                    for (Author author : book.getAuthor()) {
+                        if (author != null) {
+                            authorMax = Math.max(authorMax, author.getIdAuthor());
+                        }
                     }
                 }
-            }
-            if (b.getEditorial() != null) {
-                editorial = Math.max(editorial, b.getEditorial().getIdEditorial());
-            }
-            if (b.getLiteraryGenre() != null) {
-                genre = Math.max(genre, b.getLiteraryGenre().getIdLiteraryGenre());
-            }
-            if (b.getEducationalLevel() != null) {
-                level = Math.max(level, b.getEducationalLevel().getIdLevel());
+                if (book.getLiteraryGenre() != null) {
+                    genreMax = Math.max(genreMax, book.getLiteraryGenre().getIdLiteraryGenre());
+                }
+                if (book.getEducationalLevel() != null) {
+                    levelMax = Math.max(levelMax, book.getEducationalLevel().getIdLevel());
+                }
             }
         }
-        for (Journal j : journals) {
-            if (j == null) {
-                continue;
-            }
-            journal = Math.max(journal, j.getIdJournal());
-            if (j.getEditorial() != null) {
-                editorial = Math.max(editorial, j.getEditorial().getIdEditorial());
-            }
-        }
+
         for (Customer c : customers) {
             if (c != null) {
-                customer = Math.max(customer, c.getIdCustomer());
+                customerMax = Math.max(customerMax, c.getIdCustomer());
             }
         }
+
         for (Sale s : sales) {
             if (s == null) {
                 continue;
             }
-            sale = Math.max(sale, s.getIdSale());
+            saleMax = Math.max(saleMax, s.getIdSale());
             if (s.getCustomer() != null) {
-                customer = Math.max(customer, s.getCustomer().getIdCustomer());
+                customerMax = Math.max(customerMax, s.getCustomer().getIdCustomer());
             }
             if (s.getPayment() != null) {
-                payment = Math.max(payment, s.getPayment().getIdPayment());
+                paymentMax = Math.max(paymentMax, s.getPayment().getIdPayment());
                 if (s.getPayment().getPaymentMethod() != null) {
-                    method = Math.max(method, s.getPayment().getPaymentMethod().getIdPaymentMethod());
+                    methodMax = Math.max(methodMax, s.getPayment().getPaymentMethod().getIdPaymentMethod());
                 }
             }
             if (s.getDetails() != null) {
                 for (SaleDetail d : s.getDetails()) {
                     if (d != null) {
-                        saleDetail = Math.max(saleDetail, d.getIdDetail());
-                    }
-                }
-            }
-        }
-        for (Purchase p : purchases) {
-            if (p == null) {
-                continue;
-            }
-            purchase = Math.max(purchase, p.getIdPurchase());
-            if (p.getSupplier() != null) {
-                supplier = Math.max(supplier, p.getSupplier().getIdSupplier());
-            }
-            if (p.getDetails() != null) {
-                for (PurchaseDetail d : p.getDetails()) {
-                    if (d != null) {
-                        purchaseDetail = Math.max(purchaseDetail, d.getIdPurchaseDetail());
+                        saleDetailMax = Math.max(saleDetailMax, d.getIdDetail());
                     }
                 }
             }
         }
 
-        Book.setIdCurrent(book + 1);
-        Journal.setIdCurrent(journal + 1);
-        Customer.setIdCurrent(customer + 1);
-        Sale.setIdCurrent(sale + 1);
-        Purchase.setIdCurrent(purchase + 1);
-        Author.setIdCurrent(author + 1);
-        Editorial.setIdCurrent(editorial + 1);
-        LiteraryGenre.setIdCurrent(genre + 1);
-        EducationalLevel.setIdCurrentLevel(level + 1);
-        Payment.setIdCurrent(payment + 1);
-        PaymentMethod.setIdCurrent(method + 1);
-        SaleDetail.setIdCurrent(saleDetail + 1);
-        PurchaseDetail.setIdCurrent(purchaseDetail + 1);
-        Supplier.setIdCurrent(supplier + 1);
+        for (Purchase p : purchases) {
+            if (p == null) {
+                continue;
+            }
+            purchaseMax = Math.max(purchaseMax, p.getIdPurchase());
+            if (p.getSupplier() != null) {
+                supplierMax = Math.max(supplierMax, p.getSupplier().getIdSupplier());
+            }
+            if (p.getDetails() != null) {
+                for (PurchaseDetail d : p.getDetails()) {
+                    if (d != null) {
+                        purchaseDetailMax = Math.max(purchaseDetailMax, d.getIdPurchaseDetail());
+                    }
+                }
+            }
+        }
+
+        Product.setCurrentId(productMax + 1);
+        Customer.setIdCurrent(customerMax + 1);
+        Sale.setIdCurrent(saleMax + 1);
+        Purchase.setIdCurrent(purchaseMax + 1);
+        Author.setIdCurrent(authorMax + 1);
+        Editorial.setIdCurrent(editorialMax + 1);
+        LiteraryGenre.setIdCurrentGenre(genreMax + 1);
+        EducationalLevel.setIdCurrentLevel(levelMax + 1);
+        Payment.setIdCurrent(paymentMax + 1);
+        PaymentMethod.setIdCurrent(methodMax + 1);
+        SaleDetail.setIdCurrent(saleDetailMax + 1);
+        PurchaseDetail.setIdCurrent(purchaseDetailMax + 1);
+        Supplier.setIdCurrent(supplierMax + 1);
     }
 
     private static <T> ArrayList<T> nonNull(ArrayList<T> list) {

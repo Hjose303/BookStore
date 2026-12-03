@@ -5,32 +5,23 @@ package ec.edu.espe.bookstoreapp.model;
  * @author Dennis Noboa, 404 Founders, @ESPE
  */
 public class SaleDetail {
-    private static int idCurrent;
+    private static int idCurrent = 1;
     private int idDetail;
-    private Book book;
-    private Journal journal;
     private int quantityProduct;
+    private Product product;
 
-    public SaleDetail(Book book, int quantityProduct) {
+    public SaleDetail() {
         this.idDetail = idCurrent++;
-        this.book = book;        
-        this.quantityProduct = quantityProduct;
     }
-    
-    public SaleDetail(Journal journal, int quantityProduct) {
+
+    public SaleDetail(Product product, int quantityProduct) {
         this.idDetail = idCurrent++;
-        this.journal = journal;
+        this.product = product;
         this.quantityProduct = quantityProduct;
     }
 
     public boolean validateProduct() {
-        if (book != null) {
-            return book.getStock() >= quantityProduct;
-        }
-        if (journal != null) {
-            return journal.getStock() >= quantityProduct;
-        }
-        return false;
+        return product != null && quantityProduct > 0 && product.validateStock(quantityProduct);
     }
 
     public float computeSubtotal(float unitPrice, int quantityProduct) {
@@ -38,88 +29,50 @@ public class SaleDetail {
     }
 
     public float computeSubtotal() {
-        if (book != null) {
-            return computeSubtotal(book.getPrice(), quantityProduct);
+        if (product == null) {
+            return 0.0f;
         }
-        if (journal != null) {
-            return computeSubtotal(journal.getPrice(), quantityProduct);
-        }
-        return 0.0f;
+        return computeSubtotal(product.getPrice(), quantityProduct);
     }
-    
-    /**
-     * @return the idCurrent
-     */
+
     public static int getIdCurrent() {
         return idCurrent;
     }
 
-    /**
-     * @param idCurrent the idCurrent to set
-     */
     public static void setIdCurrent(int idCurrent) {
         SaleDetail.idCurrent = idCurrent;
     }
 
-    /**
-     * @return the idDetail
-     */
     public int getIdDetail() {
         return idDetail;
     }
 
-    /**
-     * @param idDetail the idDetail to set
-     */
     public void setIdDetail(int idDetail) {
         this.idDetail = idDetail;
     }
 
-    /**
-     * @return the book
-     */
-    public Book getBook() {
-        return book;
-    }
-
-    /**
-     * @param book the book to set
-     */
-    public void setBook(Book book) {
-        this.book = book;
-    }
-
-    /**
-     * @return the journal
-     */
-    public Journal getJournal() {
-        return journal;
-    }
-
-    /**
-     * @param journal the journal to set
-     */
-    public void setJournal(Journal journal) {
-        this.journal = journal;
-    }
-
-    /**
-     * @return the quantityProduct
-     */
     public int getQuantityProduct() {
         return quantityProduct;
     }
 
-    /**
-     * @param quantityProduct the quantityProduct to set
-     */
     public void setQuantityProduct(int quantityProduct) {
         this.quantityProduct = quantityProduct;
     }
 
+    public Product getProduct() {
+        return product;
+    }
+
+    public void setProduct(Product product) {
+        this.product = product;
+    }
+
     @Override
     public String toString() {
-        return "SaleDetail{" + "idDetail=" + idDetail + ", book=" + book + ", journal=" + journal + ", quantityProduct=" + quantityProduct + '}';
+        return "SaleDetail{"
+                + "idDetail=" + idDetail
+                + ", quantityProduct=" + quantityProduct
+                + ", product=" + product
+                + '}';
     }
-    
 }

@@ -1,4 +1,3 @@
-
 package ec.edu.espe.bookstoreapp.view;
 
 import javax.swing.SwingConstants;
@@ -8,7 +7,7 @@ import javax.swing.SwingConstants;
  * @author Dennis Noboa, 404 Founders, @ESPE
  */
 public class BookStoreSplash extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(BookStoreSplash.class.getName());
 
     /**
@@ -16,31 +15,75 @@ public class BookStoreSplash extends javax.swing.JFrame {
      */
     public BookStoreSplash() {
         initComponents();
-        
-        lblName.setFont(new java.awt.Font("Georgia", java.awt.Font.BOLD, 30));
+
+        setBackground(new java.awt.Color(24, 24, 24));
+        setResizable(false);
+
+        jPanel1.setBackground(new java.awt.Color(24, 24, 24));
+
+        jPanel1.setBorder(javax.swing.BorderFactory.createCompoundBorder(
+                javax.swing.BorderFactory.createLineBorder(
+                        new java.awt.Color(55, 55, 55), 1
+                ),
+                javax.swing.BorderFactory.createEmptyBorder(
+                        15, 15, 15, 15
+                )
+        ));
+
+        lblName.setText("BOOKLY");
+        lblName.setForeground(java.awt.Color.WHITE);
+        lblName.setFont(new java.awt.Font(
+                "Segoe UI", java.awt.Font.BOLD, 30
+        ));
         lblName.setHorizontalAlignment(SwingConstants.CENTER);
-        
-        lblVersion.setHorizontalAlignment(SwingConstants.CENTER);
-        lblCopyright.setHorizontalAlignment(SwingConstants.CENTER);
-        lblTeam.setHorizontalAlignment(SwingConstants.CENTER);
-        
-        javax.swing.ImageIcon icon = new javax.swing.ImageIcon(getClass().getResource("/images/logo.PNG"));
-        java.awt.Image img = icon.getImage().getScaledInstance(150, 150, java.awt.Image.SCALE_SMOOTH);
+
+        javax.swing.ImageIcon icon = new javax.swing.ImageIcon(
+                getClass().getResource("/images/logo.PNG")
+        );
+
+        java.awt.Image img = icon.getImage().getScaledInstance(
+                150, 150, java.awt.Image.SCALE_SMOOTH
+        );
+
         lblLogo.setIcon(new javax.swing.ImageIcon(img));
-        
+        lblLogo.setText("");
+        lblLogo.setHorizontalAlignment(SwingConstants.CENTER);
+
+        lblVersion.setText("Versión 0.1.7");
+        lblVersion.setForeground(new java.awt.Color(170, 170, 170));
+        lblVersion.setFont(new java.awt.Font(
+                "Segoe UI", java.awt.Font.PLAIN, 13
+        ));
+        lblVersion.setHorizontalAlignment(SwingConstants.CENTER);
+
+        lblCopyright.setText("© 2026 Olivo Cultural");
+        lblCopyright.setForeground(new java.awt.Color(145, 145, 145));
+        lblCopyright.setFont(new java.awt.Font(
+                "Segoe UI", java.awt.Font.PLAIN, 12
+        ));
+        lblCopyright.setHorizontalAlignment(SwingConstants.CENTER);
+
+        lblTeam.setText("404 FOUNDERS");
+        lblTeam.setForeground(java.awt.Color.WHITE);
+        lblTeam.setFont(new java.awt.Font(
+                "Segoe UI", java.awt.Font.BOLD, 13
+        ));
+        lblTeam.setHorizontalAlignment(SwingConstants.CENTER);
+
         pack();
         setLocationRelativeTo(null);
 
         timer = new javax.swing.Timer(5000, e -> {
-        new FrmLogin().setVisible(true);
-        dispose();
+            new FrmLogin().setVisible(true);
+            dispose();
         });
+
         timer.setRepeats(false);
         timer.start();
     }
-    
+
     private javax.swing.Timer timer;
-    
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

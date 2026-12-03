@@ -8,7 +8,10 @@ import ec.edu.espe.bookstoreapp.model.Book;
 import ec.edu.espe.bookstoreapp.model.Customer;
 import ec.edu.espe.bookstoreapp.model.InvoiceCsvPersistence;
 import ec.edu.espe.bookstoreapp.model.Journal;
+import ec.edu.espe.bookstoreapp.model.Product;
 import ec.edu.espe.bookstoreapp.model.Sale;
+import java.util.ArrayList;
+import java.util.List;
 import javax.swing.SwingConstants;
 
 /**
@@ -358,22 +361,20 @@ public class PnlNewSale extends javax.swing.JPanel {
 
     // ---- Logic: shopping cart + payment, connected to the model/controller ----
     private static class CartLine {
-        final Book book;
-        final Journal journal;
+        final Product product;
         final int quantity;
 
-        CartLine(Book book, Journal journal, int quantity) {
-            this.book = book;
-            this.journal = journal;
+        CartLine(Product product, int quantity) {
+            this.product = product;
             this.quantity = quantity;
         }
 
         float unitPrice() {
-            return book != null ? book.getPrice() : journal.getPrice();
+            return product != null ? product.getPrice() : 0.0f;
         }
 
         String name() {
-            return book != null ? book.getTitle() : journal.getNameJournal();
+            return product != null ? product.getTitle() : "";
         }
     }
 
@@ -396,19 +397,26 @@ public class PnlNewSale extends javax.swing.JPanel {
         cmbProduct.removeAllItems();
         if (isBook()) {
             for (Book book : DataStore.getBooks()) {
-                cmbProduct.addItem(book.getTitle() + " - $" + book.getPrice() + " (stock " + book.getStock() + ")");
+                if (book != null) {
+                    cmbProduct.addItem(book.getTitle() + " - $" + book.getPrice() + " (stock " + book.getStock() + ")");
+                }
             }
         } else {
             for (Journal journal : DataStore.getJournals()) {
-                cmbProduct.addItem(journal.getNameJournal() + " - $" + journal.getPrice() + " (stock " + journal.getStock() + ")");
+                if (journal != null) {
+                    cmbProduct.addItem(journal.getTitle() + " - $" + journal.getPrice() + " (stock " + journal.getStock() + ")");
+                }
             }
         }
     }
 
-    private int inCart(Book book, Journal journal) {
+    private int inCart(Product product) {
+        if (product == null) {
+            return 0;
+        }
         int total = 0;
         for (CartLine line : cart) {
-            if ((book != null && line.book == book) || (journal != null && line.journal == journal)) {
+            if (line != null && line.product == product) {
                 total += line.quantity;
             }
         }
@@ -417,26 +425,38 @@ public class PnlNewSale extends javax.swing.JPanel {
 
     private void addToCart() {
         try {
-            java.util.List<?> inventory = isBook() ? DataStore.getBooks() : DataStore.getJournals();
-            Operations.requireNonEmptyInventory(inventory, isBook() ? "libros" : "revistas");
+            boolean bookSelected = isBook();
+            ArrayList<Book> books = bookSelected ? DataStore.getBooks() : null;
+            ArrayList<Journal> journals = bookSelected ? null : DataStore.getJournals();
+            List<? extends Product> inventory = bookSelected ? books : journals;
+
+            Operations.requireNonEmptyInventory(inventory, bookSelected ? "libros" : "revistas");
 
             int index = cmbProduct.getSelectedIndex();
             Operations.requireValidIndex(index, inventory.size(), "producto");
             int quantity = (Integer) spnQuantity.getValue();
             Operations.requirePositive(quantity, "cantidad");
 
-            Book book = isBook() ? DataStore.getBooks().get(index) : null;
-            Journal journal = isBook() ? null : DataStore.getJournals().get(index);
-            int stock = book != null ? book.getStock() : journal.getStock();
-            if (inCart(book, journal) + quantity > stock) {
-                throw new InvalidValueException("Stock insuficiente. Disponible: " + stock
-                        + ", ya en el carrito: " + inCart(book, journal) + ".");
+            Product selected = bookSelected ? books.get(index) : journals.get(index);
+            if (selected == null) {
+                throw new InvalidValueException("El producto seleccionado no es valido.");
             }
 
-            CartLine line = new CartLine(book, journal, quantity);
+            int stock = selected.getStock();
+            int alreadyInCart = inCart(selected);
+            if (alreadyInCart + quantity > stock) {
+                throw new InvalidValueException("Stock insuficiente. Disponible: " + stock
+                        + ", ya en el carrito: " + alreadyInCart + ".");
+            }
+
+            CartLine line = new CartLine(selected, quantity);
             cart.add(line);
             ((javax.swing.table.DefaultTableModel) jTable1.getModel()).addRow(new Object[]{
-                isBook() ? "Libro" : "Revista", line.name(), quantity, line.unitPrice(), line.unitPrice() * quantity
+                bookSelected ? "Libro" : "Revista",
+                line.name(),
+                quantity,
+                line.unitPrice(),
+                line.unitPrice() * quantity
             });
             refreshTotal();
         } catch (EmptyInventoryException | InvalidValueException ex) {
@@ -457,9 +477,11 @@ public class PnlNewSale extends javax.swing.JPanel {
     }
 
     private float cartTotal() {
-        float total = 0;
+        float total = 0.0f;
         for (CartLine line : cart) {
-            total += line.unitPrice() * line.quantity;
+            if (line != null) {
+                total += line.unitPrice() * line.quantity;
+            }
         }
         return total;
     }
@@ -486,9 +508,17 @@ public class PnlNewSale extends javax.swing.JPanel {
             Customer customer = Operations.findOrCreateCustomer(customerName, DataStore.getCustomers());
             Sale sale = Operations.createSale(customer, String.valueOf(cmbSaleType.getSelectedItem()));
             for (CartLine line : cart) {
-                boolean added = line.book != null
-                        ? Operations.addBookToSale(sale, line.book, line.quantity)
-                        : Operations.addJournalToSale(sale, line.journal, line.quantity);
+                if (line == null || line.product == null) {
+                    continue;
+                }
+                boolean added;
+                if (line.product instanceof Book book) {
+                    added = Operations.addBookToSale(sale, book, line.quantity);
+                } else if (line.product instanceof Journal journal) {
+                    added = Operations.addJournalToSale(sale, journal, line.quantity);
+                } else {
+                    added = false;
+                }
                 if (!added) {
                     throw new InvalidValueException("Stock insuficiente para " + line.name() + ".");
                 }
