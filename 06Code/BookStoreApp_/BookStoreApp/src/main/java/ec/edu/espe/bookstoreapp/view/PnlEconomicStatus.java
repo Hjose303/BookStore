@@ -1,5 +1,12 @@
 package ec.edu.espe.bookstoreapp.view;
 
+import ec.edu.espe.bookstoreapp.controller.ReportController;
+import ec.edu.espe.bookstoreapp.exception.InvalidValueException;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.Date;
+import java.util.Locale;
+import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
 
 /**
@@ -7,6 +14,11 @@ import javax.swing.SwingConstants;
  * @author Julian Olalla, 404 Founders, @ESPE
  */
 public class PnlEconomicStatus extends javax.swing.JPanel {
+
+    private static final java.awt.Color POSITIVE_COLOR = new java.awt.Color(0, 110, 40);
+    private static final java.awt.Color NEGATIVE_COLOR = new java.awt.Color(180, 0, 0);
+
+    private final ReportController reportController = new ReportController();
 
     /**
      * Creates new form PnlEconomicStatus
@@ -25,6 +37,15 @@ public class PnlEconomicStatus extends javax.swing.JPanel {
         
         lblBalanceText.setFont(new java.awt.Font("Georgia", java.awt.Font.BOLD, 15));
         lblBalance.setFont(new java.awt.Font("Georgia", java.awt.Font.PLAIN, 15));
+
+        lblIncome.setHorizontalAlignment(SwingConstants.CENTER);
+        lblExpenses.setHorizontalAlignment(SwingConstants.CENTER);
+        lblBalance.setHorizontalAlignment(SwingConstants.CENTER);
+
+        jdcStart.setToolTipText("Dejar vacío para no limitar la fecha inicial");
+        jdcEnd.setToolTipText("Dejar vacío para no limitar la fecha final");
+
+        btmCalculate.addActionListener(this::btmCalculateActionPerformed);
     }
 
     /**
@@ -163,6 +184,31 @@ public class PnlEconomicStatus extends javax.swing.JPanel {
                 .addGap(0, 0, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btmCalculateActionPerformed(java.awt.event.ActionEvent evt) {
+        try {
+            ReportController.EconomicSummary summary = reportController.getEconomicSummary(
+                    toLocalDate(jdcStart.getDate()),
+                    toLocalDate(jdcEnd.getDate()));
+
+            lblIncome.setText(money(summary.income()));
+            lblExpenses.setText(money(summary.expenses()));
+            lblBalance.setText(money(summary.balance()));
+            lblBalance.setForeground(summary.balance() < 0 ? NEGATIVE_COLOR : POSITIVE_COLOR);
+        } catch (InvalidValueException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(),
+                    "Estado económico", JOptionPane.WARNING_MESSAGE);
+        }
+    }
+
+    private static LocalDate toLocalDate(Date date) {
+        return date == null ? null : date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+    }
+
+    private static String money(float value) {
+        String amount = String.format(Locale.US, "$%.2f", Math.abs(value));
+        return value <= -0.005f ? "-" + amount : amount;
+    }
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

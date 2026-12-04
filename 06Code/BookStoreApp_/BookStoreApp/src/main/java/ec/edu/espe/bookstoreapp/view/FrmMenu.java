@@ -162,6 +162,7 @@ private JPanel createSidebar() {
     SidebarSection reports = new SidebarSection("REPORTES");
     reports.addButton("▥", "Estado económico", () -> showPanel(new PnlEconomicStatus()));
     reports.addButton("♙", "Frecuencia de clientes", () -> showPanel(new PnlCustomers()));
+    reports.addButton("▤", "Reporte de compras (CSV)", this::exportPurchasesReport);
     sidebar.add(reports);
 
     sidebar.add(javax.swing.Box.createVerticalGlue());
@@ -176,6 +177,24 @@ private JPanel createSidebar() {
 
 
 
+
+private void exportPurchasesReport() {
+    try {
+        java.nio.file.Path file = new ec.edu.espe.bookstoreapp.controller.ReportController()
+                .exportPurchasesReport();
+        javax.swing.JOptionPane.showMessageDialog(this,
+                "Reporte de compras generado correctamente:\n" + file.toAbsolutePath(),
+                "Reporte de compras", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+    } catch (ec.edu.espe.bookstoreapp.exception.InvalidValueException ex) {
+        javax.swing.JOptionPane.showMessageDialog(this, ex.getMessage(),
+                "Reporte de compras", javax.swing.JOptionPane.WARNING_MESSAGE);
+    } catch (java.io.IOException ex) {
+        logger.log(java.util.logging.Level.SEVERE, "No se pudo generar el reporte de compras", ex);
+        javax.swing.JOptionPane.showMessageDialog(this,
+                "No se pudo generar el reporte de compras: " + ex.getMessage(),
+                "Reporte de compras", javax.swing.JOptionPane.ERROR_MESSAGE);
+    }
+}
 
 private void showHome() {
     Content.removeAll();

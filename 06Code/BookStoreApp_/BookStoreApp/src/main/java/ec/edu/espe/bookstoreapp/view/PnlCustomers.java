@@ -1,10 +1,16 @@
 package ec.edu.espe.bookstoreapp.view;
 
+import ec.edu.espe.bookstoreapp.controller.ReportController;
+import ec.edu.espe.bookstoreapp.model.Customer;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author Julian Olalla, 404 Founders, @ESPE
  */
 public class PnlCustomers extends javax.swing.JPanel {
+
+    private final ReportController reportController = new ReportController();
 
     /**
      * Creates new form PnlCustomers
@@ -16,6 +22,8 @@ public class PnlCustomers extends javax.swing.JPanel {
         
         lblCountText.setFont(new java.awt.Font("Georgia", java.awt.Font.BOLD, 15));
         lblCount.setFont(new java.awt.Font("Georgia", java.awt.Font.BOLD, 15));
+
+        loadCustomers();
     }
 
     /**
@@ -107,6 +115,36 @@ public class PnlCustomers extends javax.swing.JPanel {
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
     }// </editor-fold>//GEN-END:initComponents
+
+    private void loadCustomers() {
+        DefaultTableModel model = new DefaultTableModel(
+                new Object[]{"ID", "Cliente", "Visitas", "Frecuencia"}, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+
+            @Override
+            public Class<?> getColumnClass(int columnIndex) {
+                return columnIndex == 0 || columnIndex == 2 ? Integer.class : String.class;
+            }
+        };
+
+        java.util.ArrayList<Customer> customers = reportController.getCustomersByFrequency();
+        for (Customer customer : customers) {
+            String name = customer.getName() == null || customer.getName().isBlank()
+                    ? "(Sin nombre)" : customer.getName().trim();
+            model.addRow(new Object[]{
+                customer.getIdCustomer(),
+                name,
+                ReportController.visitCount(customer),
+                customer.getClientFrequency()
+            });
+        }
+
+        tblCustomers.setModel(model);
+        lblCount.setText(String.valueOf(customers.size()));
+    }
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

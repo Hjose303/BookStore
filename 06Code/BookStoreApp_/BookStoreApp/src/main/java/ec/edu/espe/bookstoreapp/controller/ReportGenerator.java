@@ -71,6 +71,56 @@ public class ReportGenerator implements IReportable {
         System.out.println("Balance neto: $" + String.format(Locale.US, "%.2f", netBalance));
     }
 
+    /**
+     * Total vendido en el periodo. Una fecha null significa "sin limite" en
+     * ese extremo; si las fechas vienen invertidas se intercambian.
+     */
+    public float calculateTotalSales(LocalDate startDate, LocalDate endDate) {
+        float total = 0.0f;
+        for (Sale sale : sales) {
+            if (sale != null && isInPeriod(sale.getDate(), startDate, endDate)) {
+                total += sale.computeTotal();
+            }
+        }
+        return total;
+    }
+
+    /**
+     * Total comprado en el periodo (mismas reglas de fechas que las ventas).
+     */
+    public float calculateTotalPurchases(LocalDate startDate, LocalDate endDate) {
+        float total = 0.0f;
+        for (Purchase purchase : purchases) {
+            if (purchase != null && isInPeriod(purchase.getDate(), startDate, endDate)) {
+                total += purchase.computeTotal();
+            }
+        }
+        return total;
+    }
+
+    /**
+     * Balance neto del periodo: ventas - compras.
+     */
+    public float calculateNetBalance(LocalDate startDate, LocalDate endDate) {
+        return calculateTotalSales(startDate, endDate)
+                - calculateTotalPurchases(startDate, endDate);
+    }
+
+    private static boolean isInPeriod(LocalDate date, LocalDate startDate, LocalDate endDate) {
+        if (date == null) {
+            return false;
+        }
+        LocalDate effectiveStart = startDate;
+        LocalDate effectiveEnd = endDate;
+        if (effectiveStart != null && effectiveEnd != null && effectiveStart.isAfter(effectiveEnd)) {
+            LocalDate temp = effectiveStart;
+            effectiveStart = effectiveEnd;
+            effectiveEnd = temp;
+        }
+        return (effectiveStart == null || !date.isBefore(effectiveStart))
+                && (effectiveEnd == null || !date.isAfter(effectiveEnd));
+    }
+
     public String generateIncomeAndExpenseReport(ArrayList<Sale> sales, ArrayList<Purchase> purchases) {
         float totalIncome = 0.0f;
         if (sales != null) {

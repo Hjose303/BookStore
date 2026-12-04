@@ -12,19 +12,8 @@
         "idPurchaseDetail": 0,
         "stockPurchase": 3,
         "purchasePrice": 10.0,
-        "book": {
-          "idBook": 0,
+        "product": {
           "title": "Calculo Vectorial",
-          "authors": [
-            {
-              "idAuthor": 0,
-              "name": "Jerrorld E. Marsen"
-            },
-            {
-              "idAuthor": 1,
-              "name": "Anthony J. Tromba"
-            }
-          ],
           "editorial": {
             "idEditorial": 0,
             "nameEditorial": "NAN"
@@ -34,12 +23,24 @@
           "state": "Usado",
           "literaryGenre": {
             "idLiteraryGenre": 0,
-            "LiteraryGenre": "Matematicas"
+            "literaryGenre": "Matematicas"
           },
           "educationalLevel": {
             "idLevel": 0,
             "nameEducationalLevel": "Universitario"
-          }
+          },
+          "idProduct": 0,
+          "author": [
+            {
+              "idAuthor": 0,
+              "name": "Jerrorld E. Marsen"
+            },
+            {
+              "idAuthor": 1,
+              "name": "Anthony J. Tromba"
+            }
+          ],
+          "productType": "Book"
         }
       }
     ]
@@ -57,15 +58,8 @@
         "idPurchaseDetail": 1,
         "stockPurchase": 3,
         "purchasePrice": 2.0,
-        "book": {
-          "idBook": 3,
+        "product": {
           "title": "Don Quijote",
-          "authors": [
-            {
-              "idAuthor": 4,
-              "name": "Miguel de Servantes"
-            }
-          ],
           "editorial": {
             "idEditorial": 3,
             "nameEditorial": "NAN"
@@ -75,12 +69,20 @@
           "state": "Nuevo",
           "literaryGenre": {
             "idLiteraryGenre": 3,
-            "LiteraryGenre": "Aventura "
+            "literaryGenre": "Aventura "
           },
           "educationalLevel": {
             "idLevel": 3,
             "nameEducationalLevel": "Colegial"
-          }
+          },
+          "idProduct": 3,
+          "author": [
+            {
+              "idAuthor": 4,
+              "name": "Miguel de Servantes"
+            }
+          ],
+          "productType": "Book"
         }
       }
     ]
@@ -98,19 +100,8 @@
         "idPurchaseDetail": 2,
         "stockPurchase": 5,
         "purchasePrice": 10.0,
-        "book": {
-          "idBook": 0,
+        "product": {
           "title": "Calculo Vectorial",
-          "authors": [
-            {
-              "idAuthor": 0,
-              "name": "Jerrorld E. Marsen"
-            },
-            {
-              "idAuthor": 1,
-              "name": "Anthony J. Tromba"
-            }
-          ],
           "editorial": {
             "idEditorial": 0,
             "nameEditorial": "NAN"
@@ -120,21 +111,31 @@
           "state": "Usado",
           "literaryGenre": {
             "idLiteraryGenre": 0,
-            "LiteraryGenre": "Matematicas"
+            "literaryGenre": "Matematicas"
           },
           "educationalLevel": {
             "idLevel": 0,
             "nameEducationalLevel": "Universitario"
-          }
+          },
+          "idProduct": 0,
+          "author": [
+            {
+              "idAuthor": 0,
+              "name": "Jerrorld E. Marsen"
+            },
+            {
+              "idAuthor": 1,
+              "name": "Anthony J. Tromba"
+            }
+          ],
+          "productType": "Book"
         }
       },
       {
         "idPurchaseDetail": 3,
         "stockPurchase": 10,
         "purchasePrice": 5.0,
-        "journal": {
-          "idJournal": 0,
-          "nameJournal": "Vanidades",
+        "product": {
           "editorial": {
             "idEditorial": 5,
             "nameEditorial": "Vanidades"
@@ -142,22 +143,18 @@
           "yearOfPublication": "2000-01-01",
           "price": 10.0,
           "stock": 45,
-          "state": "Usadas"
+          "state": "Usadas",
+          "idProduct": 0,
+          "title": "Vanidades",
+          "productType": "Journal"
         }
       },
       {
         "idPurchaseDetail": 4,
         "stockPurchase": 5,
         "purchasePrice": 15.0,
-        "book": {
-          "idBook": 1,
+        "product": {
           "title": "Geometria Analitica",
-          "authors": [
-            {
-              "idAuthor": 2,
-              "name": "Joseph H. Kindle"
-            }
-          ],
           "editorial": {
             "idEditorial": 1,
             "nameEditorial": "Schaum"
@@ -167,12 +164,20 @@
           "state": "Usado",
           "literaryGenre": {
             "idLiteraryGenre": 1,
-            "LiteraryGenre": "Matematicas"
+            "literaryGenre": "Matematicas"
           },
           "educationalLevel": {
             "idLevel": 1,
             "nameEducationalLevel": "Colegial"
-          }
+          },
+          "idProduct": 1,
+          "author": [
+            {
+              "idAuthor": 2,
+              "name": "Joseph H. Kindle"
+            }
+          ],
+          "productType": "Book"
         }
       }
     ]
@@ -190,15 +195,8 @@
         "idPurchaseDetail": 5,
         "stockPurchase": 10,
         "purchasePrice": 10.0,
-        "book": {
-          "idBook": 3,
+        "product": {
           "title": "Don Quijote",
-          "authors": [
-            {
-              "idAuthor": 4,
-              "name": "Miguel de Servantes"
-            }
-          ],
           "editorial": {
             "idEditorial": 3,
             "nameEditorial": "NAN"
@@ -208,12 +206,20 @@
           "state": "Nuevo",
           "literaryGenre": {
             "idLiteraryGenre": 3,
-            "LiteraryGenre": "Aventura "
+            "literaryGenre": "Aventura "
           },
           "educationalLevel": {
             "idLevel": 3,
             "nameEducationalLevel": "Colegial"
-          }
+          },
+          "idProduct": 3,
+          "author": [
+            {
+              "idAuthor": 4,
+              "name": "Miguel de Servantes"
+            }
+          ],
+          "productType": "Book"
         }
       }
     ]

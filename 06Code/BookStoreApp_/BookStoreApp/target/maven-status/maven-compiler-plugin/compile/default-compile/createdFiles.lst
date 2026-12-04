@@ -1,5 +1,6 @@
 ec\edu\espe\bookstoreapp\view\FrmCreateAccount.class
 ec\edu\espe\bookstoreapp\controller\NewSaleController$SaleResult.class
+ec\edu\espe\bookstoreapp\model\JsonPersistence$ProductAdapterFactory$1.class
 ec\edu\espe\bookstoreapp\model\PaymentMethod.class
 ec\edu\espe\bookstoreapp\model\PurchaseCsvPersistence.class
 ec\edu\espe\bookstoreapp\model\Sale.class
@@ -11,9 +12,11 @@ ec\edu\espe\bookstoreapp\model\Payment.class
 ec\edu\espe\bookstoreapp\model\EducationalLevel.class
 ec\edu\espe\bookstoreapp\view\PnlPurchase.class
 ec\edu\espe\bookstoreapp\controller\SaleController.class
+ec\edu\espe\bookstoreapp\controller\ReportController.class
 ec\edu\espe\bookstoreapp\view\PnlEconomicStatus.class
 ec\edu\espe\bookstoreapp\controller\DataStore.class
 ec\edu\espe\bookstoreapp\model\UserMongoPersistence.class
+ec\edu\espe\bookstoreapp\view\PnlCustomers$1.class
 ec\edu\espe\bookstoreapp\controller\IdManager.class
 ec\edu\espe\bookstoreapp\view\BookStoreSplash.class
 ec\edu\espe\bookstoreapp\view\FrmMenu.class
@@ -35,6 +38,7 @@ ec\edu\espe\bookstoreapp\controller\DataStore$3.class
 ec\edu\espe\bookstoreapp\model\Journal.class
 ec\edu\espe\bookstoreapp\controller\ReportGenerator.class
 ec\edu\espe\bookstoreapp\controller\FinancialCalculator.class
+ec\edu\espe\bookstoreapp\model\JsonPersistence$ProductAdapterFactory.class
 ec\edu\espe\bookstoreapp\view\PnlCustomers.class
 ec\edu\espe\bookstoreapp\view\SidebarBookly.class
 ec\edu\espe\bookstoreapp\controller\BookController.class
@@ -53,6 +57,7 @@ ec\edu\espe\bookstoreapp\model\InvoiceCsvPersistence.class
 ec\edu\espe\bookstoreapp\controller\DataStore$2.class
 ec\edu\espe\bookstoreapp\model\Editorial.class
 ec\edu\espe\bookstoreapp\model\ICalculable.class
+ec\edu\espe\bookstoreapp\controller\ReportController$EconomicSummary.class
 ec\edu\espe\bookstoreapp\view\SidebarSection.class
 ec\edu\espe\bookstoreapp\model\PurchaseDetail.class
 ec\edu\espe\bookstoreapp\controller\JournalController.class

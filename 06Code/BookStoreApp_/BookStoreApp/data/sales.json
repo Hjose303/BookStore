@@ -23,19 +23,8 @@
     "details": [
       {
         "idDetail": 0,
-        "book": {
-          "idBook": 0,
+        "product": {
           "title": "Calculo Vectorial",
-          "authors": [
-            {
-              "idAuthor": 0,
-              "name": "Jerrorld E. Marsen"
-            },
-            {
-              "idAuthor": 1,
-              "name": "Anthony J. Tromba"
-            }
-          ],
           "editorial": {
             "idEditorial": 0,
             "nameEditorial": "NAN"
@@ -45,26 +34,31 @@
           "state": "Usado",
           "literaryGenre": {
             "idLiteraryGenre": 0,
-            "LiteraryGenre": "Matematicas"
+            "literaryGenre": "Matematicas"
           },
           "educationalLevel": {
             "idLevel": 0,
             "nameEducationalLevel": "Universitario"
-          }
+          },
+          "idProduct": 0,
+          "author": [
+            {
+              "idAuthor": 0,
+              "name": "Jerrorld E. Marsen"
+            },
+            {
+              "idAuthor": 1,
+              "name": "Anthony J. Tromba"
+            }
+          ],
+          "productType": "Book"
         },
         "quantityProduct": 1
       },
       {
         "idDetail": 1,
-        "book": {
-          "idBook": 1,
+        "product": {
           "title": "Geometria Analitica",
-          "authors": [
-            {
-              "idAuthor": 2,
-              "name": "Joseph H. Kindle"
-            }
-          ],
           "editorial": {
             "idEditorial": 1,
             "nameEditorial": "Schaum"
@@ -74,12 +68,20 @@
           "state": "Usado",
           "literaryGenre": {
             "idLiteraryGenre": 1,
-            "LiteraryGenre": "Matematicas"
+            "literaryGenre": "Matematicas"
           },
           "educationalLevel": {
             "idLevel": 1,
             "nameEducationalLevel": "Colegial"
-          }
+          },
+          "idProduct": 1,
+          "author": [
+            {
+              "idAuthor": 2,
+              "name": "Joseph H. Kindle"
+            }
+          ],
+          "productType": "Book"
         },
         "quantityProduct": 2
       }
@@ -109,19 +111,8 @@
     "details": [
       {
         "idDetail": 2,
-        "book": {
-          "idBook": 0,
+        "product": {
           "title": "Calculo Vectorial",
-          "authors": [
-            {
-              "idAuthor": 0,
-              "name": "Jerrorld E. Marsen"
-            },
-            {
-              "idAuthor": 1,
-              "name": "Anthony J. Tromba"
-            }
-          ],
           "editorial": {
             "idEditorial": 0,
             "nameEditorial": "NAN"
@@ -131,26 +122,31 @@
           "state": "Usado",
           "literaryGenre": {
             "idLiteraryGenre": 0,
-            "LiteraryGenre": "Matematicas"
+            "literaryGenre": "Matematicas"
           },
           "educationalLevel": {
             "idLevel": 0,
             "nameEducationalLevel": "Universitario"
-          }
+          },
+          "idProduct": 0,
+          "author": [
+            {
+              "idAuthor": 0,
+              "name": "Jerrorld E. Marsen"
+            },
+            {
+              "idAuthor": 1,
+              "name": "Anthony J. Tromba"
+            }
+          ],
+          "productType": "Book"
         },
         "quantityProduct": 3
       },
       {
         "idDetail": 3,
-        "book": {
-          "idBook": 1,
+        "product": {
           "title": "Geometria Analitica",
-          "authors": [
-            {
-              "idAuthor": 2,
-              "name": "Joseph H. Kindle"
-            }
-          ],
           "editorial": {
             "idEditorial": 1,
             "nameEditorial": "Schaum"
@@ -160,12 +156,20 @@
           "state": "Usado",
           "literaryGenre": {
             "idLiteraryGenre": 1,
-            "LiteraryGenre": "Matematicas"
+            "literaryGenre": "Matematicas"
           },
           "educationalLevel": {
             "idLevel": 1,
             "nameEducationalLevel": "Colegial"
-          }
+          },
+          "idProduct": 1,
+          "author": [
+            {
+              "idAuthor": 2,
+              "name": "Joseph H. Kindle"
+            }
+          ],
+          "productType": "Book"
         },
         "quantityProduct": 3
       }
@@ -195,15 +199,8 @@
     "details": [
       {
         "idDetail": 4,
-        "book": {
-          "idBook": 1,
+        "product": {
           "title": "Geometria Analitica",
-          "authors": [
-            {
-              "idAuthor": 2,
-              "name": "Joseph H. Kindle"
-            }
-          ],
           "editorial": {
             "idEditorial": 1,
             "nameEditorial": "Schaum"
@@ -213,30 +210,27 @@
           "state": "Usado",
           "literaryGenre": {
             "idLiteraryGenre": 1,
-            "LiteraryGenre": "Matematicas"
+            "literaryGenre": "Matematicas"
           },
           "educationalLevel": {
             "idLevel": 1,
             "nameEducationalLevel": "Colegial"
-          }
+          },
+          "idProduct": 1,
+          "author": [
+            {
+              "idAuthor": 2,
+              "name": "Joseph H. Kindle"
+            }
+          ],
+          "productType": "Book"
         },
         "quantityProduct": 1
       },
       {
         "idDetail": 5,
-        "book": {
-          "idBook": 0,
+        "product": {
           "title": "Calculo Vectorial",
-          "authors": [
-            {
-              "idAuthor": 0,
-              "name": "Jerrorld E. Marsen"
-            },
-            {
-              "idAuthor": 1,
-              "name": "Anthony J. Tromba"
-            }
-          ],
           "editorial": {
             "idEditorial": 0,
             "nameEditorial": "NAN"
@@ -246,12 +240,24 @@
           "state": "Usado",
           "literaryGenre": {
             "idLiteraryGenre": 0,
-            "LiteraryGenre": "Matematicas"
+            "literaryGenre": "Matematicas"
           },
           "educationalLevel": {
             "idLevel": 0,
             "nameEducationalLevel": "Universitario"
-          }
+          },
+          "idProduct": 0,
+          "author": [
+            {
+              "idAuthor": 0,
+              "name": "Jerrorld E. Marsen"
+            },
+            {
+              "idAuthor": 1,
+              "name": "Anthony J. Tromba"
+            }
+          ],
+          "productType": "Book"
         },
         "quantityProduct": 1
       }
@@ -281,19 +287,8 @@
     "details": [
       {
         "idDetail": 6,
-        "book": {
-          "idBook": 0,
+        "product": {
           "title": "Calculo Vectorial",
-          "authors": [
-            {
-              "idAuthor": 0,
-              "name": "Jerrorld E. Marsen"
-            },
-            {
-              "idAuthor": 1,
-              "name": "Anthony J. Tromba"
-            }
-          ],
           "editorial": {
             "idEditorial": 0,
             "nameEditorial": "NAN"
@@ -303,12 +298,24 @@
           "state": "Usado",
           "literaryGenre": {
             "idLiteraryGenre": 0,
-            "LiteraryGenre": "Matematicas"
+            "literaryGenre": "Matematicas"
           },
           "educationalLevel": {
             "idLevel": 0,
             "nameEducationalLevel": "Universitario"
-          }
+          },
+          "idProduct": 0,
+          "author": [
+            {
+              "idAuthor": 0,
+              "name": "Jerrorld E. Marsen"
+            },
+            {
+              "idAuthor": 1,
+              "name": "Anthony J. Tromba"
+            }
+          ],
+          "productType": "Book"
         },
         "quantityProduct": 1
       }
@@ -338,15 +345,8 @@
     "details": [
       {
         "idDetail": 7,
-        "book": {
-          "idBook": 1,
+        "product": {
           "title": "Geometria Analitica",
-          "authors": [
-            {
-              "idAuthor": 2,
-              "name": "Joseph H. Kindle"
-            }
-          ],
           "editorial": {
             "idEditorial": 1,
             "nameEditorial": "Schaum"
@@ -356,12 +356,20 @@
           "state": "Usado",
           "literaryGenre": {
             "idLiteraryGenre": 1,
-            "LiteraryGenre": "Matematicas"
+            "literaryGenre": "Matematicas"
           },
           "educationalLevel": {
             "idLevel": 1,
             "nameEducationalLevel": "Colegial"
-          }
+          },
+          "idProduct": 1,
+          "author": [
+            {
+              "idAuthor": 2,
+              "name": "Joseph H. Kindle"
+            }
+          ],
+          "productType": "Book"
         },
         "quantityProduct": 2
       }
@@ -391,15 +399,8 @@
     "details": [
       {
         "idDetail": 8,
-        "book": {
-          "idBook": 2,
+        "product": {
           "title": "Ecuaciones Diferenciales",
-          "authors": [
-            {
-              "idAuthor": 3,
-              "name": "Joe Fred Garcia Arcos"
-            }
-          ],
           "editorial": {
             "idEditorial": 2,
             "nameEditorial": "NAN"
@@ -409,20 +410,26 @@
           "state": "Usado",
           "literaryGenre": {
             "idLiteraryGenre": 2,
-            "LiteraryGenre": "Matematicas"
+            "literaryGenre": "Matematicas"
           },
           "educationalLevel": {
             "idLevel": 2,
             "nameEducationalLevel": "Universitario"
-          }
+          },
+          "idProduct": 2,
+          "author": [
+            {
+              "idAuthor": 3,
+              "name": "Joe Fred Garcia Arcos"
+            }
+          ],
+          "productType": "Book"
         },
         "quantityProduct": 1
       },
       {
         "idDetail": 9,
-        "journal": {
-          "idJournal": 0,
-          "nameJournal": "Vanidades",
+        "product": {
           "editorial": {
             "idEditorial": 5,
             "nameEditorial": "Vanidades"
@@ -430,7 +437,10 @@
           "yearOfPublication": "2000-01-01",
           "price": 10.0,
           "stock": 45,
-          "state": "Usadas"
+          "state": "Usadas",
+          "idProduct": 0,
+          "title": "Vanidades",
+          "productType": "Journal"
         },
         "quantityProduct": 10
       }
@@ -458,9 +468,7 @@
     "details": [
       {
         "idDetail": 10,
-        "journal": {
-          "idJournal": 0,
-          "nameJournal": "Vanidades",
+        "product": {
           "editorial": {
             "idEditorial": 5,
             "nameEditorial": "Vanidades"
@@ -468,21 +476,17 @@
           "yearOfPublication": "2000-01-01",
           "price": 10.0,
           "stock": 45,
-          "state": "Usadas"
+          "state": "Usadas",
+          "idProduct": 0,
+          "title": "Vanidades",
+          "productType": "Journal"
         },
         "quantityProduct": 5
       },
       {
         "idDetail": 11,
-        "book": {
-          "idBook": 1,
+        "product": {
           "title": "Geometria Analitica",
-          "authors": [
-            {
-              "idAuthor": 2,
-              "name": "Joseph H. Kindle"
-            }
-          ],
           "editorial": {
             "idEditorial": 1,
             "nameEditorial": "Schaum"
@@ -492,30 +496,27 @@
           "state": "Usado",
           "literaryGenre": {
             "idLiteraryGenre": 1,
-            "LiteraryGenre": "Matematicas"
+            "literaryGenre": "Matematicas"
           },
           "educationalLevel": {
             "idLevel": 1,
             "nameEducationalLevel": "Colegial"
-          }
+          },
+          "idProduct": 1,
+          "author": [
+            {
+              "idAuthor": 2,
+              "name": "Joseph H. Kindle"
+            }
+          ],
+          "productType": "Book"
         },
         "quantityProduct": 1
       },
       {
         "idDetail": 12,
-        "book": {
-          "idBook": 0,
+        "product": {
           "title": "Calculo Vectorial",
-          "authors": [
-            {
-              "idAuthor": 0,
-              "name": "Jerrorld E. Marsen"
-            },
-            {
-              "idAuthor": 1,
-              "name": "Anthony J. Tromba"
-            }
-          ],
           "editorial": {
             "idEditorial": 0,
             "nameEditorial": "NAN"
@@ -525,26 +526,31 @@
           "state": "Usado",
           "literaryGenre": {
             "idLiteraryGenre": 0,
-            "LiteraryGenre": "Matematicas"
+            "literaryGenre": "Matematicas"
           },
           "educationalLevel": {
             "idLevel": 0,
             "nameEducationalLevel": "Universitario"
-          }
+          },
+          "idProduct": 0,
+          "author": [
+            {
+              "idAuthor": 0,
+              "name": "Jerrorld E. Marsen"
+            },
+            {
+              "idAuthor": 1,
+              "name": "Anthony J. Tromba"
+            }
+          ],
+          "productType": "Book"
         },
         "quantityProduct": 1
       },
       {
         "idDetail": 13,
-        "book": {
-          "idBook": 2,
+        "product": {
           "title": "Ecuaciones Diferenciales",
-          "authors": [
-            {
-              "idAuthor": 3,
-              "name": "Joe Fred Garcia Arcos"
-            }
-          ],
           "editorial": {
             "idEditorial": 2,
             "nameEditorial": "NAN"
@@ -554,12 +560,20 @@
           "state": "Usado",
           "literaryGenre": {
             "idLiteraryGenre": 2,
-            "LiteraryGenre": "Matematicas"
+            "literaryGenre": "Matematicas"
           },
           "educationalLevel": {
             "idLevel": 2,
             "nameEducationalLevel": "Universitario"
-          }
+          },
+          "idProduct": 2,
+          "author": [
+            {
+              "idAuthor": 3,
+              "name": "Joe Fred Garcia Arcos"
+            }
+          ],
+          "productType": "Book"
         },
         "quantityProduct": 1
       }
