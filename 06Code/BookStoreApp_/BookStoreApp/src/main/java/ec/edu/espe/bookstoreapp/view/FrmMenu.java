@@ -142,37 +142,27 @@ private JPanel createSidebar() {
             () -> showHome());
 
     addSidebarSeparator(sidebar);
-    addSidebarSection(sidebar, "GESTIÓN");
 
-    addSidebarButton(sidebar, "▤", "Consultar libros",
-            () -> showPanel(new PnlBooks()));
-
-    addSidebarButton(sidebar, "▧", "Consultar revistas",
-            () -> showPanel(new PnlJournals()));
-
-    addSidebarButton(sidebar, "🛒", "Nueva venta",
-            () -> showPanel(new PnlNewSale()));
-
-    addSidebarButton(sidebar, "▣", "Registrar compra",
-            () -> showPanel(new PnlPurchase()));
+    SidebarSection management = new SidebarSection("GESTIÓN");
+    management.addButton("▤", "Consultar libros", () -> showPanel(new PnlBooks()));
+    management.addButton("▧", "Consultar revistas", () -> showPanel(new PnlJournals()));
+    management.addButton("🛒", "Nueva venta", () -> showPanel(new PnlNewSale()));
+    management.addButton("▣", "Registrar compra", () -> showPanel(new PnlPurchase()));
+    sidebar.add(management);
 
     addSidebarSeparator(sidebar);
-    addSidebarSection(sidebar, "INVENTARIO");
 
-    addSidebarButton(sidebar, "+", "Agregar libro",
-            () -> showPanel(new PnlAddBook()));
-
-    addSidebarButton(sidebar, "+", "Agregar revista",
-            () -> showPanel(new PnlAddJournals()));
+    SidebarSection inventory = new SidebarSection("INVENTARIO");
+    inventory.addButton("+", "Agregar libro", () -> showPanel(new PnlAddBook()));
+    inventory.addButton("+", "Agregar revista", () -> showPanel(new PnlAddJournals()));
+    sidebar.add(inventory);
 
     addSidebarSeparator(sidebar);
-    addSidebarSection(sidebar, "REPORTES");
 
-    addSidebarButton(sidebar, "▥", "Estado económico",
-            () -> showPanel(new PnlEconomicStatus()));
-
-    addSidebarButton(sidebar, "♙", "Frecuencia de clientes",
-            () -> showPanel(new PnlCustomers()));
+    SidebarSection reports = new SidebarSection("REPORTES");
+    reports.addButton("▥", "Estado económico", () -> showPanel(new PnlEconomicStatus()));
+    reports.addButton("♙", "Frecuencia de clientes", () -> showPanel(new PnlCustomers()));
+    sidebar.add(reports);
 
     sidebar.add(javax.swing.Box.createVerticalGlue());
 
@@ -192,7 +182,6 @@ private void showHome() {
     Content.revalidate();
     Content.repaint();
 }
-
 
 
     /**

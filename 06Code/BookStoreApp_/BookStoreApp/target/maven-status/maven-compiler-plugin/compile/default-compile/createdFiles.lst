@@ -28,6 +28,7 @@ ec\edu\espe\bookstoreapp\model\Author.class
 ec\edu\espe\bookstoreapp\model\Product.class
 ec\edu\espe\bookstoreapp\view\SidebarButton.class
 ec\edu\espe\bookstoreapp\view\PnlAddBook.class
+ec\edu\espe\bookstoreapp\view\SidebarSection$1.class
 ec\edu\espe\bookstoreapp\controller\DataStore$4.class
 ec\edu\espe\bookstoreapp\exception\InvalidValueException.class
 ec\edu\espe\bookstoreapp\controller\DataStore$3.class
@@ -52,6 +53,7 @@ ec\edu\espe\bookstoreapp\model\InvoiceCsvPersistence.class
 ec\edu\espe\bookstoreapp\controller\DataStore$2.class
 ec\edu\espe\bookstoreapp\model\Editorial.class
 ec\edu\espe\bookstoreapp\model\ICalculable.class
+ec\edu\espe\bookstoreapp\view\SidebarSection.class
 ec\edu\espe\bookstoreapp\model\PurchaseDetail.class
 ec\edu\espe\bookstoreapp\controller\JournalController.class
 ec\edu\espe\bookstoreapp\view\PnlJournals.class

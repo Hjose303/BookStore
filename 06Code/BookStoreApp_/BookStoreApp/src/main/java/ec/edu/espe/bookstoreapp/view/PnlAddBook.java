@@ -21,7 +21,7 @@ public class PnlAddBook extends javax.swing.JPanel {
         initComponents();        
         
         lblAddBook.setFont(new java.awt.Font("Georgia", java.awt.Font.BOLD, 20));
-        lblAddBook.setHorizontalAlignment(SwingConstants.CENTER);
+        lblAddBook.setHorizontalAlignment(SwingConstants.CENTER);                
     }
 
     /**

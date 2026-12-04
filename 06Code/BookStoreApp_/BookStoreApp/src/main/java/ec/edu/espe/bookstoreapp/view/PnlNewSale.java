@@ -25,6 +25,7 @@ public class PnlNewSale extends javax.swing.JPanel {
         lblAddProduct.setHorizontalAlignment(SwingConstants.CENTER);
 
         lblTotal.setFont(new java.awt.Font("Georgia", java.awt.Font.BOLD, 15));
+                
     }
 
     /**

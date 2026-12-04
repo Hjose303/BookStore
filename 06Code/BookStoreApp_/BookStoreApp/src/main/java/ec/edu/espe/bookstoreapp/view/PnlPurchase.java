@@ -15,7 +15,7 @@ public class PnlPurchase extends javax.swing.JPanel {
         initComponents();
         
         lblPurchase.setFont(new java.awt.Font("Georgia", java.awt.Font.BOLD, 20));
-        lblPurchase.setHorizontalAlignment(SwingConstants.CENTER);
+        lblPurchase.setHorizontalAlignment(SwingConstants.CENTER);                
     }
 
     /**
