@@ -1,7 +1,6 @@
 package ec.edu.espe.bookstoreapp.view;
 
-import ec.edu.espe.bookstoreapp.controller.DataStore;
-import ec.edu.espe.bookstoreapp.controller.Operations;
+import ec.edu.espe.bookstoreapp.controller.JournalController;
 
 import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
@@ -11,6 +10,8 @@ import javax.swing.SwingConstants;
  * @author Julian Olalla, 404 Founders, @ESPE
  */
 public class PnlJournals extends javax.swing.JPanel {
+    
+    private final JournalController journalController = new JournalController();
 
     /**
      * Creates new form PnlJournals
@@ -114,6 +115,7 @@ public class PnlJournals extends javax.swing.JPanel {
         );
 
         btmAddJournal.setText("Agregar revista");
+        btmAddJournal.addActionListener(this::btmAddJournalActionPerformed);
 
         btmCancel.setText("Cancelar");
         btmCancel.addActionListener(this::btmCancelActionPerformed);
@@ -180,7 +182,8 @@ public class PnlJournals extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btmShowAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btmShowAllActionPerformed
-        // TODO add your handling code here:
+        txtTitle.setText("");
+        search();
     }//GEN-LAST:event_btmShowAllActionPerformed
 
     private void btmCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btmCancelActionPerformed
@@ -196,32 +199,21 @@ public class PnlJournals extends javax.swing.JPanel {
         }
     }//GEN-LAST:event_btmCancelActionPerformed
 
+    private void btmAddJournalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btmAddJournalActionPerformed
+        java.awt.Window w = javax.swing.SwingUtilities.getWindowAncestor(this);
+        if (w instanceof FrmMenu menu) {
+            menu.showPanel(new PnlAddJournals());
+        }
+    }//GEN-LAST:event_btmAddJournalActionPerformed
+
     // ---- Logic: connects the form with the model/controller classes ----
     private void initLogic() {
-        btmShowAll.addActionListener(e -> {
-            txtTitle.setText("");
-            search();
-        });
         txtTitle.addActionListener(e -> search());
-        btmAddJournal.addActionListener(e -> {
-            java.awt.Window w = javax.swing.SwingUtilities.getWindowAncestor(this);
-            if (w instanceof FrmMenu menu) {
-                menu.showPanel(new PnlAddJournals());
-            }
-        });
         search();
     }
-
+    
     private void search() {
-        java.util.ArrayList<ec.edu.espe.bookstoreapp.model.Journal> all = DataStore.getJournals();
-        java.util.ArrayList<ec.edu.espe.bookstoreapp.model.Journal> safeAll = new java.util.ArrayList<>(all);
-        safeAll.removeIf(java.util.Objects::isNull);
-
-        String title = txtTitle.getText().trim();
-        java.util.ArrayList<ec.edu.espe.bookstoreapp.model.Journal> result = title.isEmpty()
-                ? new java.util.ArrayList<>(safeAll)
-                : Operations.searchJournalByTitle(title, safeAll);
-        result.removeIf(java.util.Objects::isNull);
+        java.util.ArrayList<ec.edu.espe.bookstoreapp.model.Journal> result = journalController.search(txtTitle.getText());
 
         javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) tblJournals.getModel();
         model.setRowCount(0);
@@ -237,7 +229,7 @@ public class PnlJournals extends javax.swing.JPanel {
             });
         }
 
-        lblCount.setText("Mostrando " + result.size() + " de " + safeAll.size() + " revistas");
+        lblCount.setText("Mostrando " + result.size() + " de " + journalController.countJournals() + " revistas");
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

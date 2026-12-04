@@ -1,7 +1,6 @@
 package ec.edu.espe.bookstoreapp.view;
 
-import ec.edu.espe.bookstoreapp.controller.DataStore;
-import ec.edu.espe.bookstoreapp.controller.Operations;
+import ec.edu.espe.bookstoreapp.controller.BookController;
 
 import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
@@ -11,13 +10,14 @@ import javax.swing.SwingConstants;
  * @author Julian Olalla, 404 Founders, @ESPE
  */
 public class PnlBooks extends javax.swing.JPanel {
+    
+    private final BookController bookController = new BookController();    
 
     /**
      * Creates new form PnlBooks
      */
     public PnlBooks() {
-        initComponents();
-        initLogic();
+        initComponents();        
 
         lblBooks.setFont(new java.awt.Font("Georgia", java.awt.Font.BOLD, 20));
         lblBooks.setHorizontalAlignment(SwingConstants.CENTER);
@@ -77,8 +77,10 @@ public class PnlBooks extends javax.swing.JPanel {
         jLabel5.setText("Solo con stock:");
 
         btnSearch.setText("Buscar");
+        btnSearch.addActionListener(this::btnSearchActionPerformed);
 
         btnShowAll.setText("Mostrar todos");
+        btnShowAll.addActionListener(this::btnShowAllActionPerformed);
 
         lblCount.setText("Mostrando 0 de 0 libros");
 
@@ -142,6 +144,7 @@ public class PnlBooks extends javax.swing.JPanel {
         );
 
         btmAdd.setText("Agregar libro");
+        btmAdd.addActionListener(this::btmAddActionPerformed);
 
         btmCancel.setText("Cancelar");
         btmCancel.addActionListener(this::btmCancelActionPerformed);
@@ -223,41 +226,27 @@ public class PnlBooks extends javax.swing.JPanel {
         }
     }//GEN-LAST:event_btmCancelActionPerformed
 
-    // ---- Logic: connects the form with the model/controller classes ----
-    private void initLogic() {
-        btnSearch.addActionListener(e -> search());
-        btnShowAll.addActionListener(e -> {
-            txtTitle.setText("");
-            txtAuthor.setText("");
-            chkOnlyStock.setSelected(false);
-            search();
-        });
-        btmAdd.addActionListener(e -> {
-            java.awt.Window w = javax.swing.SwingUtilities.getWindowAncestor(this);
-            if (w instanceof FrmMenu menu) {
-                menu.showPanel(new PnlAddBook());
-            }
-        });
+    private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
         search();
-    }
+    }//GEN-LAST:event_btnSearchActionPerformed
 
+    private void btnShowAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnShowAllActionPerformed
+        txtTitle.setText("");
+        txtAuthor.setText("");
+        chkOnlyStock.setSelected(false);
+        search();
+    }//GEN-LAST:event_btnShowAllActionPerformed
+
+    private void btmAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btmAddActionPerformed
+        java.awt.Window w = javax.swing.SwingUtilities.getWindowAncestor(this);
+        if (w instanceof FrmMenu menu) {
+            menu.showPanel(new PnlAddBook());
+        }
+    }//GEN-LAST:event_btmAddActionPerformed
+    
     private void search() {
-        java.util.ArrayList<ec.edu.espe.bookstoreapp.model.Book> all = DataStore.getBooks();
-        java.util.ArrayList<ec.edu.espe.bookstoreapp.model.Book> result = new java.util.ArrayList<>(all);
-        result.removeIf(java.util.Objects::isNull);
-
-        String title = txtTitle.getText().trim();
-        String author = txtAuthor.getText().trim();
-
-        if (!title.isEmpty()) {
-            result.retainAll(Operations.searchBookByTitle(title, all));
-        }
-        if (!author.isEmpty()) {
-            result.retainAll(Operations.searchBookByAuthor(author, all));
-        }
-        if (chkOnlyStock.isSelected()) {
-            result.removeIf(book -> book.getStock() <= 0);
-        }
+        java.util.ArrayList<ec.edu.espe.bookstoreapp.model.Book> result = bookController.search(
+                txtTitle.getText(), txtAuthor.getText(), chkOnlyStock.isSelected());
 
         javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) tblBooks.getModel();
         model.setRowCount(0);
@@ -287,7 +276,7 @@ public class PnlBooks extends javax.swing.JPanel {
             });
         }
 
-        lblCount.setText("Mostrando " + result.size() + " de " + all.size() + " libros");
+        lblCount.setText("Mostrando " + result.size() + " de " + bookController.countBooks() + " libros");
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

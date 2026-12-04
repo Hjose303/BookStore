@@ -1,8 +1,9 @@
 package ec.edu.espe.bookstoreapp.view;
 
 import ec.edu.espe.bookstoreapp.controller.Operations;
+import ec.edu.espe.bookstoreapp.exception.InvalidValueException;
 import ec.edu.espe.bookstoreapp.model.UserMongoPersistence;
-import java.util.Scanner;
+import ec.edu.espe.bookstoreapp.controller.AuthController;
 import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
 
@@ -13,6 +14,8 @@ import javax.swing.SwingConstants;
 public class FrmCreateAccount extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmCreateAccount.class.getName());
+    
+    private final AuthController authController = new AuthController();
 
     /**
      * Creates new form FrmCreateAccount
@@ -164,22 +167,15 @@ public class FrmCreateAccount extends javax.swing.JFrame {
         String password = new String(pwdPassword.getPassword());
         String confirmPassword = new String(pwdConfirmPassword.getPassword());
 
-        if (userName.isEmpty() || password.isEmpty()) {
-            JOptionPane.showMessageDialog(rootPane, "Ingrese usuario y contraseña");
-            return;
-        }
-        if (!password.equals(confirmPassword)) {
-            JOptionPane.showMessageDialog(rootPane, "Las contraseñas no coinciden");
-            return;
-        }
-
         try {
-            if (UserMongoPersistence.saveUser(userName, Operations.encryptPassword(password))) {
+            if (authController.register(userName, password, confirmPassword)) {
                 JOptionPane.showMessageDialog(rootPane, "Cuenta creada con éxito");
                 this.dispose();
             } else {
                 JOptionPane.showMessageDialog(rootPane, "El usuario ya existe");
             }
+        } catch (InvalidValueException ex) {
+            JOptionPane.showMessageDialog(rootPane, ex.getMessage());
         } catch (RuntimeException ex) {
             logger.log(java.util.logging.Level.SEVERE, null, ex);
             JOptionPane.showMessageDialog(rootPane, "No se pudo guardar en MongoDB: " + ex.getMessage());

@@ -1,6 +1,7 @@
 package ec.edu.espe.bookstoreapp.view;
 
 import ec.edu.espe.bookstoreapp.controller.DataStore;
+import ec.edu.espe.bookstoreapp.controller.JournalController;
 import ec.edu.espe.bookstoreapp.controller.Operations;
 import ec.edu.espe.bookstoreapp.exception.InvalidValueException;
 
@@ -12,6 +13,8 @@ import javax.swing.SwingConstants;
  * @author Julian Olalla, 404 Founders, @ESPE
  */
 public class PnlAddJournals extends javax.swing.JPanel {
+    
+    private final JournalController journalController = new JournalController();
 
     /**
      * Creates new form PnlAddJournals
@@ -153,6 +156,7 @@ public class PnlAddJournals extends javax.swing.JPanel {
         );
 
         btmSave.setText("Guardar");
+        btmSave.addActionListener(this::btmSaveActionPerformed);
 
         btmCancel.setText("Cancelar");
         btmCancel.addActionListener(this::btmCancelActionPerformed);
@@ -225,6 +229,27 @@ public class PnlAddJournals extends javax.swing.JPanel {
     private void txtNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNameActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtNameActionPerformed
+
+    private void btmSaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btmSaveActionPerformed
+        try {
+            journalController.addJournal(txtName.getText(), txtEditorial.getText(), txtYear.getText(),
+                    txtPrice.getText(), txtStock.getText(), String.valueOf(cmbState.getSelectedItem()));
+
+            javax.swing.JOptionPane.showMessageDialog(this, "Revista agregada exitosamente al inventario.");
+            txtName.setText("");
+            txtEditorial.setText("");
+            txtPrice.setText("");
+            txtStock.setText("");
+            txtYear.setText("");
+            cmbState.setSelectedIndex(0);
+        } catch (NumberFormatException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Anio, precio y stock deben ser numeros validos.", "Dato invalido", javax.swing.JOptionPane.ERROR_MESSAGE);
+        } catch (InvalidValueException | IllegalArgumentException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    ex.getMessage(), "Dato invalido", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btmSaveActionPerformed
 
 
 

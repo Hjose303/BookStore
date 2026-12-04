@@ -179,11 +179,17 @@
           <Properties>
             <Property name="text" type="java.lang.String" value="Buscar"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnSearchActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="btnShowAll">
           <Properties>
             <Property name="text" type="java.lang.String" value="Mostrar todos"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnShowAllActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JLabel" name="lblCount">
           <Properties>
@@ -227,6 +233,9 @@
           <Properties>
             <Property name="text" type="java.lang.String" value="Agregar libro"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btmAddActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="btmCancel">
           <Properties>

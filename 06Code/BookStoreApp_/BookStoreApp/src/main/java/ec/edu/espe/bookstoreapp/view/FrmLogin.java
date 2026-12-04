@@ -1,7 +1,6 @@
 package ec.edu.espe.bookstoreapp.view;
 
-import ec.edu.espe.bookstoreapp.controller.Operations;
-import ec.edu.espe.bookstoreapp.model.UserMongoPersistence;
+import ec.edu.espe.bookstoreapp.controller.AuthController;
 import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
 
@@ -12,6 +11,8 @@ import javax.swing.SwingConstants;
 public class FrmLogin extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmLogin.class.getName());
+    
+    private final AuthController authController = new AuthController();
 
     /**
      * Creates new form FrmLogin
@@ -355,7 +356,7 @@ public class FrmLogin extends javax.swing.JFrame {
         String password = new String(pwdPassword.getPassword());
 
         try {
-            if (UserMongoPersistence.validateUser(userName, Operations.encryptPassword(password))) {
+            if (authController.authenticate(userName, password)) {
                 FrmMenu frmMenu = new FrmMenu();
                 this.setVisible(false);
                 frmMenu.setVisible(true);

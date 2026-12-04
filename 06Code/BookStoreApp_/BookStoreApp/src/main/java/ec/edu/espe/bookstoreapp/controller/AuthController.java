@@ -1,6 +1,8 @@
 package ec.edu.espe.bookstoreapp.controller;
 
+import ec.edu.espe.bookstoreapp.exception.InvalidValueException;
 import ec.edu.espe.bookstoreapp.model.Administrator;
+import ec.edu.espe.bookstoreapp.model.UserMongoPersistence;
 
 /**
  *
@@ -19,6 +21,20 @@ public class AuthController {
 
     public boolean login(String username, String password) {
         return this.currentAdmin != null && this.currentAdmin.validateCredentials(username, password);
+    }
+    
+    public boolean authenticate(String userName, String password) {
+        return UserMongoPersistence.validateUser(userName, Operations.encryptPassword(password));
+    }
+    
+    public boolean register(String userName, String password, String confirmPassword) throws InvalidValueException {
+        if (userName.isEmpty() || password.isEmpty()) {
+            throw new InvalidValueException("Ingrese usuario y contraseña");
+        }
+        if (!password.equals(confirmPassword)) {
+            throw new InvalidValueException("Las contraseñas no coinciden");
+        }
+        return UserMongoPersistence.saveUser(userName, Operations.encryptPassword(password));
     }
 
     public void logout() {

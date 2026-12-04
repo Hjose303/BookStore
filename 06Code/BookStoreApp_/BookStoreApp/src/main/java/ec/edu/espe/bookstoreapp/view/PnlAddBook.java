@@ -1,10 +1,7 @@
 package ec.edu.espe.bookstoreapp.view;
 
-import ec.edu.espe.bookstoreapp.controller.DataStore;
-import ec.edu.espe.bookstoreapp.controller.Operations;
 import ec.edu.espe.bookstoreapp.exception.InvalidValueException;
-import ec.edu.espe.bookstoreapp.model.Book;
-import ec.edu.espe.bookstoreapp.model.BookMongoPersistence;
+import ec.edu.espe.bookstoreapp.controller.BookController;
 
 import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
@@ -14,13 +11,14 @@ import javax.swing.SwingConstants;
  * @author Julian Olalla, 404 Founders, @ESPE
  */
 public class PnlAddBook extends javax.swing.JPanel {
+    
+    private final BookController bookController = new BookController();
 
     /**
      * Creates new form PnlAddJournal
      */
     public PnlAddBook() {
-        initComponents();
-        initLogic();
+        initComponents();        
         
         lblAddBook.setFont(new java.awt.Font("Georgia", java.awt.Font.BOLD, 20));
         lblAddBook.setHorizontalAlignment(SwingConstants.CENTER);
@@ -177,6 +175,7 @@ public class PnlAddBook extends javax.swing.JPanel {
         );
 
         btmSave.setText("Guardar");
+        btmSave.addActionListener(this::btmSaveActionPerformed);
 
         btmCancel.setText("Cancelar");
         btmCancel.addActionListener(this::btmCancelActionPerformed);
@@ -247,41 +246,11 @@ public class PnlAddBook extends javax.swing.JPanel {
         }
     }//GEN-LAST:event_btmCancelActionPerformed
 
-
-
-    // ---- Logic: connects the form with the model/controller classes ----
-    private void initLogic() {
-        btmSave.addActionListener(e -> saveBook());
-    }
-
-    private void saveBook() {
+    private void btmSaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btmSaveActionPerformed
         try {
-            String title = txtTitle.getText().trim();
-            String editorial = txtEditorial.getText().trim();
-            String genre = txtGenre.getText().trim();
-            if (title.isEmpty() || editorial.isEmpty() || genre.isEmpty()) {
-                throw new InvalidValueException("Titulo, editorial y genero literario son obligatorios.");
-            }
-
-            java.util.ArrayList<String> authors = new java.util.ArrayList<>();
-            for (String name : txtAuthor.getText().split(",")) {
-                if (!name.isBlank()) {
-                    authors.add(name.trim());
-                }
-            }
-            if (authors.isEmpty()) {
-                throw new InvalidValueException("Ingrese al menos un autor (separe varios con comas).");
-            }
-
-            float price = Float.parseFloat(txtPrice.getText().trim());
-            Operations.requireNonNegative(price, "precio");
-            int stock = Integer.parseInt(txtStock.getText().trim());
-            Operations.requireInRange(stock, 0, 1000000, "stock inicial");
-
-            Book book = Operations.addBook(DataStore.getBooks(), title, authors, editorial, price, stock,
-                    String.valueOf(cmbState.getSelectedItem()), genre,
-                    String.valueOf(cmbLevel.getSelectedItem()));
-            BookMongoPersistence.saveBook(book);
+            bookController.addBook(txtTitle.getText(), txtAuthor.getText(), txtEditorial.getText(),
+                    txtPrice.getText(), txtStock.getText(), String.valueOf(cmbState.getSelectedItem()),
+                    txtGenre.getText(), String.valueOf(cmbLevel.getSelectedItem()));
 
             javax.swing.JOptionPane.showMessageDialog(this, "Libro agregado exitosamente al inventario.");
             clearFields();
@@ -291,8 +260,8 @@ public class PnlAddBook extends javax.swing.JPanel {
         } catch (InvalidValueException | IllegalArgumentException ex) {
             javax.swing.JOptionPane.showMessageDialog(this,
                     ex.getMessage(), "Dato invalido", javax.swing.JOptionPane.ERROR_MESSAGE);
-        }
-    }
+        }                                           
+    }//GEN-LAST:event_btmSaveActionPerformed
 
     private void clearFields() {
         txtTitle.setText("");
@@ -303,7 +272,7 @@ public class PnlAddBook extends javax.swing.JPanel {
         txtGenre.setText("");
         cmbState.setSelectedIndex(0);
         cmbLevel.setSelectedIndex(0);
-    }
+    }    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btmCancel;
