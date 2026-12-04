@@ -85,9 +85,6 @@ public class ReportGenerator implements IReportable {
         return total;
     }
 
-    /**
-     * Total comprado en el periodo (mismas reglas de fechas que las ventas).
-     */
     public float calculateTotalPurchases(LocalDate startDate, LocalDate endDate) {
         float total = 0.0f;
         for (Purchase purchase : purchases) {
@@ -98,9 +95,6 @@ public class ReportGenerator implements IReportable {
         return total;
     }
 
-    /**
-     * Balance neto del periodo: ventas - compras.
-     */
     public float calculateNetBalance(LocalDate startDate, LocalDate endDate) {
         return calculateTotalSales(startDate, endDate)
                 - calculateTotalPurchases(startDate, endDate);

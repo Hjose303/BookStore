@@ -50,11 +50,6 @@ public class JsonPersistence {
             .registerTypeAdapterFactory(new ProductAdapterFactory())
             .create();
 
-    /**
-     * Product es abstracta, por lo que Gson no puede reconstruirla al leer
-     * ventas y compras. Este adaptador guarda el tipo concreto en el campo
-     * "productType" ("Book" o "Journal") y lo usa para recrear el objeto.
-     */
     private static class ProductAdapterFactory implements TypeAdapterFactory {
 
         private static final String TYPE_FIELD = "productType";
