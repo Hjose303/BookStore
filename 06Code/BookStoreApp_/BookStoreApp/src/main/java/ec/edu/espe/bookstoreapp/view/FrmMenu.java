@@ -143,7 +143,7 @@ private JPanel createSidebar() {
 
     addSidebarSeparator(sidebar);
 
-    SidebarSection management = new SidebarSection("GESTIÓN");
+    SidebarSection management = new SidebarSection("GESTIÓN", false);
     management.addButton("▤", "Consultar libros", () -> showPanel(new PnlBooks()));
     management.addButton("▧", "Consultar revistas", () -> showPanel(new PnlJournals()));
     management.addButton("🛒", "Nueva venta", () -> showPanel(new PnlNewSale()));
