@@ -158,6 +158,8 @@ public class FrmMenu extends javax.swing.JFrame {
         reports.addButton("♙", "Frecuencia de clientes", () -> showPanel(new PnlCustomers()));
         reports.addButton("▤", "Reporte de compras (CSV)", this::exportPurchasesReportCsv);
         reports.addButton("▤", "Reporte de compras (PDF)", this::exportPurchasesReportPdf);
+        reports.addButton("▤", "Reporte de ventas (CSV)", this::exportSalesReportCsv);
+        reports.addButton("▤", "Reporte de ventas (PDF)", this::exportSalesReportPdf);
         sidebar.add(reports);
 
         sidebar.add(javax.swing.Box.createVerticalGlue());
@@ -199,6 +201,38 @@ public class FrmMenu extends javax.swing.JFrame {
             javax.swing.JOptionPane.showMessageDialog(this,
                     "No se pudo generar el reporte de compras en PDF: " + ex.getMessage(),
                     "Reporte de compras", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void exportSalesReportCsv() {
+        try {
+            java.nio.file.Path file = new ec.edu.espe.bookstoreapp.controller.ReportController()
+                    .exportSalesReportCsv();
+            FileSaveHelper.saveCopy(this, file, "Guardar reporte de ventas");
+        } catch (ec.edu.espe.bookstoreapp.exception.InvalidValueException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this, ex.getMessage(),
+                    "Reporte de ventas", javax.swing.JOptionPane.WARNING_MESSAGE);
+        } catch (java.io.IOException ex) {
+            logger.log(java.util.logging.Level.SEVERE, "No se pudo generar el reporte de ventas", ex);
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "No se pudo generar el reporte de ventas: " + ex.getMessage(),
+                    "Reporte de ventas", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void exportSalesReportPdf() {
+        try {
+            java.nio.file.Path file = new ec.edu.espe.bookstoreapp.controller.ReportController()
+                    .exportSalesReportPdf();
+            FileSaveHelper.saveCopy(this, file, "Guardar reporte de ventas (PDF)");
+        } catch (ec.edu.espe.bookstoreapp.exception.InvalidValueException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this, ex.getMessage(),
+                    "Reporte de ventas", javax.swing.JOptionPane.WARNING_MESSAGE);
+        } catch (java.io.IOException ex) {
+            logger.log(java.util.logging.Level.SEVERE, "No se pudo generar el reporte de ventas en PDF", ex);
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "No se pudo generar el reporte de ventas en PDF: " + ex.getMessage(),
+                    "Reporte de ventas", javax.swing.JOptionPane.ERROR_MESSAGE);
         }
     }
 

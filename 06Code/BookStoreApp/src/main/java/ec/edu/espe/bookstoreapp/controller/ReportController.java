@@ -5,6 +5,8 @@ import ec.edu.espe.bookstoreapp.model.Customer;
 import ec.edu.espe.bookstoreapp.model.Purchase;
 import ec.edu.espe.bookstoreapp.model.PurchaseCsvPersistence;
 import ec.edu.espe.bookstoreapp.model.PurchasePdfPersistence;
+import ec.edu.espe.bookstoreapp.model.SaleCsvPersistence;
+import ec.edu.espe.bookstoreapp.model.SalePdfPersistence;
 import ec.edu.espe.bookstoreapp.model.Sale;
 import java.io.IOException;
 import java.nio.file.Path;
@@ -98,5 +100,22 @@ public class ReportController {
             throw new InvalidValueException("No hay compras registradas para generar el reporte.");
         }
         return PurchasePdfPersistence.generatePurchaseReport(purchases);
+    }
+    
+        public Path exportSalesReportCsv() throws InvalidValueException, IOException {
+        return SaleCsvPersistence.generateSalesReport(loadSalesForReport());
+    }
+
+    public Path exportSalesReportPdf() throws InvalidValueException, IOException {
+        return SalePdfPersistence.generateSalesReport(loadSalesForReport());
+    }
+
+    private ArrayList<Sale> loadSalesForReport() throws InvalidValueException {
+        DataStore.refresh();
+        ArrayList<Sale> sales = DataStore.getSales();
+        if (sales.isEmpty()) {
+            throw new InvalidValueException("No hay ventas registradas para generar el reporte.");
+        }
+        return sales;
     }
 }
