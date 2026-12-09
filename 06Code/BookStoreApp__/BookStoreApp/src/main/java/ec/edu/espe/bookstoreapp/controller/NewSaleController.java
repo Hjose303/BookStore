@@ -5,11 +5,13 @@ import ec.edu.espe.bookstoreapp.exception.InvalidValueException;
 import ec.edu.espe.bookstoreapp.model.Book;
 import ec.edu.espe.bookstoreapp.model.Customer;
 import ec.edu.espe.bookstoreapp.model.InvoiceCsvPersistence;
+import ec.edu.espe.bookstoreapp.model.InvoicePdfPersistence;
 import ec.edu.espe.bookstoreapp.model.Journal;
 import ec.edu.espe.bookstoreapp.model.Product;
 import ec.edu.espe.bookstoreapp.model.Sale;
 import java.util.ArrayList;
 import java.util.List;
+import java.nio.file.Path;
 
 public class NewSaleController {
 
@@ -48,10 +50,14 @@ public class NewSaleController {
 
         private final float change;
         private final String invoiceInfo;
+        private final Path csvFile;
+        private final Path pdfFile;
 
-        SaleResult(float change, String invoiceInfo) {
+        SaleResult(float change, String invoiceInfo, Path csvFile, Path pdfFile) {
             this.change = change;
             this.invoiceInfo = invoiceInfo;
+            this.csvFile = csvFile;
+            this.pdfFile = pdfFile;
         }
 
         public float getChange() {
@@ -60,6 +66,14 @@ public class NewSaleController {
 
         public String getInvoiceInfo() {
             return invoiceInfo;
+        }
+
+        public Path getCsvFile() {
+            return csvFile;
+        }
+
+        public Path getPdfFile() {
+            return pdfFile;
         }
     }
 
@@ -155,16 +169,31 @@ public class NewSaleController {
             throw new InvalidValueException("No se pudo registrar el pago (stock o monto no validos).");
         }
 
-        String invoiceInfo;
+        // Guardado inmediato en MongoDB (venta + stock de libros + clientes, etc.)
+        String dbInfo = "";
         try {
-            invoiceInfo = "\nFactura: " + InvoiceCsvPersistence.generateInvoice(sale).toAbsolutePath();
-        } catch (java.io.IOException ex) {
-            invoiceInfo = "\nNo se pudo generar la factura CSV: " + ex.getMessage();
+            DataStore.saveSale(sale);
+        } catch (RuntimeException ex) {
+            dbInfo = "\nNo se pudo guardar la venta en la base de datos: " + ex.getMessage();
         }
-        DataStore.save();
+
+        StringBuilder invoiceInfo = new StringBuilder();
+        Path csvFile = null;
+        Path pdfFile = null;
+        try {
+            csvFile = InvoiceCsvPersistence.generateInvoice(sale);            
+        } catch (java.io.IOException ex) {
+            invoiceInfo.append("\nNo se pudo generar la factura CSV: ").append(ex.getMessage());
+        }
+        try {
+            pdfFile = InvoicePdfPersistence.generateInvoice(sale);            
+        } catch (java.io.IOException ex) {
+            invoiceInfo.append("\nNo se pudo generar la factura PDF: ").append(ex.getMessage());
+        }
+        invoiceInfo.append(dbInfo);
 
         cart.clear();
-        return new SaleResult(paid - total, invoiceInfo);
+        return new SaleResult(paid - total, invoiceInfo.toString(), csvFile, pdfFile);
     }
 
     private int quantityInCart(Product product) {

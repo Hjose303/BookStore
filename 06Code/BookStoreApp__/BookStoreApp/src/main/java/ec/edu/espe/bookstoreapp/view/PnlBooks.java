@@ -51,6 +51,12 @@ public class PnlBooks extends javax.swing.JPanel {
         jScrollPane2 = new javax.swing.JScrollPane();
         tblBooks = new javax.swing.JTable();
 
+        setBackground(new java.awt.Color(51, 51, 51));
+
+        jPanel1.setBackground(new java.awt.Color(51, 51, 51));
+
+        lblBooks.setBackground(new java.awt.Color(255, 255, 255));
+        lblBooks.setForeground(new java.awt.Color(255, 255, 255));
         lblBooks.setText("LIBROS");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -66,14 +72,24 @@ public class PnlBooks extends javax.swing.JPanel {
                 .addComponent(lblBooks, javax.swing.GroupLayout.DEFAULT_SIZE, 30, Short.MAX_VALUE))
         );
 
+        jPanel2.setBackground(new java.awt.Color(51, 51, 51));
+
+        jLabel2.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
         jLabel2.setText("Buscar por:");
 
+        jLabel3.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel3.setForeground(new java.awt.Color(255, 255, 255));
         jLabel3.setText("Título:");
 
+        jLabel4.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel4.setForeground(new java.awt.Color(255, 255, 255));
         jLabel4.setText("Autor:");
 
         chkOnlyStock.setText("Stock");
 
+        jLabel5.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel5.setForeground(new java.awt.Color(255, 255, 255));
         jLabel5.setText("Solo con stock:");
 
         btnSearch.setText("Buscar");
@@ -82,6 +98,8 @@ public class PnlBooks extends javax.swing.JPanel {
         btnShowAll.setText("Mostrar todos");
         btnShowAll.addActionListener(this::btnShowAllActionPerformed);
 
+        lblCount.setBackground(new java.awt.Color(255, 255, 255));
+        lblCount.setForeground(new java.awt.Color(255, 255, 255));
         lblCount.setText("Mostrando 0 de 0 libros");
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
@@ -143,6 +161,8 @@ public class PnlBooks extends javax.swing.JPanel {
                 .addGap(319, 319, 319))
         );
 
+        jPanel3.setBackground(new java.awt.Color(51, 51, 51));
+
         btmAdd.setText("Agregar libro");
         btmAdd.addActionListener(this::btmAddActionPerformed);
 
@@ -160,6 +180,8 @@ public class PnlBooks extends javax.swing.JPanel {
                 "Título", "Autor", "Editorial", "Precio", "Stock", "Genero", "Estado", "Nivel edu."
             }
         ));
+        tblBooks.setGridColor(new java.awt.Color(255, 255, 255));
+        tblBooks.setSelectionBackground(new java.awt.Color(255, 255, 255));
         jScrollPane2.setViewportView(tblBooks);
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
@@ -216,7 +238,8 @@ public class PnlBooks extends javax.swing.JPanel {
                 this,
                 "Toda la informacion escrita se borrara.\nDesea continuar?",
                 "Borrar datos",
-                JOptionPane.YES_NO_OPTION
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.WARNING_MESSAGE
         );
 
         if (option == JOptionPane.YES_OPTION) {

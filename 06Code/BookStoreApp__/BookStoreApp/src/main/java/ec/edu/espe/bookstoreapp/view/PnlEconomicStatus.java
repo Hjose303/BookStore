@@ -72,28 +72,49 @@ public class PnlEconomicStatus extends javax.swing.JPanel {
         lblBalanceText = new javax.swing.JLabel();
         lblExpenses = new javax.swing.JLabel();
 
+        setBackground(new java.awt.Color(51, 51, 51));
+
+        jPanel1.setBackground(new java.awt.Color(51, 51, 51));
+
+        lblEconomicStatus.setBackground(new java.awt.Color(255, 255, 255));
+        lblEconomicStatus.setForeground(new java.awt.Color(255, 255, 255));
         lblEconomicStatus.setText("ESTADO ECONÓMICO");
 
+        jPanel2.setBackground(new java.awt.Color(51, 51, 51));
+
+        lblStart.setBackground(new java.awt.Color(255, 255, 255));
+        lblStart.setForeground(new java.awt.Color(255, 255, 255));
         lblStart.setText("Desde:");
 
+        lblEnd.setBackground(new java.awt.Color(255, 255, 255));
+        lblEnd.setForeground(new java.awt.Color(255, 255, 255));
         lblEnd.setText("Hasta:");
 
         btmCalculate.setText("Calcular");
 
+        lblIncomeText.setBackground(new java.awt.Color(255, 255, 255));
+        lblIncomeText.setForeground(new java.awt.Color(255, 255, 255));
         lblIncomeText.setText("Ingresos por ventas:");
-        lblIncomeText.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
-        lblBalance.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        lblBalance.setBackground(new java.awt.Color(255, 255, 255));
+        lblBalance.setForeground(new java.awt.Color(255, 255, 255));
+        lblBalance.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
+        lblExpensesText.setBackground(new java.awt.Color(255, 255, 255));
+        lblExpensesText.setForeground(new java.awt.Color(255, 255, 255));
         lblExpensesText.setText("Gastos por compras:");
-        lblExpensesText.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
-        lblIncome.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        lblIncome.setBackground(new java.awt.Color(255, 255, 255));
+        lblIncome.setForeground(new java.awt.Color(255, 255, 255));
+        lblIncome.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
+        lblBalanceText.setBackground(new java.awt.Color(255, 255, 255));
+        lblBalanceText.setForeground(new java.awt.Color(255, 255, 255));
         lblBalanceText.setText("Balance:");
-        lblBalanceText.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
-        lblExpenses.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        lblExpenses.setBackground(new java.awt.Color(255, 255, 255));
+        lblExpenses.setForeground(new java.awt.Color(255, 255, 255));
+        lblExpenses.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);

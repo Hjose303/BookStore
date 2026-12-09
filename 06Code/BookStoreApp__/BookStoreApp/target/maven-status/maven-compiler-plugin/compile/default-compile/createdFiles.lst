@@ -3,6 +3,7 @@ ec\edu\espe\bookstoreapp\controller\NewSaleController$SaleResult.class
 ec\edu\espe\bookstoreapp\model\JsonPersistence$ProductAdapterFactory$1.class
 ec\edu\espe\bookstoreapp\model\PaymentMethod.class
 ec\edu\espe\bookstoreapp\model\PurchaseCsvPersistence.class
+ec\edu\espe\bookstoreapp\controller\DataStore$5.class
 ec\edu\espe\bookstoreapp\model\Sale.class
 ec\edu\espe\bookstoreapp\model\SaleDetail.class
 ec\edu\espe\bookstoreapp\view\PnlAddJournals.class
@@ -12,9 +13,11 @@ ec\edu\espe\bookstoreapp\model\Payment.class
 ec\edu\espe\bookstoreapp\model\EducationalLevel.class
 ec\edu\espe\bookstoreapp\view\PnlPurchase.class
 ec\edu\espe\bookstoreapp\controller\SaleController.class
+ec\edu\espe\bookstoreapp\model\SaleMongoPersistence.class
 ec\edu\espe\bookstoreapp\controller\ReportController.class
 ec\edu\espe\bookstoreapp\view\PnlEconomicStatus.class
 ec\edu\espe\bookstoreapp\controller\DataStore.class
+ec\edu\espe\bookstoreapp\model\InvoicePdfPersistence.class
 ec\edu\espe\bookstoreapp\model\UserMongoPersistence.class
 ec\edu\espe\bookstoreapp\view\PnlCustomers$1.class
 ec\edu\espe\bookstoreapp\controller\IdManager.class
@@ -27,6 +30,7 @@ ec\edu\espe\bookstoreapp\view\SidebarButton$1.class
 ec\edu\espe\bookstoreapp\controller\DataStore$1.class
 ec\edu\espe\bookstoreapp\view\PnlNewSale.class
 ec\edu\espe\bookstoreapp\view\FrmLogin.class
+ec\edu\espe\bookstoreapp\view\FileSaveHelper.class
 ec\edu\espe\bookstoreapp\model\Author.class
 ec\edu\espe\bookstoreapp\model\Product.class
 ec\edu\espe\bookstoreapp\view\SidebarButton.class

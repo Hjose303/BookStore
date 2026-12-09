@@ -43,6 +43,12 @@ public class PnlCustomers extends javax.swing.JPanel {
         lblCountText = new javax.swing.JLabel();
         lblCount = new javax.swing.JLabel();
 
+        setBackground(new java.awt.Color(51, 51, 51));
+
+        jPanel1.setBackground(new java.awt.Color(51, 51, 51));
+
+        lblCustomers.setBackground(new java.awt.Color(255, 255, 255));
+        lblCustomers.setForeground(new java.awt.Color(255, 255, 255));
         lblCustomers.setText("CLIENTES");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -54,7 +60,7 @@ public class PnlCustomers extends javax.swing.JPanel {
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap(23, Short.MAX_VALUE)
+                .addContainerGap(31, Short.MAX_VALUE)
                 .addComponent(lblCustomers)
                 .addGap(21, 21, 21))
         );
@@ -70,7 +76,11 @@ public class PnlCustomers extends javax.swing.JPanel {
                 "ID", "Cliente", "Visitas", "Frecuencia"
             }
         ));
+        tblCustomers.setGridColor(new java.awt.Color(255, 255, 255));
+        tblCustomers.setSelectionBackground(new java.awt.Color(255, 255, 255));
         jScrollPane1.setViewportView(tblCustomers);
+
+        jPanel2.setBackground(new java.awt.Color(51, 51, 51));
 
         lblCountText.setText("Total de clientes:");
 
@@ -109,8 +119,8 @@ public class PnlCustomers extends javax.swing.JPanel {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 302, Short.MAX_VALUE)
+                .addGap(0, 0, 0)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 294, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );

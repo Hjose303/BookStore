@@ -9,6 +9,7 @@ import ec.edu.espe.bookstoreapp.model.JsonPersistence;
 import ec.edu.espe.bookstoreapp.model.Product;
 import ec.edu.espe.bookstoreapp.model.Purchase;
 import ec.edu.espe.bookstoreapp.model.Sale;
+import ec.edu.espe.bookstoreapp.model.SaleMongoPersistence;
 import java.util.ArrayList;
 
 /**
@@ -33,11 +34,14 @@ public class DataStore {
         }
 
         books = BookMongoPersistence.loadBooks();
-        journals = nonNull(JsonPersistence.loadList("journals.json", new TypeToken<ArrayList<Journal>>() {}));
-        customers = nonNull(JsonPersistence.loadList("customers.json", new TypeToken<ArrayList<Customer>>() {}));
-        sales = nonNull(JsonPersistence.loadList("sales.json", new TypeToken<ArrayList<Sale>>() {}));
-        purchases = nonNull(JsonPersistence.loadList("purchases.json", new TypeToken<ArrayList<Purchase>>() {}));
-
+        journals = nonNull(JsonPersistence.loadList("journals.json", new TypeToken<ArrayList<Journal>>() {
+        }));
+        customers = nonNull(JsonPersistence.loadList("customers.json", new TypeToken<ArrayList<Customer>>() {
+        }));
+        sales = nonNull(JsonPersistence.loadList("sales.json", new TypeToken<ArrayList<Sale>>() {
+        }));
+        purchases = nonNull(JsonPersistence.loadList("purchases.json", new TypeToken<ArrayList<Purchase>>() {
+        }));
 
         IdManager.repair(books, journals, customers, sales, purchases);
         loaded = true;
@@ -58,6 +62,47 @@ public class DataStore {
         JsonPersistence.saveList("customers.json", nonNull(customers));
         JsonPersistence.saveList("sales.json", nonNull(sales));
         JsonPersistence.saveList("purchases.json", nonNull(purchases));
+    }
+
+    /**
+     * Carga las ventas desde MongoDB. Si la coleccion esta vacia y existe el
+     * antiguo data/sales.json, sube esas ventas una sola vez (migracion).
+     */
+    private static ArrayList<Sale> loadSalesFromMongo() {
+        ArrayList<Sale> fromMongo = nonNull(SaleMongoPersistence.loadSales());
+        if (fromMongo.isEmpty()) {
+            ArrayList<Sale> legacy = nonNull(JsonPersistence.loadList("sales.json", new TypeToken<ArrayList<Sale>>() {
+            }));
+            if (!legacy.isEmpty()) {
+                SaleMongoPersistence.saveSales(legacy);
+                return legacy;
+            }
+        }
+        return fromMongo;
+    }
+
+    /**
+     * Guarda en MongoDB, de inmediato, la venta recien realizada, el stock de
+     * los libros y el resto de datos locales.
+     */
+    public static synchronized void saveSale(Sale sale) {
+        load();
+        SaleMongoPersistence.saveSale(sale);
+        save();
+    }
+
+    /**
+     * Vuelve a leer las ventas desde MongoDB para que los reportes muestren el
+     * estado actual de la base de datos.
+     */
+    public static synchronized void refreshSales() {
+        load();
+        try {
+            sales = loadSalesFromMongo();
+            IdManager.repair(books, journals, customers, sales, purchases);
+        } catch (RuntimeException ex) {
+            // Sin conexion: se conservan las ventas que ya estan en memoria.
+        }
     }
 
     public static synchronized ArrayList<Product> getProducts() {
@@ -92,6 +137,7 @@ public class DataStore {
         load();
         return purchases;
     }
+
     private static <T> ArrayList<T> nonNull(ArrayList<T> list) {
         return list == null ? new ArrayList<>() : list;
     }

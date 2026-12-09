@@ -70,10 +70,20 @@ public class PnlNewSale extends javax.swing.JPanel {
         jPanel7 = new javax.swing.JPanel();
         lblAddProduct = new javax.swing.JLabel();
 
+        setBackground(new java.awt.Color(51, 51, 51));
+
+        jPanel1.setBackground(new java.awt.Color(51, 51, 51));
+
+        jLabel1.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setText("Cliente:");
 
+        jLabel2.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
         jLabel2.setText("Metodo de pago:");
 
+        jLabel3.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel3.setForeground(new java.awt.Color(255, 255, 255));
         jLabel3.setText("Tipo de venta:");
 
         cmbPayment.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Efectivo", "Tarjeta", "Transferencia" }));
@@ -119,10 +129,18 @@ public class PnlNewSale extends javax.swing.JPanel {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
+        jPanel2.setBackground(new java.awt.Color(51, 51, 51));
+
+        jLabel4.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel4.setForeground(new java.awt.Color(255, 255, 255));
         jLabel4.setText("Tipo:");
 
+        jLabel5.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel5.setForeground(new java.awt.Color(255, 255, 255));
         jLabel5.setText("Producto:");
 
+        jLabel6.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel6.setForeground(new java.awt.Color(255, 255, 255));
         jLabel6.setText("Cantidad:");
 
         cmbProductType.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Libro", "Revista" }));
@@ -166,6 +184,10 @@ public class PnlNewSale extends javax.swing.JPanel {
                 .addContainerGap(7, Short.MAX_VALUE))
         );
 
+        jPanel3.setBackground(new java.awt.Color(51, 51, 51));
+
+        lblSaleData.setBackground(new java.awt.Color(255, 255, 255));
+        lblSaleData.setForeground(new java.awt.Color(255, 255, 255));
         lblSaleData.setText("Datos de la venta");
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
@@ -181,6 +203,8 @@ public class PnlNewSale extends javax.swing.JPanel {
                 .addComponent(lblSaleData)
                 .addGap(19, 19, 19))
         );
+
+        jPanel4.setBackground(new java.awt.Color(51, 51, 51));
 
         btmDelete.setText("Quitar seleccionado");
         btmDelete.addActionListener(this::btmDeleteActionPerformed);
@@ -199,15 +223,28 @@ public class PnlNewSale extends javax.swing.JPanel {
             .addComponent(btmDelete, javax.swing.GroupLayout.Alignment.TRAILING)
         );
 
+        jPanel5.setBackground(new java.awt.Color(51, 51, 51));
+
+        lblTotalText.setBackground(new java.awt.Color(255, 255, 255));
+        lblTotalText.setForeground(new java.awt.Color(255, 255, 255));
         lblTotalText.setText("Total:");
 
+        lblTotal.setBackground(new java.awt.Color(255, 255, 255));
+        lblTotal.setForeground(new java.awt.Color(255, 255, 255));
         lblTotal.setText("$0.00");
+        lblTotal.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
+        lblPaidText.setBackground(new java.awt.Color(255, 255, 255));
+        lblPaidText.setForeground(new java.awt.Color(255, 255, 255));
         lblPaidText.setText("Monto abonado $:");
 
+        lblChangeText.setBackground(new java.awt.Color(255, 255, 255));
+        lblChangeText.setForeground(new java.awt.Color(255, 255, 255));
         lblChangeText.setText("Cambio:");
 
-        lblChange.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        lblChange.setBackground(new java.awt.Color(255, 255, 255));
+        lblChange.setForeground(new java.awt.Color(255, 255, 255));
+        lblChange.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
         btmProcess.setText("Procesar Venta");
         btmProcess.addActionListener(this::btmProcessActionPerformed);
@@ -268,7 +305,11 @@ public class PnlNewSale extends javax.swing.JPanel {
                 "Tipo", "Producto", "Cantidad", "P.unitario", "Subtotal"
             }
         ));
+        jTable1.setGridColor(new java.awt.Color(255, 255, 255));
+        jTable1.setSelectionBackground(new java.awt.Color(255, 255, 255));
         jScrollPane1.setViewportView(jTable1);
+
+        jPanel6.setBackground(new java.awt.Color(51, 51, 51));
 
         btmAddToCart.setText("Agregar al carrito");
         btmAddToCart.addActionListener(this::btmAddToCartActionPerformed);
@@ -289,6 +330,10 @@ public class PnlNewSale extends javax.swing.JPanel {
                 .addComponent(btmAddToCart))
         );
 
+        jPanel7.setBackground(new java.awt.Color(51, 51, 51));
+
+        lblAddProduct.setBackground(new java.awt.Color(255, 255, 255));
+        lblAddProduct.setForeground(new java.awt.Color(255, 255, 255));
         lblAddProduct.setText("Agregar Producto");
 
         javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
@@ -412,6 +457,9 @@ public class PnlNewSale extends javax.swing.JPanel {
             javax.swing.JOptionPane.showMessageDialog(this,
                     String.format("Venta procesada con exito.\nCambio a entregar: $%.2f", result.getChange())
                             + result.getInvoiceInfo());
+
+            FileSaveHelper.saveCopy(this, result.getPdfFile(), "Guardar factura PDF");
+            FileSaveHelper.saveCopy(this, result.getCsvFile(), "Guardar factura CSV");
 
             ((javax.swing.table.DefaultTableModel) jTable1.getModel()).setRowCount(0);
             txtCustomer.setText("");

@@ -50,6 +50,12 @@ public class PnlPurchase extends javax.swing.JPanel {
         lblTotal = new javax.swing.JLabel();
         btmRegister = new javax.swing.JButton();
 
+        setBackground(new java.awt.Color(51, 51, 51));
+
+        jPanel1.setBackground(new java.awt.Color(51, 51, 51));
+
+        lblPurchase.setBackground(new java.awt.Color(255, 255, 255));
+        lblPurchase.setForeground(new java.awt.Color(255, 255, 255));
         lblPurchase.setText("Registrar compra");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -66,14 +72,26 @@ public class PnlPurchase extends javax.swing.JPanel {
                 .addContainerGap(25, Short.MAX_VALUE))
         );
 
+        jPanel2.setBackground(new java.awt.Color(51, 51, 51));
+
+        lblSupplier.setBackground(new java.awt.Color(255, 255, 255));
+        lblSupplier.setForeground(new java.awt.Color(255, 255, 255));
         lblSupplier.setText("Proveedor:");
 
+        jLabel1.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setText("Tipo:");
 
+        jLabel2.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
         jLabel2.setText("Producto:");
 
+        jLabel3.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel3.setForeground(new java.awt.Color(255, 255, 255));
         jLabel3.setText("Cantidad:");
 
+        jLabel4.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel4.setForeground(new java.awt.Color(255, 255, 255));
         jLabel4.setText("Precio de compra:");
 
         jButton1.setText("Agregar compra");
@@ -150,7 +168,11 @@ public class PnlPurchase extends javax.swing.JPanel {
                 "Tipo", "Producto", "Cantidad", "Precio de compra"
             }
         ));
+        jTable1.setGridColor(new java.awt.Color(255, 255, 255));
+        jTable1.setSelectionBackground(new java.awt.Color(255, 255, 255));
         jScrollPane1.setViewportView(jTable1);
+
+        jPanel3.setBackground(new java.awt.Color(51, 51, 51));
 
         jButton2.setText("Quitar seleccionado");
 
@@ -170,8 +192,14 @@ public class PnlPurchase extends javax.swing.JPanel {
                 .addComponent(jButton2))
         );
 
+        jPanel4.setBackground(new java.awt.Color(51, 51, 51));
+
+        lblTotalText.setBackground(new java.awt.Color(255, 255, 255));
+        lblTotalText.setForeground(new java.awt.Color(255, 255, 255));
         lblTotalText.setText("Total de la compra:");
 
+        lblTotal.setBackground(new java.awt.Color(255, 255, 255));
+        lblTotal.setForeground(new java.awt.Color(255, 255, 255));
         lblTotal.setText("$0.00");
         lblTotal.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
 

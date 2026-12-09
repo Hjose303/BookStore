@@ -47,6 +47,12 @@ public class PnlJournals extends javax.swing.JPanel {
         jScrollPane2 = new javax.swing.JScrollPane();
         tblJournals = new javax.swing.JTable();
 
+        setBackground(new java.awt.Color(51, 51, 51));
+
+        jPanel5.setBackground(new java.awt.Color(51, 51, 51));
+
+        lblJournals.setBackground(new java.awt.Color(255, 255, 255));
+        lblJournals.setForeground(new java.awt.Color(255, 255, 255));
         lblJournals.setText("REVISTAS");
         lblJournals.setToolTipText("");
 
@@ -66,13 +72,21 @@ public class PnlJournals extends javax.swing.JPanel {
                 .addContainerGap())
         );
 
+        jPanel6.setBackground(new java.awt.Color(51, 51, 51));
+
+        jLabel6.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel6.setForeground(new java.awt.Color(255, 255, 255));
         jLabel6.setText("Buscar por:");
 
+        jLabel7.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel7.setForeground(new java.awt.Color(255, 255, 255));
         jLabel7.setText("Nombre de la revista:");
 
         btmShowAll.setText("Mostrar todos");
         btmShowAll.addActionListener(this::btmShowAllActionPerformed);
 
+        lblCount.setBackground(new java.awt.Color(255, 255, 255));
+        lblCount.setForeground(new java.awt.Color(255, 255, 255));
         lblCount.setText("Monstrando 0 de 0 revistas");
 
         javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
@@ -114,6 +128,8 @@ public class PnlJournals extends javax.swing.JPanel {
                 .addGap(362, 362, 362))
         );
 
+        jPanel7.setBackground(new java.awt.Color(51, 51, 51));
+
         btmAddJournal.setText("Agregar revista");
         btmAddJournal.addActionListener(this::btmAddJournalActionPerformed);
 
@@ -151,6 +167,8 @@ public class PnlJournals extends javax.swing.JPanel {
                 "Nombre", "Editorial", "Año ", "Precio", "Stock", "Estado"
             }
         ));
+        tblJournals.setGridColor(new java.awt.Color(255, 255, 255));
+        tblJournals.setSelectionBackground(new java.awt.Color(255, 255, 255));
         jScrollPane2.setViewportView(tblJournals);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -191,7 +209,8 @@ public class PnlJournals extends javax.swing.JPanel {
                 this,
                 "Toda la informacion escrita se borrara.\nDesea continuar?",
                 "Borrar datos",
-                JOptionPane.YES_NO_OPTION
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.WARNING_MESSAGE
         );
 
         if (option == JOptionPane.YES_OPTION) {

@@ -101,6 +101,14 @@ public class JsonPersistence {
         }
     }
 
+    /**
+     * Gson compartido (LocalDate y Product polimorfico) para otras
+     * persistencias.
+     */
+    public static Gson gson() {
+        return GSON;
+    }
+
     public static <T> void saveList(
             String fileName,
             List<T> data

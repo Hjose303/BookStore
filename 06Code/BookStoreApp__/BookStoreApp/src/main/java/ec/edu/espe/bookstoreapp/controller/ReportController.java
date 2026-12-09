@@ -36,6 +36,7 @@ public class ReportController {
                     "La fecha \"Desde\" no puede ser posterior a la fecha \"Hasta\".");
         }
 
+        DataStore.refreshSales();
         ArrayList<Sale> sales = DataStore.getSales();
         ArrayList<Purchase> purchases = DataStore.getPurchases();
         ReportGenerator generator = new ReportGenerator(sales, purchases);
