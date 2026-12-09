@@ -1,4 +1,3 @@
-
 package ec.edu.espe.bookstoreapp.view;
 
 import java.awt.BorderLayout;
@@ -11,195 +10,203 @@ import javax.swing.JLabel;
  * @author Dennis Noboa, 404 Founders, @ESPE
  */
 public class FrmMenu extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmMenu.class.getName());
 
     /**
      * Creates new form FrmMenu
      */
+    public FrmMenu() {
+        initComponents();
 
+        ec.edu.espe.bookstoreapp.controller.DataStore.load();
 
-public FrmMenu() {
-    initComponents();
+        // Configuración del contenido
+        Content.setLayout(new BorderLayout());
+        Content.setBackground(new java.awt.Color(245, 245, 245));
 
-    ec.edu.espe.bookstoreapp.controller.DataStore.load();
+        // Cargar logo de la librería
+        javax.swing.ImageIcon icon = new javax.swing.ImageIcon(
+                getClass().getResource("/images/logo.PNG")
+        );
 
-    // Configuración del contenido
-    Content.setLayout(new BorderLayout());
-    Content.setBackground(new java.awt.Color(245, 245, 245));
+        java.awt.Image img = icon.getImage().getScaledInstance(
+                86, 64, java.awt.Image.SCALE_SMOOTH
+        );
 
-    // Cargar logo de la librería
-    javax.swing.ImageIcon icon = new javax.swing.ImageIcon(
-            getClass().getResource("/images/logo.PNG")
-    );
+        lblBookStoreLogo.setIcon(new javax.swing.ImageIcon(img));
+        lblBookStoreLogo.setText("");
+        lblBookStoreLogo.setHorizontalAlignment(SwingConstants.CENTER);
 
-    java.awt.Image img = icon.getImage().getScaledInstance(
-            86, 64, java.awt.Image.SCALE_SMOOTH
-    );
+        // Cargar logo 404 Founders
+        javax.swing.ImageIcon iconBookly = new javax.swing.ImageIcon(
+                getClass().getResource("/images/booklyLogo.PNG")
+        );
 
-    lblBookStoreLogo.setIcon(new javax.swing.ImageIcon(img));
-    lblBookStoreLogo.setText("");
-    lblBookStoreLogo.setHorizontalAlignment(SwingConstants.CENTER);
+        java.awt.Image imgBookly = iconBookly.getImage().getScaledInstance(
+                86, 64, java.awt.Image.SCALE_SMOOTH
+        );
 
-    // Cargar logo 404 Founders
-    javax.swing.ImageIcon iconBookly = new javax.swing.ImageIcon(
-            getClass().getResource("/images/booklyLogo.PNG")
-    );
+        lbl404FoundersLogo.setIcon(new javax.swing.ImageIcon(imgBookly));
+        lbl404FoundersLogo.setText("");
+        lbl404FoundersLogo.setHorizontalAlignment(SwingConstants.CENTER);
 
-    java.awt.Image imgBookly = iconBookly.getImage().getScaledInstance(
-            86, 64, java.awt.Image.SCALE_SMOOTH
-    );
+        // Configuración del título
+        lblName.setText("LIBRERÍA - OLIVO CULTURAL");
+        lblName.setFont(new java.awt.Font(
+                "Segoe UI", java.awt.Font.BOLD, 24
+        ));
+        lblName.setForeground(java.awt.Color.WHITE);
+        lblName.setHorizontalAlignment(SwingConstants.CENTER);
 
-    lbl404FoundersLogo.setIcon(new javax.swing.ImageIcon(imgBookly));
-    lbl404FoundersLogo.setText("");
-    lbl404FoundersLogo.setHorizontalAlignment(SwingConstants.CENTER);
+        // Configuración del encabezado original jPanel1
+        jPanel1.setBackground(new java.awt.Color(24, 24, 24));
+        jPanel1.setPreferredSize(new java.awt.Dimension(0, 95));
 
-    // Configuración del título
-    lblName.setText("LIBRERÍA - OLIVO CULTURAL");
-    lblName.setFont(new java.awt.Font(
-            "Segoe UI", java.awt.Font.BOLD, 24
-    ));
-    lblName.setForeground(java.awt.Color.WHITE);
-    lblName.setHorizontalAlignment(SwingConstants.CENTER);
+        jPanel1.setBorder(javax.swing.BorderFactory.createMatteBorder(
+                0, 0, 1, 0,
+                new java.awt.Color(55, 55, 55)
+        ));
 
-    // Configuración del encabezado original jPanel1
-    jPanel1.setBackground(new java.awt.Color(24, 24, 24));
-    jPanel1.setPreferredSize(new java.awt.Dimension(0, 95));
+        // Configuración de los logos
+        lblBookStoreLogo.setPreferredSize(
+                new java.awt.Dimension(110, 75)
+        );
 
-    jPanel1.setBorder(javax.swing.BorderFactory.createMatteBorder(
-            0, 0, 1, 0,
-            new java.awt.Color(55, 55, 55)
-    ));
+        lbl404FoundersLogo.setPreferredSize(
+                new java.awt.Dimension(110, 75)
+        );
 
-    // Configuración de los logos
-    lblBookStoreLogo.setPreferredSize(
-            new java.awt.Dimension(110, 75)
-    );
+        // Panel central de la aplicación
+        JPanel centerPanel = new JPanel(new BorderLayout());
 
-    lbl404FoundersLogo.setPreferredSize(
-            new java.awt.Dimension(110, 75)
-    );
+        centerPanel.setBackground(new java.awt.Color(245, 245, 245));
 
-    // Panel central de la aplicación
-    JPanel centerPanel = new JPanel(new BorderLayout());
+        centerPanel.add(jPanel1, BorderLayout.NORTH);
+        centerPanel.add(Content, BorderLayout.CENTER);
 
-    centerPanel.setBackground(new java.awt.Color(245, 245, 245));
+        // Panel principal
+        JPanel mainPanel = new JPanel(new BorderLayout());
 
-    centerPanel.add(jPanel1, BorderLayout.NORTH);
-    centerPanel.add(Content, BorderLayout.CENTER);
+        mainPanel.setBackground(new java.awt.Color(15, 15, 15));
 
-    // Panel principal
-    JPanel mainPanel = new JPanel(new BorderLayout());
+        // Menú lateral
+        mainPanel.add(createSidebar(), BorderLayout.WEST);
 
-    mainPanel.setBackground(new java.awt.Color(15, 15, 15));
+        // Encabezado y contenido
+        mainPanel.add(centerPanel, BorderLayout.CENTER);
 
-    // Menú lateral
-    mainPanel.add(createSidebar(), BorderLayout.WEST);
+        // Establecer nuevo contenedor
+        setContentPane(mainPanel);
 
-    // Encabezado y contenido
-    mainPanel.add(centerPanel, BorderLayout.CENTER);
+        // Configuración de ventana
+        setMinimumSize(new java.awt.Dimension(1000, 650));
+        setSize(1200, 750);
+        setLocationRelativeTo(null);
 
-    // Establecer nuevo contenedor
-    setContentPane(mainPanel);
-
-    // Configuración de ventana
-    setMinimumSize(new java.awt.Dimension(1000, 650));
-    setSize(1200, 750);
-    setLocationRelativeTo(null);
-
-    revalidate();
-    repaint();
-}
-
-
-
-
-private JPanel createSidebar() {
-
-    JPanel sidebar = new JPanel();
-
-    sidebar.setLayout(new javax.swing.BoxLayout(
-            sidebar, javax.swing.BoxLayout.Y_AXIS
-    ));
-
-    sidebar.setBackground(new java.awt.Color(15, 15, 15));
-    sidebar.setPreferredSize(new java.awt.Dimension(245, 0));
-
-    sidebar.setBorder(javax.swing.BorderFactory.createEmptyBorder(
-            15, 8, 15, 8
-    ));
-
-    JLabel title = new JLabel("  BOOKLY");
-
-    title.setForeground(java.awt.Color.WHITE);
-    title.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 23));
-    title.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
-
-    sidebar.add(title);
-    sidebar.add(javax.swing.Box.createVerticalStrut(25));
-
-    addSidebarButton(sidebar, "⌂", "Panel principal",
-            () -> showHome());
-
-    addSidebarSeparator(sidebar);
-
-    SidebarSection management = new SidebarSection("GESTIÓN", false);
-    management.addButton("▤", "Consultar libros", () -> showPanel(new PnlBooks()));
-    management.addButton("▧", "Consultar revistas", () -> showPanel(new PnlJournals()));
-    management.addButton("🛒", "Nueva venta", () -> showPanel(new PnlNewSale()));
-    management.addButton("▣", "Registrar compra", () -> showPanel(new PnlPurchase()));
-    sidebar.add(management);
-
-    addSidebarSeparator(sidebar);
-
-    SidebarSection inventory = new SidebarSection("INVENTARIO", false);
-    inventory.addButton("+", "Agregar libro", () -> showPanel(new PnlAddBook()));
-    inventory.addButton("+", "Agregar revista", () -> showPanel(new PnlAddJournals()));
-    sidebar.add(inventory);
-
-    addSidebarSeparator(sidebar);
-
-    SidebarSection reports = new SidebarSection("REPORTES", false);
-    reports.addButton("▥", "Estado económico", () -> showPanel(new PnlEconomicStatus()));
-    reports.addButton("♙", "Frecuencia de clientes", () -> showPanel(new PnlCustomers()));
-    reports.addButton("▤", "Reporte de compras (CSV)", this::exportPurchasesReport);
-    sidebar.add(reports);
-
-    sidebar.add(javax.swing.Box.createVerticalGlue());
-
-    addSidebarSeparator(sidebar);
-
-    addSidebarButton(sidebar, "↪", "Salir",
-            () -> System.exit(0));
-
-    return sidebar;
-}
-
-
-
-
-private void exportPurchasesReport() {
-    try {
-        java.nio.file.Path file = new ec.edu.espe.bookstoreapp.controller.ReportController()
-                .exportPurchasesReport();
-        FileSaveHelper.saveCopy(this, file, "Guardar reporte de compras");        
-    } catch (ec.edu.espe.bookstoreapp.exception.InvalidValueException ex) {
-        javax.swing.JOptionPane.showMessageDialog(this, ex.getMessage(),
-                "Reporte de compras", javax.swing.JOptionPane.WARNING_MESSAGE);
-    } catch (java.io.IOException ex) {
-        logger.log(java.util.logging.Level.SEVERE, "No se pudo generar el reporte de compras", ex);
-        javax.swing.JOptionPane.showMessageDialog(this,
-                "No se pudo generar el reporte de compras: " + ex.getMessage(),
-                "Reporte de compras", javax.swing.JOptionPane.ERROR_MESSAGE);
+        revalidate();
+        repaint();
     }
-}
 
-private void showHome() {
-    Content.removeAll();
-    Content.revalidate();
-    Content.repaint();
-}
+    private JPanel createSidebar() {
 
+        JPanel sidebar = new JPanel();
+
+        sidebar.setLayout(new javax.swing.BoxLayout(
+                sidebar, javax.swing.BoxLayout.Y_AXIS
+        ));
+
+        sidebar.setBackground(new java.awt.Color(15, 15, 15));
+        sidebar.setPreferredSize(new java.awt.Dimension(245, 0));
+
+        sidebar.setBorder(javax.swing.BorderFactory.createEmptyBorder(
+                15, 8, 15, 8
+        ));
+
+        JLabel title = new JLabel("  BOOKLY");
+
+        title.setForeground(java.awt.Color.WHITE);
+        title.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 23));
+        title.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
+
+        sidebar.add(title);
+        sidebar.add(javax.swing.Box.createVerticalStrut(25));
+
+        addSidebarButton(sidebar, "⌂", "Panel principal",
+                () -> showHome());
+
+        addSidebarSeparator(sidebar);
+
+        SidebarSection management = new SidebarSection("GESTIÓN", false);
+        management.addButton("▤", "Consultar libros", () -> showPanel(new PnlBooks()));
+        management.addButton("▧", "Consultar revistas", () -> showPanel(new PnlJournals()));
+        management.addButton("🛒", "Nueva venta", () -> showPanel(new PnlNewSale()));
+        management.addButton("▣", "Registrar compra", () -> showPanel(new PnlPurchase()));
+        sidebar.add(management);
+
+        addSidebarSeparator(sidebar);
+
+        SidebarSection inventory = new SidebarSection("INVENTARIO", false);
+        inventory.addButton("+", "Agregar libro", () -> showPanel(new PnlAddBook()));
+        inventory.addButton("+", "Agregar revista", () -> showPanel(new PnlAddJournals()));
+        sidebar.add(inventory);
+
+        addSidebarSeparator(sidebar);
+
+        SidebarSection reports = new SidebarSection("REPORTES", false);
+        reports.addButton("▥", "Estado económico", () -> showPanel(new PnlEconomicStatus()));
+        reports.addButton("♙", "Frecuencia de clientes", () -> showPanel(new PnlCustomers()));
+        reports.addButton("▤", "Reporte de compras (CSV)", this::exportPurchasesReportCsv);
+        reports.addButton("▤", "Reporte de compras (PDF)", this::exportPurchasesReportPdf);
+        sidebar.add(reports);
+
+        sidebar.add(javax.swing.Box.createVerticalGlue());
+
+        addSidebarSeparator(sidebar);
+
+        addSidebarButton(sidebar, "↪", "Salir",
+                () -> System.exit(0));
+
+        return sidebar;
+    }
+
+    private void exportPurchasesReportCsv() {
+        try {
+            java.nio.file.Path file = new ec.edu.espe.bookstoreapp.controller.ReportController()
+                    .exportPurchasesReportCsv();
+            FileSaveHelper.saveCopy(this, file, "Guardar reporte de compras");
+        } catch (ec.edu.espe.bookstoreapp.exception.InvalidValueException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this, ex.getMessage(),
+                    "Reporte de compras", javax.swing.JOptionPane.WARNING_MESSAGE);
+        } catch (java.io.IOException ex) {
+            logger.log(java.util.logging.Level.SEVERE, "No se pudo generar el reporte de compras", ex);
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "No se pudo generar el reporte de compras: " + ex.getMessage(),
+                    "Reporte de compras", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void exportPurchasesReportPdf() {
+        try {
+            java.nio.file.Path file = new ec.edu.espe.bookstoreapp.controller.ReportController()
+                    .exportPurchasesReportPdf();
+            FileSaveHelper.saveCopy(this, file, "Guardar reporte de compras (PDF)");
+        } catch (ec.edu.espe.bookstoreapp.exception.InvalidValueException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this, ex.getMessage(),
+                    "Reporte de compras", javax.swing.JOptionPane.WARNING_MESSAGE);
+        } catch (java.io.IOException ex) {
+            logger.log(java.util.logging.Level.SEVERE, "No se pudo generar el reporte de compras en PDF", ex);
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "No se pudo generar el reporte de compras en PDF: " + ex.getMessage(),
+                    "Reporte de compras", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void showHome() {
+        Content.removeAll();
+        Content.revalidate();
+        Content.repaint();
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -418,59 +425,59 @@ private void showHome() {
         showPanel(new PnlCustomers());
     }//GEN-LAST:event_btmCustomersActionPerformed
 
-private void addSidebarButton(
-        JPanel sidebar,
-        String icon,
-        String text,
-        Runnable action) {
+    private void addSidebarButton(
+            JPanel sidebar,
+            String icon,
+            String text,
+            Runnable action) {
 
-    SidebarButton button = new SidebarButton(icon, text);
+        SidebarButton button = new SidebarButton(icon, text);
 
-    button.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
+        button.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
 
-    button.addActionListener(e -> action.run());
+        button.addActionListener(e -> action.run());
 
-    sidebar.add(button);
-}
+        sidebar.add(button);
+    }
 
-private void addSidebarSection(JPanel sidebar, String text) {
+    private void addSidebarSection(JPanel sidebar, String text) {
 
-    JLabel label = new JLabel(text);
+        JLabel label = new JLabel(text);
 
-    label.setForeground(new java.awt.Color(160, 160, 160));
-    label.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 11));
+        label.setForeground(new java.awt.Color(160, 160, 160));
+        label.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 11));
 
-    label.setBorder(javax.swing.BorderFactory.createEmptyBorder(
-            12, 12, 8, 0
-    ));
+        label.setBorder(javax.swing.BorderFactory.createEmptyBorder(
+                12, 12, 8, 0
+        ));
 
-    label.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
+        label.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
 
-    sidebar.add(label);
-}
+        sidebar.add(label);
+    }
 
-private void addSidebarSeparator(JPanel sidebar) {
+    private void addSidebarSeparator(JPanel sidebar) {
 
-    javax.swing.JSeparator separator = new javax.swing.JSeparator();
+        javax.swing.JSeparator separator = new javax.swing.JSeparator();
 
-    separator.setForeground(new java.awt.Color(55, 55, 55));
+        separator.setForeground(new java.awt.Color(55, 55, 55));
 
-    separator.setMaximumSize(
-            new java.awt.Dimension(Integer.MAX_VALUE, 1)
-    );
+        separator.setMaximumSize(
+                new java.awt.Dimension(Integer.MAX_VALUE, 1)
+        );
 
-    sidebar.add(javax.swing.Box.createVerticalStrut(10));
-    sidebar.add(separator);
-    sidebar.add(javax.swing.Box.createVerticalStrut(10));
-}
+        sidebar.add(javax.swing.Box.createVerticalStrut(10));
+        sidebar.add(separator);
+        sidebar.add(javax.swing.Box.createVerticalStrut(10));
+    }
 
-    void showPanel(JPanel p){                                
+    void showPanel(JPanel p) {
         Content.removeAll();
         Content.add(p, BorderLayout.CENTER);
         Content.revalidate();
         Content.repaint();
     }
-    
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel Content;
