@@ -4,13 +4,22 @@ import ec.edu.espe.bookstoreapp.controller.JournalController;
 
 import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.Font;
+import javax.swing.BorderFactory;
+import javax.swing.JLabel;
+import javax.swing.SwingConstants;
+import javax.swing.border.EmptyBorder;
+import javax.swing.border.LineBorder;
+import javax.swing.table.DefaultTableCellRenderer;
 
 /**
  *
  * @author Julian Olalla, 404 Founders, @ESPE
  */
 public class PnlJournals extends javax.swing.JPanel {
-    
+
     private final JournalController journalController = new JournalController();
 
     /**
@@ -19,9 +28,7 @@ public class PnlJournals extends javax.swing.JPanel {
     public PnlJournals() {
         initComponents();
         initLogic();
-
-        lblJournals.setFont(new java.awt.Font("Georgia", java.awt.Font.BOLD, 20));
-        lblJournals.setHorizontalAlignment(SwingConstants.CENTER);
+        applyDesign();
     }
 
     /**
@@ -230,7 +237,64 @@ public class PnlJournals extends javax.swing.JPanel {
         txtTitle.addActionListener(e -> search());
         search();
     }
-    
+
+    private void applyDesign() {
+        Color background = new Color(24, 24, 24);
+        Color panelColor = new Color(36, 36, 36);
+        Color white = new Color(245, 245, 245);
+        Color gray = new Color(170, 170, 170);
+        Color accent = new Color(65, 105, 225);
+
+        // Panel principal
+        setBackground(background);
+        setBorder(new EmptyBorder(15, 20, 15, 20));
+
+        // Paneles
+        jPanel5.setBackground(background);
+        jPanel6.setBackground(panelColor);
+        jPanel7.setBackground(background);
+
+        jPanel6.setBorder(createPanelBorder());
+
+        // Título
+        lblJournals.setFont(new Font("Segoe UI", Font.BOLD, 22));
+        lblJournals.setForeground(white);
+        lblJournals.setHorizontalAlignment(SwingConstants.CENTER);
+
+        // Etiquetas
+        JLabel[] labels = {
+            jLabel6,
+            jLabel7,
+            lblCount
+        };
+
+        for (JLabel label : labels) {
+            label.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+            label.setForeground(gray);
+        }
+
+        lblCount.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+
+        // Campo de búsqueda
+        styleTextField(txtTitle);
+
+        // Botones
+        styleButton(btmShowAll, new Color(55, 55, 55), white);
+        styleButton(btmCancel, new Color(55, 55, 55), white);
+        styleButton(btmAddJournal, accent, white);
+
+        // Tabla
+        styleTable();
+
+        // Scroll
+        jScrollPane2.setBorder(
+                new LineBorder(new Color(55, 55, 55), 1)
+        );
+
+        jScrollPane2.setBackground(panelColor);
+        jScrollPane2.getViewport().setBackground(panelColor);
+    }
+
     private void search() {
         java.util.ArrayList<ec.edu.espe.bookstoreapp.model.Journal> result = journalController.search(txtTitle.getText());
 
@@ -251,6 +315,87 @@ public class PnlJournals extends javax.swing.JPanel {
         lblCount.setText("Mostrando " + result.size() + " de " + journalController.countJournals() + " revistas");
     }
 
+    private javax.swing.border.Border createPanelBorder() {
+        return BorderFactory.createCompoundBorder(
+                new LineBorder(new Color(55, 55, 55), 1, true),
+                new EmptyBorder(12, 15, 12, 15)
+        );
+    }
+
+    private void styleTextField(javax.swing.JTextField field) {
+        field.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        field.setForeground(Color.WHITE);
+        field.setBackground(new Color(50, 50, 50));
+        field.setCaretColor(Color.WHITE);
+
+        field.setBorder(BorderFactory.createCompoundBorder(
+                new LineBorder(new Color(75, 75, 75), 1, true),
+                new EmptyBorder(7, 9, 7, 9)
+        ));
+    }
+
+    private void styleButton(
+            javax.swing.JButton button,
+            Color background,
+            Color foreground) {
+
+        button.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        button.setBackground(background);
+        button.setForeground(foreground);
+        button.setFocusPainted(false);
+        button.setBorderPainted(false);
+        button.setContentAreaFilled(true);
+        button.setBorder(new EmptyBorder(9, 16, 9, 16));
+        button.setCursor(new Cursor(Cursor.HAND_CURSOR));
+    }
+
+    private void styleTable() {
+        Color panelColor = new Color(36, 36, 36);
+        Color headerColor = new Color(45, 45, 45);
+        Color accent = new Color(65, 105, 225);
+
+        tblJournals.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        tblJournals.setForeground(new Color(230, 230, 230));
+        tblJournals.setBackground(panelColor);
+
+        tblJournals.setSelectionBackground(accent);
+        tblJournals.setSelectionForeground(Color.WHITE);
+
+        tblJournals.setGridColor(new Color(55, 55, 55));
+        tblJournals.setRowHeight(32);
+        tblJournals.setShowGrid(true);
+        tblJournals.setFillsViewportHeight(true);
+
+        tblJournals.setSelectionMode(
+                javax.swing.ListSelectionModel.SINGLE_SELECTION
+        );
+
+        tblJournals.getTableHeader().setFont(
+                new Font("Segoe UI", Font.BOLD, 13)
+        );
+
+        tblJournals.getTableHeader().setBackground(headerColor);
+        tblJournals.getTableHeader().setForeground(Color.WHITE);
+        tblJournals.getTableHeader().setReorderingAllowed(false);
+
+        tblJournals.getTableHeader().setBorder(
+                BorderFactory.createMatteBorder(
+                        0, 0, 1, 0, new Color(65, 65, 65)
+                )
+        );
+
+        DefaultTableCellRenderer renderer = new DefaultTableCellRenderer();
+
+        renderer.setBackground(panelColor);
+        renderer.setForeground(new Color(230, 230, 230));
+        renderer.setHorizontalAlignment(SwingConstants.CENTER);
+
+        for (int i = 0; i < tblJournals.getColumnCount(); i++) {
+            tblJournals.getColumnModel()
+                    .getColumn(i)
+                    .setCellRenderer(renderer);
+        }
+    }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btmAddJournal;
     private javax.swing.JButton btmCancel;

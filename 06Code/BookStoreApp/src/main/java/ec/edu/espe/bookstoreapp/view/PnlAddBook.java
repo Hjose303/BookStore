@@ -5,6 +5,16 @@ import ec.edu.espe.bookstoreapp.controller.BookController;
 
 import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.Font;
+import javax.swing.BorderFactory;
+import javax.swing.JTextField;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.border.EmptyBorder;
+import javax.swing.border.LineBorder;
 
 /**
  *
@@ -18,12 +28,96 @@ public class PnlAddBook extends javax.swing.JPanel {
      * Creates new form PnlAddJournal
      */
     public PnlAddBook() {
-        initComponents();        
-        
-        lblAddBook.setFont(new java.awt.Font("Georgia", java.awt.Font.BOLD, 20));
-        lblAddBook.setHorizontalAlignment(SwingConstants.CENTER);                
+    initComponents();
+    applyDesign();
+}
+private void applyDesign() {
+
+    // Paleta de colores Bookly
+    Color background = new Color(24, 24, 24);
+    Color panelColor = new Color(36, 36, 36);
+    Color fieldColor = new Color(50, 50, 50);
+    Color textColor = new Color(245, 245, 245);
+    Color secondaryText = new Color(170, 170, 170);
+    Color blue = new Color(65, 105, 225);
+
+    // Fondo principal
+    setBackground(background);
+
+    // Paneles
+    stylePanel(jPanel1, panelColor);
+    stylePanel(jPanel2, panelColor);
+    stylePanel(jPanel3, panelColor);
+
+    // Título
+    lblAddBook.setFont(new Font("Segoe UI", Font.BOLD, 22));
+    lblAddBook.setForeground(textColor);
+    lblAddBook.setHorizontalAlignment(SwingConstants.CENTER);
+
+    // Etiquetas
+    JLabel[] labels = {
+        jLabel2, jLabel3, jLabel4, jLabel5,
+        jLabel6, jLabel7, jLabel8, jLabel9
+    };
+
+    for (JLabel label : labels) {
+        label.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        label.setForeground(secondaryText);
     }
 
+    // Campos de texto
+    styleTextField(txtTitle, fieldColor, textColor);
+    styleTextField(txtAuthor, fieldColor, textColor);
+    styleTextField(txtEditorial, fieldColor, textColor);
+    styleTextField(txtPrice, fieldColor, textColor);
+    styleTextField(txtStock, fieldColor, textColor);
+    styleTextField(txtGenre, fieldColor, textColor);
+
+    // Listas desplegables
+    styleComboBox(cmbState, fieldColor, textColor);
+    styleComboBox(cmbLevel, fieldColor, textColor);
+
+    // Botones
+    styleButton(btmSave, blue, textColor);
+    styleButton(btmCancel, new Color(65, 65, 65), textColor);
+}
+private void stylePanel(JPanel panel, Color background) {
+    panel.setBackground(background);
+    panel.setBorder(new EmptyBorder(12, 18, 12, 18));
+}
+
+private void styleTextField(JTextField field, Color background, Color foreground) {
+    field.setBackground(background);
+    field.setForeground(foreground);
+    field.setCaretColor(Color.WHITE);
+    field.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+
+    field.setBorder(BorderFactory.createCompoundBorder(
+            new LineBorder(new Color(75, 75, 75), 1, true),
+            new EmptyBorder(7, 9, 7, 9)
+    ));
+}
+
+private void styleComboBox(javax.swing.JComboBox<String> comboBox,
+                           Color background, Color foreground) {
+
+    comboBox.setBackground(background);
+    comboBox.setForeground(foreground);
+    comboBox.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+    comboBox.setBorder(new LineBorder(new Color(75, 75, 75), 1));
+    comboBox.setFocusable(false);
+}
+
+private void styleButton(JButton button, Color background, Color foreground) {
+    button.setBackground(background);
+    button.setForeground(foreground);
+    button.setFont(new Font("Segoe UI", Font.BOLD, 13));
+    button.setFocusPainted(false);
+    button.setBorderPainted(false);
+    button.setCursor(new Cursor(Cursor.HAND_CURSOR));
+
+    button.setBorder(new EmptyBorder(9, 22, 9, 22));
+}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

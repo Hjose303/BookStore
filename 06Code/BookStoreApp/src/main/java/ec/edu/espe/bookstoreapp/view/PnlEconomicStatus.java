@@ -8,6 +8,13 @@ import java.util.Date;
 import java.util.Locale;
 import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.Font;
+import javax.swing.BorderFactory;
+import javax.swing.JLabel;
+import javax.swing.border.EmptyBorder;
+import javax.swing.border.LineBorder;
 
 /**
  *
@@ -25,22 +32,7 @@ public class PnlEconomicStatus extends javax.swing.JPanel {
      */
     public PnlEconomicStatus() {
         initComponents();
-        
-        lblEconomicStatus.setFont(new java.awt.Font("Georgia", java.awt.Font.BOLD, 20));
-        lblEconomicStatus.setHorizontalAlignment(SwingConstants.CENTER);
-        
-        lblIncomeText.setFont(new java.awt.Font("Georgia", java.awt.Font.BOLD, 15));
-        lblIncome.setFont(new java.awt.Font("Georgia", java.awt.Font.PLAIN, 15));
-        
-        lblExpensesText.setFont(new java.awt.Font("Georgia", java.awt.Font.BOLD, 15));
-        lblExpenses.setFont(new java.awt.Font("Georgia", java.awt.Font.PLAIN, 15));
-        
-        lblBalanceText.setFont(new java.awt.Font("Georgia", java.awt.Font.BOLD, 15));
-        lblBalance.setFont(new java.awt.Font("Georgia", java.awt.Font.PLAIN, 15));
-
-        lblIncome.setHorizontalAlignment(SwingConstants.CENTER);
-        lblExpenses.setHorizontalAlignment(SwingConstants.CENTER);
-        lblBalance.setHorizontalAlignment(SwingConstants.CENTER);
+        applyDesign();
 
         jdcStart.setToolTipText("Dejar vacío para no limitar la fecha inicial");
         jdcEnd.setToolTipText("Dejar vacío para no limitar la fecha final");
@@ -215,7 +207,11 @@ public class PnlEconomicStatus extends javax.swing.JPanel {
             lblIncome.setText(money(summary.income()));
             lblExpenses.setText(money(summary.expenses()));
             lblBalance.setText(money(summary.balance()));
-            lblBalance.setForeground(summary.balance() < 0 ? NEGATIVE_COLOR : POSITIVE_COLOR);
+            lblBalance.setForeground(
+        summary.balance() < 0
+                ? new Color(235, 100, 100)
+                : new Color(80, 200, 120)
+);
         } catch (InvalidValueException ex) {
             JOptionPane.showMessageDialog(this, ex.getMessage(),
                     "Estado económico", JOptionPane.WARNING_MESSAGE);
@@ -231,7 +227,119 @@ public class PnlEconomicStatus extends javax.swing.JPanel {
         return value <= -0.005f ? "-" + amount : amount;
     }
 
+    private void applyDesign() {
+        Color background = new Color(24, 24, 24);
+        Color panelColor = new Color(36, 36, 36);
+        Color white = new Color(245, 245, 245);
+        Color gray = new Color(170, 170, 170);
+        Color accent = new Color(65, 105, 225);
 
+        // Panel principal
+        setBackground(background);
+        setBorder(new EmptyBorder(15, 20, 15, 20));
+
+        jPanel1.setBackground(background);
+        jPanel2.setBackground(panelColor);
+
+        jPanel2.setBorder(createPanelBorder());
+
+        // Título
+        lblEconomicStatus.setFont(
+                new Font("Segoe UI", Font.BOLD, 22)
+        );
+        lblEconomicStatus.setForeground(white);
+        lblEconomicStatus.setHorizontalAlignment(SwingConstants.CENTER);
+
+        // Etiquetas de fechas
+        styleLabel(lblStart, gray, 13, Font.BOLD);
+        styleLabel(lblEnd, gray, 13, Font.BOLD);
+
+        // Etiquetas descriptivas
+        styleLabel(lblIncomeText, gray, 14, Font.BOLD);
+        styleLabel(lblExpensesText, gray, 14, Font.BOLD);
+        styleLabel(lblBalanceText, white, 15, Font.BOLD);
+
+        // Valores económicos
+        styleValueLabel(lblIncome);
+        styleValueLabel(lblExpenses);
+        styleValueLabel(lblBalance);
+
+        // Colores iniciales de los valores
+        lblIncome.setForeground(new Color(80, 200, 120));
+        lblExpenses.setForeground(new Color(235, 100, 100));
+        lblBalance.setForeground(accent);
+
+        // Selectores de fecha
+        styleDateChooser(jdcStart);
+        styleDateChooser(jdcEnd);
+
+        // Botón
+        styleButton(btmCalculate, accent, white);
+    }
+
+    private javax.swing.border.Border createPanelBorder() {
+        return BorderFactory.createCompoundBorder(
+                new LineBorder(new Color(55, 55, 55), 1, true),
+                new EmptyBorder(25, 25, 25, 25)
+        );
+    }
+
+    private void styleLabel(
+            JLabel label,
+            Color foreground,
+            int fontSize,
+            int fontStyle) {
+
+        label.setFont(
+                new Font("Segoe UI", fontStyle, fontSize)
+        );
+
+        label.setForeground(foreground);
+    }
+
+    private void styleValueLabel(JLabel label) {
+        label.setFont(new Font("Segoe UI", Font.BOLD, 17));
+        label.setForeground(Color.WHITE);
+        label.setHorizontalAlignment(SwingConstants.CENTER);
+
+        label.setOpaque(true);
+        label.setBackground(new Color(50, 50, 50));
+
+        label.setBorder(BorderFactory.createCompoundBorder(
+                new LineBorder(new Color(75, 75, 75), 1, true),
+                new EmptyBorder(8, 12, 8, 12)
+        ));
+    }
+
+    private void styleDateChooser(
+            com.toedter.calendar.JDateChooser dateChooser) {
+
+        dateChooser.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        dateChooser.setBackground(new Color(50, 50, 50));
+        dateChooser.setForeground(Color.WHITE);
+        dateChooser.setBorder(
+                new LineBorder(new Color(75, 75, 75), 1, true)
+        );
+
+        dateChooser.setDateFormatString("dd/MM/yyyy");
+    }
+
+    private void styleButton(
+            javax.swing.JButton button,
+            Color background,
+            Color foreground) {
+
+        button.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        button.setBackground(background);
+        button.setForeground(foreground);
+
+        button.setFocusPainted(false);
+        button.setBorderPainted(false);
+        button.setContentAreaFilled(true);
+
+        button.setBorder(new EmptyBorder(10, 25, 10, 25));
+        button.setCursor(new Cursor(Cursor.HAND_CURSOR));
+    }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btmCalculate;
     private javax.swing.JPanel jPanel1;

@@ -6,6 +6,14 @@ import ec.edu.espe.bookstoreapp.exception.InvalidValueException;
 import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableModel;
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.Font;
+import javax.swing.BorderFactory;
+import javax.swing.JLabel;
+import javax.swing.border.EmptyBorder;
+import javax.swing.border.LineBorder;
+import javax.swing.table.DefaultTableCellRenderer;
 
 /**
  *
@@ -19,9 +27,8 @@ public class PnlPurchase extends javax.swing.JPanel {
     public PnlPurchase() {
         initComponents();
         initLogic();
+        applyDesign();
 
-        lblPurchase.setFont(new java.awt.Font("Georgia", java.awt.Font.BOLD, 20));
-        lblPurchase.setHorizontalAlignment(SwingConstants.CENTER);                
     }
 
     /**
@@ -307,7 +314,7 @@ public class PnlPurchase extends javax.swing.JPanel {
             NewPurchaseController.PurchaseResult result = purchaseController.registerPurchase(txtSupplier.getText());
             JOptionPane.showMessageDialog(this,
                     String.format("Compra registrada con exito.\nTotal: $%.2f", result.getTotal())
-                            + result.getInfo());
+                    + result.getInfo());
             ((DefaultTableModel) jTable1.getModel()).setRowCount(0);
             txtSupplier.setText("");
             refreshTotal();
@@ -324,6 +331,166 @@ public class PnlPurchase extends javax.swing.JPanel {
         cmbProductType.addActionListener(e -> fillProducts());
         ((DefaultTableModel) jTable1.getModel()).setRowCount(0);
         fillProducts();
+    }
+
+    private void applyDesign() {
+        // Colores principales
+        Color background = new Color(24, 24, 24);
+        Color panelColor = new Color(36, 36, 36);
+        Color white = new Color(245, 245, 245);
+        Color gray = new Color(170, 170, 170);
+        Color accent = new Color(65, 105, 225);
+
+        Font regularFont = new Font("Segoe UI", Font.PLAIN, 13);
+        Font boldFont = new Font("Segoe UI", Font.BOLD, 13);
+
+        // Panel principal
+        setBackground(background);
+        setBorder(new EmptyBorder(15, 20, 15, 20));
+
+        // Paneles internos
+        jPanel1.setBackground(background);
+        jPanel2.setBackground(panelColor);
+        jPanel3.setBackground(background);
+        jPanel4.setBackground(panelColor);
+
+        jPanel2.setBorder(BorderFactory.createCompoundBorder(
+                new LineBorder(new Color(55, 55, 55), 1, true),
+                new EmptyBorder(15, 18, 15, 18)
+        ));
+
+        jPanel4.setBorder(BorderFactory.createCompoundBorder(
+                new LineBorder(new Color(55, 55, 55), 1, true),
+                new EmptyBorder(12, 18, 12, 18)
+        ));
+
+        // Título
+        lblPurchase.setFont(new Font("Segoe UI", Font.BOLD, 24));
+        lblPurchase.setForeground(white);
+        lblPurchase.setHorizontalAlignment(SwingConstants.CENTER);
+
+ 
+        JLabel[] labels = {
+            lblSupplier, jLabel1, jLabel2,
+            jLabel3, jLabel4, lblTotalText
+        };
+
+        for (JLabel label : labels) {
+            label.setFont(boldFont);
+            label.setForeground(gray);
+        }
+
+        // Total
+        lblTotal.setFont(new Font("Segoe UI", Font.BOLD, 22));
+        lblTotal.setForeground(accent);
+
+        // Campos de texto
+        styleTextField(txtSupplier);
+        styleTextField(txtQuantity);
+        styleTextField(txtCost);
+
+        // Listas desplegables
+        styleComboBox(cmbProductType);
+        styleComboBox(cmbProduct);
+
+
+        styleButton(btmAddToPurchase, accent, white);
+        styleButton(btmRegister, accent, white);
+        styleButton(btmDelete, new Color(55, 55, 55), white);
+
+        styleTable();
+
+        jScrollPane1.setBorder(new LineBorder(new Color(55, 55, 55), 1));
+        jScrollPane1.getViewport().setBackground(panelColor);
+        jScrollPane1.setBackground(panelColor);
+    }
+
+    private void styleTextField(javax.swing.JTextField field) {
+        field.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        field.setForeground(Color.WHITE);
+        field.setBackground(new Color(50, 50, 50));
+        field.setCaretColor(Color.WHITE);
+
+        field.setBorder(BorderFactory.createCompoundBorder(
+                new LineBorder(new Color(75, 75, 75), 1, true),
+                new EmptyBorder(7, 9, 7, 9)
+        ));
+    }
+
+    private void styleComboBox(javax.swing.JComboBox<String> comboBox) {
+        comboBox.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        comboBox.setForeground(Color.WHITE);
+        comboBox.setBackground(new Color(50, 50, 50));
+        comboBox.setBorder(new LineBorder(new Color(75, 75, 75), 1, true));
+
+        comboBox.setFocusable(false);
+    }
+
+    private void styleButton(
+            javax.swing.JButton button,
+            Color background,
+            Color foreground) {
+
+        button.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        button.setBackground(background);
+        button.setForeground(foreground);
+
+        button.setFocusPainted(false);
+        button.setBorderPainted(false);
+        button.setContentAreaFilled(true);
+
+        button.setBorder(new EmptyBorder(9, 16, 9, 16));
+        button.setCursor(new Cursor(Cursor.HAND_CURSOR));
+    }
+
+    private void styleTable() {
+        Color panelColor = new Color(36, 36, 36);
+        Color headerColor = new Color(45, 45, 45);
+        Color accent = new Color(65, 105, 225);
+
+        // Configuración general
+        jTable1.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        jTable1.setForeground(new Color(230, 230, 230));
+        jTable1.setBackground(panelColor);
+
+        jTable1.setSelectionBackground(accent);
+        jTable1.setSelectionForeground(Color.WHITE);
+
+        jTable1.setGridColor(new Color(55, 55, 55));
+        jTable1.setRowHeight(30);
+
+        jTable1.setShowGrid(true);
+        jTable1.setFillsViewportHeight(true);
+
+        jTable1.setSelectionMode(
+                javax.swing.ListSelectionModel.SINGLE_SELECTION
+        );
+
+        // Encabezado
+        jTable1.getTableHeader().setFont(
+                new Font("Segoe UI", Font.BOLD, 13)
+        );
+
+        jTable1.getTableHeader().setBackground(headerColor);
+        jTable1.getTableHeader().setForeground(Color.WHITE);
+        jTable1.getTableHeader().setReorderingAllowed(false);
+        jTable1.getTableHeader().setBorder(
+                BorderFactory.createMatteBorder(
+                        0, 0, 1, 0, new Color(65, 65, 65)
+                )
+        );
+
+        DefaultTableCellRenderer renderer = new DefaultTableCellRenderer();
+
+        renderer.setBackground(panelColor);
+        renderer.setForeground(new Color(230, 230, 230));
+        renderer.setHorizontalAlignment(SwingConstants.CENTER);
+
+        for (int i = 0; i < jTable1.getColumnCount(); i++) {
+            jTable1.getColumnModel()
+                    .getColumn(i)
+                    .setCellRenderer(renderer);
+        }
     }
 
     private boolean isBook() {

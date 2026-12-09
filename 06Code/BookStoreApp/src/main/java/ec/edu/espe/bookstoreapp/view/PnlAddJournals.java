@@ -5,13 +5,24 @@ import ec.edu.espe.bookstoreapp.exception.InvalidValueException;
 
 import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.Font;
+import javax.swing.BorderFactory;
+import javax.swing.JTextField;
+import javax.swing.JComboBox;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.border.EmptyBorder;
+import javax.swing.border.LineBorder;
 
 /**
  *
  * @author Julian Olalla, 404 Founders, @ESPE
  */
 public class PnlAddJournals extends javax.swing.JPanel {
-    
+
     private final JournalController journalController = new JournalController();
 
     /**
@@ -19,9 +30,7 @@ public class PnlAddJournals extends javax.swing.JPanel {
      */
     public PnlAddJournals() {
         initComponents();
-        
-        lblAddJournal.setFont(new java.awt.Font("Georgia", java.awt.Font.BOLD, 20));
-        lblAddJournal.setHorizontalAlignment(SwingConstants.CENTER);
+        applyDesign();
     }
 
     /**
@@ -220,11 +229,11 @@ public class PnlAddJournals extends javax.swing.JPanel {
 
     private void btmCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btmCancelActionPerformed
         int option = JOptionPane.showConfirmDialog(
-            this, 
-            "Toda la informacion escrita se borrara.\nDesea continuar?", 
-            "Borrar datos", 
-            JOptionPane.YES_NO_OPTION,
-            JOptionPane.WARNING_MESSAGE
+                this,
+                "Toda la informacion escrita se borrara.\nDesea continuar?",
+                "Borrar datos",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.WARNING_MESSAGE
         );
 
         if (option == JOptionPane.YES_OPTION) {
@@ -233,7 +242,7 @@ public class PnlAddJournals extends javax.swing.JPanel {
             txtPrice.setText("");
             txtStock.setText("");
             txtYear.setText("");
-            cmbState.setSelectedIndex(0);        
+            cmbState.setSelectedIndex(0);
         }
     }//GEN-LAST:event_btmCancelActionPerformed
 
@@ -258,8 +267,84 @@ public class PnlAddJournals extends javax.swing.JPanel {
         }
     }//GEN-LAST:event_btmSaveActionPerformed
 
+    private void applyDesign() {
 
+        // Colores del tema Bookly
+        Color background = new Color(24, 24, 24);
+        Color panelColor = new Color(36, 36, 36);
+        Color fieldColor = new Color(50, 50, 50);
+        Color textColor = new Color(245, 245, 245);
+        Color secondaryText = new Color(170, 170, 170);
+        Color blue = new Color(65, 105, 225);
 
+        // Fondo general
+        setBackground(background);
+
+        // Paneles
+        stylePanel(jPanel1, panelColor);
+        stylePanel(jPanel2, panelColor);
+        stylePanel(jPanel3, panelColor);
+
+        // Título
+        lblAddJournal.setFont(new Font("Segoe UI", Font.BOLD, 22));
+        lblAddJournal.setForeground(textColor);
+        lblAddJournal.setHorizontalAlignment(SwingConstants.CENTER);
+
+        // Etiquetas
+        JLabel[] labels = {
+            jLabel2, jLabel4, jLabel5,
+            jLabel6, jLabel7, jLabel10
+        };
+
+        for (JLabel label : labels) {
+            label.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+            label.setForeground(secondaryText);
+        }
+
+        // Campos de texto
+        styleTextField(txtName, fieldColor, textColor);
+        styleTextField(txtEditorial, fieldColor, textColor);
+        styleTextField(txtYear, fieldColor, textColor);
+        styleTextField(txtPrice, fieldColor, textColor);
+        styleTextField(txtStock, fieldColor, textColor);
+
+        // Lista desplegable
+        cmbState.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        cmbState.setBackground(fieldColor);
+        cmbState.setForeground(textColor);
+        cmbState.setBorder(new LineBorder(new Color(75, 75, 75), 1));
+        cmbState.setFocusable(false);
+
+        // Botones
+        styleButton(btmSave, blue, textColor);
+        styleButton(btmCancel, new Color(65, 65, 65), textColor);
+    }
+
+    private void stylePanel(JPanel panel, Color color) {
+        panel.setBackground(color);
+        panel.setBorder(new EmptyBorder(12, 18, 12, 18));
+    }
+
+    private void styleTextField(JTextField field, Color background, Color foreground) {
+        field.setBackground(background);
+        field.setForeground(foreground);
+        field.setCaretColor(Color.WHITE);
+        field.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        field.setBorder(BorderFactory.createCompoundBorder(
+                new LineBorder(new Color(75, 75, 75), 1, true),
+                new EmptyBorder(7, 9, 7, 9)
+        ));
+    }
+
+    private void styleButton(JButton button, Color background, Color foreground) {
+        button.setBackground(background);
+        button.setForeground(foreground);
+        button.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        button.setFocusPainted(false);
+        button.setBorderPainted(false);
+        button.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        button.setBorder(new EmptyBorder(9, 22, 9, 22));
+    }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btmCancel;
     private javax.swing.JButton btmSave;

@@ -3,7 +3,14 @@ package ec.edu.espe.bookstoreapp.view;
 import ec.edu.espe.bookstoreapp.controller.ReportController;
 import ec.edu.espe.bookstoreapp.model.Customer;
 import javax.swing.table.DefaultTableModel;
-
+import java.awt.Color;
+import java.awt.Font;
+import javax.swing.BorderFactory;
+import javax.swing.JLabel;
+import javax.swing.SwingConstants;
+import javax.swing.border.EmptyBorder;
+import javax.swing.border.LineBorder;
+import javax.swing.table.DefaultTableCellRenderer;
 /**
  *
  * @author Julian Olalla, 404 Founders, @ESPE
@@ -15,16 +22,11 @@ public class PnlCustomers extends javax.swing.JPanel {
     /**
      * Creates new form PnlCustomers
      */
-    public PnlCustomers() {
-        initComponents();
-        
-        lblCustomers.setFont(new java.awt.Font("Georgia", java.awt.Font.BOLD, 20));
-        
-        lblCountText.setFont(new java.awt.Font("Georgia", java.awt.Font.BOLD, 15));
-        lblCount.setFont(new java.awt.Font("Georgia", java.awt.Font.BOLD, 15));
-
-        loadCustomers();
-    }
+public PnlCustomers() {
+    initComponents();
+    applyDesign();
+    loadCustomers();
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -155,7 +157,118 @@ public class PnlCustomers extends javax.swing.JPanel {
         tblCustomers.setModel(model);
         lblCount.setText(String.valueOf(customers.size()));
     }
+private void applyDesign() {
+    Color background = new Color(24, 24, 24);
+    Color panelColor = new Color(36, 36, 36);
+    Color white = new Color(245, 245, 245);
+    Color gray = new Color(170, 170, 170);
+    Color accent = new Color(65, 105, 225);
 
+    // Panel principal
+    setBackground(background);
+    setBorder(new EmptyBorder(15, 20, 15, 20));
+
+    // Paneles
+    jPanel1.setBackground(background);
+    jPanel2.setBackground(panelColor);
+
+    jPanel2.setBorder(createPanelBorder());
+
+    // Título
+    lblCustomers.setFont(
+            new Font("Segoe UI", Font.BOLD, 22)
+    );
+    lblCustomers.setForeground(white);
+    lblCustomers.setHorizontalAlignment(SwingConstants.CENTER);
+
+    // Información del contador
+    lblCountText.setFont(
+            new Font("Segoe UI", Font.BOLD, 14)
+    );
+    lblCountText.setForeground(gray);
+
+    lblCount.setFont(
+            new Font("Segoe UI", Font.BOLD, 16)
+    );
+    lblCount.setForeground(accent);
+    lblCount.setHorizontalAlignment(SwingConstants.CENTER);
+    lblCount.setOpaque(true);
+    lblCount.setBackground(new Color(50, 50, 50));
+
+    lblCount.setBorder(BorderFactory.createCompoundBorder(
+            new LineBorder(new Color(75, 75, 75), 1, true),
+            new EmptyBorder(5, 10, 5, 10)
+    ));
+
+    // Tabla
+    styleTable();
+
+    // Scroll
+    jScrollPane1.setBorder(
+            new LineBorder(new Color(55, 55, 55), 1)
+    );
+
+    jScrollPane1.setBackground(panelColor);
+    jScrollPane1.getViewport().setBackground(panelColor);
+}
+private javax.swing.border.Border createPanelBorder() {
+    return BorderFactory.createCompoundBorder(
+            new LineBorder(new Color(55, 55, 55), 1, true),
+            new EmptyBorder(12, 15, 12, 15)
+    );
+}
+
+private void styleTable() {
+    Color panelColor = new Color(36, 36, 36);
+    Color headerColor = new Color(45, 45, 45);
+    Color accent = new Color(65, 105, 225);
+
+    tblCustomers.setFont(
+            new Font("Segoe UI", Font.PLAIN, 13)
+    );
+
+    tblCustomers.setForeground(new Color(230, 230, 230));
+    tblCustomers.setBackground(panelColor);
+
+    tblCustomers.setSelectionBackground(accent);
+    tblCustomers.setSelectionForeground(Color.WHITE);
+
+    tblCustomers.setGridColor(new Color(55, 55, 55));
+    tblCustomers.setRowHeight(34);
+    tblCustomers.setShowGrid(true);
+    tblCustomers.setFillsViewportHeight(true);
+
+    tblCustomers.setSelectionMode(
+            javax.swing.ListSelectionModel.SINGLE_SELECTION
+    );
+
+    tblCustomers.getTableHeader().setFont(
+            new Font("Segoe UI", Font.BOLD, 13)
+    );
+
+    tblCustomers.getTableHeader().setBackground(headerColor);
+    tblCustomers.getTableHeader().setForeground(Color.WHITE);
+    tblCustomers.getTableHeader().setReorderingAllowed(false);
+
+    tblCustomers.getTableHeader().setBorder(
+            BorderFactory.createMatteBorder(
+                    0, 0, 1, 0, new Color(65, 65, 65)
+            )
+    );
+
+    DefaultTableCellRenderer renderer =
+            new DefaultTableCellRenderer();
+
+    renderer.setBackground(panelColor);
+    renderer.setForeground(new Color(230, 230, 230));
+    renderer.setHorizontalAlignment(SwingConstants.CENTER);
+
+    for (int i = 0; i < tblCustomers.getColumnCount(); i++) {
+        tblCustomers.getColumnModel()
+                .getColumn(i)
+                .setCellRenderer(renderer);
+    }
+}
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel jPanel1;
