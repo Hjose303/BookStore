@@ -1,9 +1,5 @@
 package ec.edu.espe.bookstoreapp.model;
 
-/**
- *
- * @author Nestor Olivo, 404 Founders, @ESPE
- */
 public abstract class Product {
     private static int currentId;
     protected int idProduct;

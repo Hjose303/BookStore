@@ -25,12 +25,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-/**
- *
- * @author Nestor Olivo, 404 Founders, @ESPE
- */
 public class Operations {
-
     public static void requireInRange(int value, int min, int max, String fieldName) throws InvalidValueException {
         if (value < min || value > max) {
             throw new InvalidValueException("El campo " + fieldName + " debe estar entre " + min + " y " + max + ".");
@@ -129,7 +124,6 @@ public class Operations {
             String state,
             String genreName,
             String eduLevelName) {
-
         if (inventory == null) {
             throw new IllegalArgumentException("El inventario de libros no puede ser null.");
         }
@@ -181,7 +175,6 @@ public class Operations {
             float price,
             int initialStock,
             String state) {
-
         if (inventory == null) {
             throw new IllegalArgumentException("El inventario de revistas no puede ser null.");
         }
@@ -289,7 +282,6 @@ public class Operations {
             String paymentMethodName,
             float amountPaid,
             ArrayList<Sale> sales) {
-
         if (sale == null || sales == null
                 || paymentMethodName == null
                 || paymentMethodName.isBlank()

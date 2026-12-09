@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import org.bson.Document;
 
 public class SupplierMongoPersistence {
-
     private static final String COLLECTION = "Suppliers";
     private static final String ID_FIELD = "idSupplier";
 

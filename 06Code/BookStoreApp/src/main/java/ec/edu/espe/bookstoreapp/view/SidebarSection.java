@@ -1,20 +1,16 @@
 package ec.edu.espe.bookstoreapp.view;
 
-import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Dimension;
-import java.awt.Font;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 public class SidebarSection extends JPanel {
-
     private final String title;
-    private final JLabel header = new JLabel();
+    private final JLabel header = SidebarParts.createSectionLabel("");
     private final JPanel body = new JPanel();
     private boolean expanded;
 
@@ -30,10 +26,6 @@ public class SidebarSection extends JPanel {
         setOpaque(false);
         setAlignmentX(LEFT_ALIGNMENT);
 
-        header.setForeground(new Color(160, 160, 160));
-        header.setFont(new Font("Arial", Font.BOLD, 11));
-        header.setBorder(BorderFactory.createEmptyBorder(12, 12, 8, 0));
-        header.setAlignmentX(LEFT_ALIGNMENT);
         header.setCursor(new Cursor(Cursor.HAND_CURSOR));
         header.addMouseListener(new MouseAdapter() {
             @Override
@@ -54,10 +46,7 @@ public class SidebarSection extends JPanel {
     }
 
     public void addButton(String icon, String text, Runnable action) {
-        SidebarButton button = new SidebarButton(icon, text);
-        button.setAlignmentX(LEFT_ALIGNMENT);
-        button.addActionListener(e -> action.run());
-        body.add(button);
+        SidebarParts.addButton(body, icon, text, action);
     }
 
     public void toggle() {

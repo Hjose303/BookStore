@@ -25,12 +25,7 @@ import java.util.function.ToIntFunction;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/**
- *
- * @author Dennis Noboa, 404 Founders, @ESPE
- */
 public class DataStore {
-
     private static final Logger LOGGER = Logger.getLogger(DataStore.class.getName());
 
     private static ArrayList<Book> books = new ArrayList<>();

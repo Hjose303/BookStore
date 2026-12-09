@@ -21,7 +21,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class JsonPersistence {
-
     private static final Path DATA_DIRECTORY = Path.of("data");
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().registerTypeAdapter(LocalDate.class, new TypeAdapter<LocalDate>() {
@@ -50,13 +49,7 @@ public class JsonPersistence {
             .registerTypeAdapterFactory(new ProductAdapterFactory())
             .create();
 
-    /**
-     * Product es abstracta, por lo que Gson no puede reconstruirla al leer
-     * ventas y compras. Este adaptador guarda el tipo concreto en el campo
-     * "productType" ("Book" o "Journal") y lo usa para recrear el objeto.
-     */
     private static class ProductAdapterFactory implements TypeAdapterFactory {
-
         private static final String TYPE_FIELD = "productType";
 
         @Override
@@ -101,10 +94,6 @@ public class JsonPersistence {
         }
     }
 
-    /**
-     * Gson compartido (LocalDate y Product polimorfico) para otras
-     * persistencias.
-     */
     public static Gson gson() {
         return GSON;
     }
@@ -121,7 +110,6 @@ public class JsonPersistence {
             try (Writer writer = Files.newBufferedWriter(file)) {
                 GSON.toJson(data, writer);
             }
-
         } catch (IOException e) {
             throw new RuntimeException(
                     "Error al guardar " + fileName, e);
@@ -144,7 +132,6 @@ public class JsonPersistence {
             ArrayList<T> data = GSON.fromJson(reader, type);
 
             return data == null ? new ArrayList<>() : data;
-
         } catch (IOException | RuntimeException e) {
             throw new RuntimeException(
                     "Error al cargar " + fileName, e);

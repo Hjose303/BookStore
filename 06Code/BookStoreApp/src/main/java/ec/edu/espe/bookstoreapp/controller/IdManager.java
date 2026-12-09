@@ -21,11 +21,7 @@ import java.util.HashSet;
 import java.util.IdentityHashMap;
 import java.util.Set;
 
-/**
- * @author Dennis Noboa, 404 Founders, @ESPE
- */
 public class IdManager {
-
     private IdManager() {
     }
 
@@ -35,7 +31,6 @@ public class IdManager {
             ArrayList<Customer> customers,
             ArrayList<Sale> sales,
             ArrayList<Purchase> purchases) {
-
         books = nonNull(books);
         journals = nonNull(journals);
         customers = nonNull(customers);
@@ -58,7 +53,6 @@ public class IdManager {
             ArrayList<Supplier> suppliers,
             ArrayList<Sale> sales,
             ArrayList<Purchase> purchases) {
-
         ArrayList<Product> allProducts = new ArrayList<>();
         allProducts.addAll(books);
         allProducts.addAll(journals);
@@ -70,7 +64,6 @@ public class IdManager {
             ArrayList<Customer> customers,
             ArrayList<Sale> sales,
             ArrayList<Purchase> purchases) {
-
         for (Sale sale : sales) {
             if (sale == null) {
                 continue;
@@ -141,7 +134,6 @@ public class IdManager {
             ArrayList<Customer> customers,
             ArrayList<Sale> sales,
             ArrayList<Purchase> purchases) {
-
         Set<Object> visited = Collections.newSetFromMap(new IdentityHashMap<>());
 
         Set<Integer> productIds = new HashSet<>();
@@ -258,7 +250,6 @@ public class IdManager {
             ArrayList<Supplier> suppliers,
             ArrayList<Sale> sales,
             ArrayList<Purchase> purchases) {
-
         int productMax = -1;
         int customerMax = -1;
         int saleMax = -1;

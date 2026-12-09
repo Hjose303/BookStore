@@ -21,7 +21,6 @@ import java.util.ArrayList;
 import org.bson.Document;
 
 final class LegacyMigration {
-
     private static final Gson BOOK_GSON = new Gson();
 
     private LegacyMigration() {

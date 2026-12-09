@@ -1,9 +1,5 @@
 package ec.edu.espe.bookstoreapp.model;
 
-/**
- *
- * @author Dennis Noboa, 404 Founders, @ESPE
- */
 public class PaymentMethod {
     private static int idCurrent = 1;
     private int idPaymentMethod;

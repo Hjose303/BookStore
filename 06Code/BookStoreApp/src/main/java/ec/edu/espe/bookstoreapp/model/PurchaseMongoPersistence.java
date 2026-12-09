@@ -7,7 +7,6 @@ import java.util.Set;
 import org.bson.Document;
 
 public class PurchaseMongoPersistence {
-
     private static final String COLLECTION = "Purchases";
     private static final String ID_FIELD = "idPurchase";
 

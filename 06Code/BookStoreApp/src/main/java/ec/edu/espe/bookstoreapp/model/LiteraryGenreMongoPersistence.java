@@ -6,7 +6,6 @@ import java.util.Map;
 import org.bson.Document;
 
 public class LiteraryGenreMongoPersistence {
-
     private static final String COLLECTION = "LiteraryGenres";
     private static final String ID_FIELD = "idLiteraryGenre";
 

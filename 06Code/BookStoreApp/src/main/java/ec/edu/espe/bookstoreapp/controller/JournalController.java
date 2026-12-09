@@ -7,7 +7,6 @@ import java.util.ArrayList;
 import java.util.Objects;
 
 public class JournalController {
-
     public void addJournal(String name, String editorial, String yearText, String priceText,
             String stockText, String state) throws InvalidValueException {
         if (name.trim().isEmpty() || editorial.trim().isEmpty()) {

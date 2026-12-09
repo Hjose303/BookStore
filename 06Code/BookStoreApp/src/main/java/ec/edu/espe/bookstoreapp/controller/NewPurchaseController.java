@@ -11,9 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class NewPurchaseController {
-
     public static class PurchaseLine {
-
         private final Product product;
         private final int quantity;
         private final float unitCost;
@@ -46,7 +44,6 @@ public class NewPurchaseController {
     }
 
     public static class PurchaseResult {
-
         private final float total;
         private final String info;
 
@@ -67,31 +64,19 @@ public class NewPurchaseController {
     private final ArrayList<PurchaseLine> lines = new ArrayList<>();
 
     public ArrayList<String> getProductLabels(boolean books) {
-        ArrayList<String> labels = new ArrayList<>();
-        List<? extends Product> inventory = books ? DataStore.getBooks() : DataStore.getJournals();
-        for (Product product : inventory) {
-            if (product != null) {
-                labels.add(product.getTitle() + " (stock " + product.getStock() + ")");
-            }
-        }
-        return labels;
+        return InventoryLookup.labels(books,
+                product -> product.getTitle() + " (stock " + product.getStock() + ")");
     }
 
     public PurchaseLine addLine(boolean book, int index, String quantityText, String costText)
             throws EmptyInventoryException, InvalidValueException {
-        List<? extends Product> inventory = book ? DataStore.getBooks() : DataStore.getJournals();
-
-        Operations.requireNonEmptyInventory(inventory, book ? "libros" : "revistas");
-        Operations.requireValidIndex(index, inventory.size(), "producto");
+        List<? extends Product> inventory = InventoryLookup.requireSelectable(book, index);
         int quantity = Integer.parseInt(quantityText.trim());
         Operations.requirePositive(quantity, "cantidad");
         float cost = Float.parseFloat(costText.trim());
         Operations.requireNonNegative(cost, "precio de compra");
 
-        Product selected = inventory.get(index);
-        if (selected == null) {
-            throw new InvalidValueException("El producto seleccionado no es valido.");
-        }
+        Product selected = InventoryLookup.pick(inventory, index);
 
         PurchaseLine line = new PurchaseLine(selected, quantity, cost);
         lines.add(line);
@@ -99,9 +84,7 @@ public class NewPurchaseController {
     }
 
     public void removeLine(int row) throws InvalidValueException {
-        if (row < 0 || row >= lines.size()) {
-            throw new InvalidValueException("Seleccione una fila de la compra.");
-        }
+        InventoryLookup.requireRow(row, lines.size(), "Seleccione una fila de la compra.");
         lines.remove(row);
     }
 

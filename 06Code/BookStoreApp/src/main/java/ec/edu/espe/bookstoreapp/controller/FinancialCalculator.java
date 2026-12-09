@@ -7,12 +7,7 @@ import ec.edu.espe.bookstoreapp.model.SaleDetail;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
-/**
- *
- * @author Nestor Olivo, 404 Founders, @ESPE
- */
 public class FinancialCalculator {
-
     private ArrayList<Sale> sales;
     private ArrayList<Purchase> purchases;
 

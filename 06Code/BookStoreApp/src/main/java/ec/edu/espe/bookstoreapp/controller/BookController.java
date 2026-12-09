@@ -5,12 +5,7 @@ import ec.edu.espe.bookstoreapp.model.Book;
 import java.util.ArrayList;
 import java.util.Objects;
 
-/**
- *
- * @author Julian Olalla, 404 Founders, @ESPE
- */
 public class BookController {
-    
      public Book addBook(String title, String authorsText, String editorial, String priceText,
             String stockText, String state, String genre, String level) throws InvalidValueException {
         if (title.trim().isEmpty() || editorial.trim().isEmpty() || genre.trim().isEmpty()) {
@@ -37,7 +32,7 @@ public class BookController {
         DataStore.saveBook(book);
         return book;
     }
-     
+
     public ArrayList<Book> search(String title, String author, boolean onlyWithStock) {
         ArrayList<Book> all = DataStore.getBooks();
         ArrayList<Book> result = new ArrayList<>(all);
@@ -57,7 +52,7 @@ public class BookController {
         }
         return result;
     }
-    
+
     public int countBooks() {
         return DataStore.getBooks().size();
     }

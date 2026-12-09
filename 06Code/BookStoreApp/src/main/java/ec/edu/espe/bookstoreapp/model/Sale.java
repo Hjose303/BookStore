@@ -3,10 +3,6 @@ package ec.edu.espe.bookstoreapp.model;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
-/**
- *
- * @author Dennis Noboa, 404 Founders, @ESPE
- */
 public class Sale implements ICalculable {
     private static int idCurrent = 1;
     private int idSale;

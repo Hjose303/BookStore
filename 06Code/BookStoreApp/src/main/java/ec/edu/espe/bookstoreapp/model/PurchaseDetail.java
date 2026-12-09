@@ -1,9 +1,5 @@
 package ec.edu.espe.bookstoreapp.model;
 
-/**
- *
- * @author Julian Olalla, 404 Founders, @ESPE
- */
 public class PurchaseDetail {
     private static int idCurrent = 1;
     private int idPurchaseDetail;

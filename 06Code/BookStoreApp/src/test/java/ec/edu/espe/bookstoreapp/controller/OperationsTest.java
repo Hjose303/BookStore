@@ -17,13 +17,7 @@ import java.util.Arrays;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * Unit tests for the implemented bookstore operations and model behavior.
- *
- * @author Julian Olalla, 404 Founders, @ESPE
- */
 public class OperationsTest {
-
     private static final LocalDate TEST_DATE = LocalDate.of(2026, 1, 15);
 
     private ArrayList<String> authorNames(String... names) {
@@ -61,16 +55,6 @@ public class OperationsTest {
         sale.addDetail(new SaleDetail(book, quantity));
         return sale;
     }
-
-//    private Purchase createPurchaseWithTotal(LocalDate date, float total) {
-//        Purchase purchase = new Purchase(date, new Supplier("Test Supplier"));
-//        purchase.(total);
-//        return purchase;
-//    }
-
-    // =====================================================
-    // 1. ADD BOOK - 10 TESTS
-    // =====================================================
 
     @Test
     public void addBookAddsBookWithExpectedData() {
@@ -168,10 +152,6 @@ public class OperationsTest {
                         "Editorial", 10.0f, -1, "Available", "Fiction", "General"));
     }
 
-    // =====================================================
-    // 2. ADD JOURNAL - 10 TESTS
-    // =====================================================
-
     @Test
     public void addJournalAddsJournalWithExpectedData() {
         ArrayList<Journal> inventory = new ArrayList<>();
@@ -263,10 +243,6 @@ public class OperationsTest {
                 () -> Operations.addJournal(new ArrayList<>(), "Journal", "Editorial", null,
                         5.0f, 1, "Available"));
     }
-
-    // =====================================================
-    // 3. INVENTORY SEARCH - 10 TESTS
-    // =====================================================
 
     @Test
     public void searchBookByTitleFindsExactTitle() {

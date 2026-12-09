@@ -1,9 +1,5 @@
 package ec.edu.espe.bookstoreapp.model;
 
-/**
- *
- * @author Nestor Olivo, 404 Founders, @ESPE
- */
 public class EducationalLevel {
     private static int idCurrentLevel = 1;
     private int idLevel;

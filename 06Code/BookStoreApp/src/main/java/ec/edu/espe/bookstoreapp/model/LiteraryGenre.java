@@ -1,9 +1,5 @@
 package ec.edu.espe.bookstoreapp.model;
 
-/**
- *
- * @author Nestor Olivo, 404 Founders, @ESPE
- */
 public class LiteraryGenre {
     private static int idCurrentGenre = 1;
     private int idLiteraryGenre;

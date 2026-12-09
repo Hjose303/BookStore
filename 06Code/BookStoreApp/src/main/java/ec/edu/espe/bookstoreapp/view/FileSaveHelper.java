@@ -14,18 +14,10 @@ import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.filechooser.FileNameExtensionFilter;
 
-/**
- *
- * @author Julian Olalla, 404 Founders, @ESPE
- */
 public class FileSaveHelper {
-    
     private static final String SUCCESS_ICON_PATH = "/images/SuccessIcon.png";
     private static final int SUCCESS_ICON_WIDTH = 64;
-    
-    /**
-     * @return la ruta elegida, o null si el usuario cancelo o hubo un error
-     */
+
     public static Path saveCopy(Component parent, Path source, String dialogTitle) {
         if (source == null || !Files.exists(source)) {
             JOptionPane.showMessageDialog(parent,
@@ -47,7 +39,7 @@ public class FileSaveHelper {
         }
 
         if (chooser.showSaveDialog(parent) != JFileChooser.APPROVE_OPTION) {
-            return null; // el usuario cancelo
+            return null;
         }
 
         File target = chooser.getSelectedFile();
@@ -65,20 +57,20 @@ public class FileSaveHelper {
         }
 
         try {
-            Files.copy(source, target.toPath(), StandardCopyOption.REPLACE_EXISTING);                        
+            Files.copy(source, target.toPath(), StandardCopyOption.REPLACE_EXISTING);
         } catch (IOException ex) {
             JOptionPane.showMessageDialog(parent,
                     "No se pudo guardar el archivo: " + ex.getMessage(),
                     "Error", JOptionPane.ERROR_MESSAGE);
             return null;
         }
-        
+
         JOptionPane.showMessageDialog(parent,
                 "Archivo guardado correctamente en:\n" + target.getAbsolutePath(),
                 "Guardado exitoso", JOptionPane.INFORMATION_MESSAGE, loadSuccessIcon());
         return target.toPath();
     }
-    
+
     private static Icon loadSuccessIcon() {
         URL url = FileSaveHelper.class.getResource(SUCCESS_ICON_PATH);
         if (url == null) {

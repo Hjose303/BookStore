@@ -2,10 +2,6 @@ package ec.edu.espe.bookstoreapp.model;
 
 import java.util.ArrayList;
 
-/**
- *
- * @author Nestor Olivo, 404 Founders, @ESPE
- */
 public class Book extends Product {
     private ArrayList<Author> author;
     private LiteraryGenre literaryGenre;

@@ -2,10 +2,6 @@ package ec.edu.espe.bookstoreapp.model;
 
 import java.time.LocalDate;
 
-/**
- *
- * @author Nestor Olivo, 404 Founders, @ESPE
- */
 public class Journal extends Product {
     private LocalDate yearOfPublication;
 

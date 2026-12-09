@@ -6,7 +6,6 @@ import java.util.Map;
 import org.bson.Document;
 
 public class SaleDetailMongoPersistence {
-
     private static final String COLLECTION = "SaleDetails";
     private static final String ID_FIELD = "idDetail";
 

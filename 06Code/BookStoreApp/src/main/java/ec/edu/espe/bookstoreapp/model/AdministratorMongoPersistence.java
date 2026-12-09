@@ -5,7 +5,6 @@ import com.mongodb.client.model.Sorts;
 import org.bson.Document;
 
 public class AdministratorMongoPersistence {
-
     private static final String COLLECTION = "Accounts";
     private static final String ID_FIELD = "idAdmin";
 

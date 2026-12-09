@@ -3,31 +3,22 @@ package ec.edu.espe.bookstoreapp.model;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-import java.util.Locale;
+import static ec.edu.espe.bookstoreapp.model.PdfSupport.FONT;
+import static ec.edu.espe.bookstoreapp.model.PdfSupport.FONT_BOLD;
+import static ec.edu.espe.bookstoreapp.model.PdfSupport.text;
+import static ec.edu.espe.bookstoreapp.model.ReportFormat.fit;
+import static ec.edu.espe.bookstoreapp.model.ReportFormat.money;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
 import org.apache.pdfbox.pdmodel.PDPageContentStream;
 import org.apache.pdfbox.pdmodel.common.PDRectangle;
-import org.apache.pdfbox.pdmodel.font.PDType1Font;
-import org.apache.pdfbox.pdmodel.font.Standard14Fonts;
 
-/**
- *
- * @author Julian Olalla, 404 Founders, @ESPE
- */
 public class InvoicePdfPersistence {
-
     private static final Path INVOICE_DIRECTORY = Path.of("invoices");
-    private static final DateTimeFormatter FILE_FORMAT = DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss_SSS");
-
-    private static final PDType1Font FONT = new PDType1Font(Standard14Fonts.FontName.HELVETICA);
-    private static final PDType1Font FONT_BOLD = new PDType1Font(Standard14Fonts.FontName.HELVETICA_BOLD);
 
     private static final float MARGIN = 50f;
     private static final float LINE = 16f;
-    // Columnas de la tabla: tipo, producto, cantidad, precio, subtotal
+
     private static final float[] COL_X = {MARGIN, 120f, 340f, 400f, 480f};
 
     public static Path generateInvoice(Sale sale) throws IOException {
@@ -43,7 +34,7 @@ public class InvoicePdfPersistence {
 
         Files.createDirectories(INVOICE_DIRECTORY);
         Path file = INVOICE_DIRECTORY.resolve("factura_" + sale.getIdSale() + "_"
-                + LocalDateTime.now().format(FILE_FORMAT) + ".pdf");
+                + ReportFormat.fileTimestamp() + ".pdf");
 
         try (PDDocument document = new PDDocument()) {
             PDPage page = new PDPage(PDRectangle.A4);
@@ -81,7 +72,7 @@ public class InvoicePdfPersistence {
                     if (detail == null || detail.getProduct() == null) {
                         throw new IllegalArgumentException("Hay un detalle sin producto asociado.");
                     }
-                    // Nueva pagina si no queda espacio para la fila y los totales
+
                     if (y < MARGIN + LINE * 6) {
                         out.close();
                         page = new PDPage(PDRectangle.A4);
@@ -90,8 +81,7 @@ public class InvoicePdfPersistence {
                         y = page.getMediaBox().getHeight() - MARGIN;
                     }
                     Product product = detail.getProduct();
-                    String type = product instanceof Book ? "Libro"
-                            : product instanceof Journal ? "Revista" : "Producto";
+                    String type = ReportFormat.productType(product);
 
                     text(out, FONT, 10, COL_X[0], y, type);
                     text(out, FONT, 10, COL_X[1], y, fit(product.getTitle(), 38));
@@ -135,44 +125,7 @@ public class InvoicePdfPersistence {
         return y - LINE;
     }
 
-    private static void text(PDPageContentStream out, PDType1Font font, float size, float x, float y, String value)
-            throws IOException {
-        out.beginText();
-        out.setFont(font, size);
-        out.newLineAtOffset(x, y);
-        out.showText(sanitize(value));
-        out.endText();
-    }
-
     private static void line(PDPageContentStream out, float y) throws IOException {
-        out.moveTo(MARGIN, y);
-        out.lineTo(PDRectangle.A4.getWidth() - MARGIN, y);
-        out.stroke();
-    }
-
-    /**
-     * Las fuentes estandar solo soportan WinAnsi: reemplaza caracteres no
-     * soportados.
-     */
-    private static String sanitize(String value) {
-        if (value == null) {
-            return "";
-        }
-        StringBuilder sb = new StringBuilder(value.length());
-        for (char c : value.toCharArray()) {
-            sb.append((c >= 32 && c <= 255) ? c : '?');
-        }
-        return sb.toString();
-    }
-
-    private static String fit(String value, int max) {
-        if (value == null) {
-            return "";
-        }
-        return value.length() <= max ? value : value.substring(0, max - 3) + "...";
-    }
-
-    private static String money(float value) {
-        return String.format(Locale.US, "%.2f", value);
+        PdfSupport.line(out, MARGIN, PDRectangle.A4.getWidth() - MARGIN, y);
     }
 }

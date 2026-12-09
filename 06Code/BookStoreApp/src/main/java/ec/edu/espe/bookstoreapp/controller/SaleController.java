@@ -10,12 +10,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/**
- * 
- * @author Nestor Olivo, 404 Founders, @ESPE
- */
 public class SaleController {
-
     private ArrayList<Sale> sales;
     private ArrayList<Customer> customers;
 
@@ -130,7 +125,6 @@ public class SaleController {
                 if (detail != null
                         && detail.getProduct() != null
                         && detail.getQuantityProduct() > 0) {
-
                     Product product = detail.getProduct();
                     int productId = product.getIdProduct();
 
@@ -176,7 +170,6 @@ public class SaleController {
                     && sale.getDate() != null
                     && !sale.getDate().isBefore(effectiveStart)
                     && !sale.getDate().isAfter(effectiveEnd)) {
-
                 filtered.add(sale);
             }
         }

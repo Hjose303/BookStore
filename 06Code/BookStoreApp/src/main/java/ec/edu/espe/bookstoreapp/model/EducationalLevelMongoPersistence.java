@@ -6,7 +6,6 @@ import java.util.Map;
 import org.bson.Document;
 
 public class EducationalLevelMongoPersistence {
-
     private static final String COLLECTION = "EducationalLevels";
     private static final String ID_FIELD = "idLevel";
 

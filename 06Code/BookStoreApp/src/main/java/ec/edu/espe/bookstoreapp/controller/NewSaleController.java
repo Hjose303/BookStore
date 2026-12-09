@@ -14,9 +14,7 @@ import java.util.List;
 import java.nio.file.Path;
 
 public class NewSaleController {
-
     public static class CartLine {
-
         private final Product product;
         private final int quantity;
 
@@ -47,7 +45,6 @@ public class NewSaleController {
     }
 
     public static class SaleResult {
-
         private final float change;
         private final String invoiceInfo;
         private final Path csvFile;
@@ -80,28 +77,16 @@ public class NewSaleController {
     private final ArrayList<CartLine> cart = new ArrayList<>();
 
     public ArrayList<String> getProductLabels(boolean books) {
-        ArrayList<String> labels = new ArrayList<>();
-        List<? extends Product> inventory = books ? DataStore.getBooks() : DataStore.getJournals();
-        for (Product product : inventory) {
-            if (product != null) {
-                labels.add(product.getTitle() + " - $" + product.getPrice() + " (stock " + product.getStock() + ")");
-            }
-        }
-        return labels;
+        return InventoryLookup.labels(books,
+                product -> product.getTitle() + " - $" + product.getPrice() + " (stock " + product.getStock() + ")");
     }
 
     public CartLine addToCart(boolean book, int index, int quantity)
             throws EmptyInventoryException, InvalidValueException {
-        List<? extends Product> inventory = book ? DataStore.getBooks() : DataStore.getJournals();
-
-        Operations.requireNonEmptyInventory(inventory, book ? "libros" : "revistas");
-        Operations.requireValidIndex(index, inventory.size(), "producto");
+        List<? extends Product> inventory = InventoryLookup.requireSelectable(book, index);
         Operations.requirePositive(quantity, "cantidad");
 
-        Product selected = inventory.get(index);
-        if (selected == null) {
-            throw new InvalidValueException("El producto seleccionado no es valido.");
-        }
+        Product selected = InventoryLookup.pick(inventory, index);
 
         int stock = selected.getStock();
         int alreadyInCart = quantityInCart(selected);
@@ -116,9 +101,7 @@ public class NewSaleController {
     }
 
     public void removeLine(int row) throws InvalidValueException {
-        if (row < 0 || row >= cart.size()) {
-            throw new InvalidValueException("Seleccione una fila del carrito.");
-        }
+        InventoryLookup.requireRow(row, cart.size(), "Seleccione una fila del carrito.");
         cart.remove(row);
     }
 
@@ -169,7 +152,6 @@ public class NewSaleController {
             throw new InvalidValueException("No se pudo registrar el pago (stock o monto no validos).");
         }
 
-        // Guardado inmediato en MongoDB (venta + stock de libros + clientes, etc.)
         String dbInfo = "";
         try {
             DataStore.saveSale(sale);
@@ -181,12 +163,12 @@ public class NewSaleController {
         Path csvFile = null;
         Path pdfFile = null;
         try {
-            csvFile = InvoiceCsvPersistence.generateInvoice(sale);            
+            csvFile = InvoiceCsvPersistence.generateInvoice(sale);
         } catch (java.io.IOException ex) {
             invoiceInfo.append("\nNo se pudo generar la factura CSV: ").append(ex.getMessage());
         }
         try {
-            pdfFile = InvoicePdfPersistence.generateInvoice(sale);            
+            pdfFile = InvoicePdfPersistence.generateInvoice(sale);
         } catch (java.io.IOException ex) {
             invoiceInfo.append("\nNo se pudo generar la factura PDF: ").append(ex.getMessage());
         }

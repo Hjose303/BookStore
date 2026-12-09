@@ -6,7 +6,6 @@ import java.util.Map;
 import org.bson.Document;
 
 public class PaymentMethodMongoPersistence {
-
     private static final String COLLECTION = "PaymentMethods";
     private static final String ID_FIELD = "idPaymentMethod";
 

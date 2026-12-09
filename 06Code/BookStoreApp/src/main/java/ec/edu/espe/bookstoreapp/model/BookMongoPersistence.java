@@ -8,7 +8,6 @@ import java.util.Set;
 import org.bson.Document;
 
 public class BookMongoPersistence {
-
     public static final String COLLECTION = "Books";
     public static final String ID_FIELD = "idProduct";
 

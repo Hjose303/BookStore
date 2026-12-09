@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import org.bson.Document;
 
 public class CustomerMongoPersistence {
-
     private static final String COLLECTION = "Customers";
     private static final String ID_FIELD = "idCustomer";
 

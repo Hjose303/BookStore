@@ -1,4 +1,3 @@
-
 package ec.edu.espe.bookstoreapp.view;
 
 import java.awt.Color;
@@ -11,25 +10,19 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import javax.swing.JButton;
 
-/**
- *
- * @author Nestor Olivo, 404 Founders, @ESPE
- */
-
 public class SidebarButton extends JButton {
-
     private boolean hovered = false;
     private boolean selected = false;
 
-    private final Color normalColor = new Color(15, 15, 15);
-    private final Color hoverColor = new Color(39, 39, 39);
-    private final Color selectedColor = new Color(48, 48, 48);
+    private final Color normalColor = BooklyTheme.SIDEBAR;
+    private final Color hoverColor = BooklyTheme.SIDEBAR_HOVER;
+    private final Color selectedColor = BooklyTheme.SIDEBAR_SELECTED;
 
     public SidebarButton(String icon, String text) {
         super(icon + "    " + text);
 
         setForeground(Color.WHITE);
-        setFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 14));
+        setFont(new java.awt.Font(BooklyTheme.SIDEBAR_FONT_FAMILY, java.awt.Font.PLAIN, 14));
 
         setHorizontalAlignment(LEFT);
         setFocusPainted(false);

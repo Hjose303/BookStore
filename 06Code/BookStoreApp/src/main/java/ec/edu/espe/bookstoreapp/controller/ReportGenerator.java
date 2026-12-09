@@ -7,11 +7,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Locale;
 
-/**
- * @author Nestor Olivo, 404 Founders, @ESPE
- */
 public class ReportGenerator implements IReportable {
-
     private ArrayList<Sale> sales;
     private ArrayList<Purchase> purchases;
 
@@ -71,10 +67,6 @@ public class ReportGenerator implements IReportable {
         System.out.println("Balance neto: $" + String.format(Locale.US, "%.2f", netBalance));
     }
 
-    /**
-     * Total vendido en el periodo. Una fecha null significa "sin limite" en
-     * ese extremo; si las fechas vienen invertidas se intercambian.
-     */
     public float calculateTotalSales(LocalDate startDate, LocalDate endDate) {
         float total = 0.0f;
         for (Sale sale : sales) {
@@ -85,9 +77,6 @@ public class ReportGenerator implements IReportable {
         return total;
     }
 
-    /**
-     * Total comprado en el periodo (mismas reglas de fechas que las ventas).
-     */
     public float calculateTotalPurchases(LocalDate startDate, LocalDate endDate) {
         float total = 0.0f;
         for (Purchase purchase : purchases) {
@@ -98,9 +87,6 @@ public class ReportGenerator implements IReportable {
         return total;
     }
 
-    /**
-     * Balance neto del periodo: ventas - compras.
-     */
     public float calculateNetBalance(LocalDate startDate, LocalDate endDate) {
         return calculateTotalSales(startDate, endDate)
                 - calculateTotalPurchases(startDate, endDate);

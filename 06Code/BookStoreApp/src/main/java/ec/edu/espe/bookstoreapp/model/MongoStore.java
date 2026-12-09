@@ -17,7 +17,6 @@ import java.util.Map;
 import org.bson.Document;
 
 public final class MongoStore {
-
     private static final String URI = "mongodb+srv://jaolalla_db_user:%s@cluster0.qzrdwnw.mongodb.net/";
     private static final String DATABASE = "Bookly";
     private static MongoClient client;

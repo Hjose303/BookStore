@@ -9,11 +9,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/**
- * @author Nestor Olivo, 404 Founders, @ESPE
- */
 public class PurchaseController {
-
     private ArrayList<Purchase> purchases;
     private ArrayList<Supplier> suppliers;
 

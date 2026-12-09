@@ -4,10 +4,6 @@ import ec.edu.espe.bookstoreapp.exception.InvalidValueException;
 import ec.edu.espe.bookstoreapp.model.Administrator;
 import ec.edu.espe.bookstoreapp.model.AdministratorMongoPersistence;
 
-/**
- *
- * @author Nestor Olivo, 404 Founders, @ESPE
- */
 public class AuthController {
     private Administrator currentAdmin;
 
@@ -22,7 +18,7 @@ public class AuthController {
     public boolean login(String username, String password) {
         return this.currentAdmin != null && this.currentAdmin.validateCredentials(username, password);
     }
-    
+
     public boolean authenticate(String userName, String password) {
         Administrator administrator = AdministratorMongoPersistence.findAdministrator(
                 userName, Operations.encryptPassword(password));
@@ -32,7 +28,7 @@ public class AuthController {
         this.currentAdmin = administrator;
         return true;
     }
-    
+
     public boolean register(String userName, String password, String confirmPassword) throws InvalidValueException {
         if (userName.isEmpty() || password.isEmpty()) {
             throw new InvalidValueException("Ingrese usuario y contraseña");

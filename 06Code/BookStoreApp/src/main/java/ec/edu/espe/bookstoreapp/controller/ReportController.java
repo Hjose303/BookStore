@@ -14,27 +14,10 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Comparator;
 
-/**
- * Punto de entrada de la interfaz grafica para los reportes del sistema: estado
- * economico, frecuencia de clientes y reporte de compras en CSV.
- *
- * @author Dennis Noboa, 404 Founders, @ESPE
- */
 public class ReportController {
-
-    /**
-     * Resultado del reporte de estado economico para un periodo.
-     */
     public record EconomicSummary(float income, float expenses, float balance) {
-
     }
 
-    /**
-     * Calcula ingresos (ventas), gastos (compras) y balance del periodo. Una
-     * fecha null significa "sin limite" en ese extremo.
-     *
-     * @throws InvalidValueException si la fecha inicial es posterior a la final
-     */
     public EconomicSummary getEconomicSummary(LocalDate startDate, LocalDate endDate)
             throws InvalidValueException {
         if (startDate != null && endDate != null && startDate.isAfter(endDate)) {
@@ -52,10 +35,6 @@ public class ReportController {
         return new EconomicSummary(income, expenses, income - expenses);
     }
 
-    /**
-     * Clientes ordenados de mayor a menor numero de visitas (y por nombre ante
-     * empate) para el reporte de frecuencia.
-     */
     public ArrayList<Customer> getCustomersByFrequency() {
         ArrayList<Customer> customers = new ArrayList<>();
         for (Customer customer : DataStore.getCustomers()) {
@@ -70,22 +49,12 @@ public class ReportController {
         return customers;
     }
 
-    /**
-     * Numero de visitas de un cliente (0 si su historial no existe).
-     */
     public static int visitCount(Customer customer) {
         return customer == null || customer.getVisitHistory() == null
                 ? 0
                 : customer.getVisitHistory().size();
     }
 
-    /**
-     * Genera el reporte historico de compras en la carpeta "reports".
-     *
-     * @return ruta del archivo CSV generado
-     * @throws InvalidValueException si todavia no hay compras registradas
-     * @throws IOException si no se pudo escribir el archivo
-     */
     public Path exportPurchasesReportCsv() throws InvalidValueException, IOException {
         ArrayList<Purchase> purchases = DataStore.getPurchases();
         if (purchases.isEmpty()) {
@@ -101,7 +70,7 @@ public class ReportController {
         }
         return PurchasePdfPersistence.generatePurchaseReport(purchases);
     }
-    
+
         public Path exportSalesReportCsv() throws InvalidValueException, IOException {
         return SaleCsvPersistence.generateSalesReport(loadSalesForReport());
     }

@@ -6,7 +6,6 @@ import java.util.Map;
 import org.bson.Document;
 
 public class AuthorMongoPersistence {
-
     private static final String COLLECTION = "Authors";
     private static final String ID_FIELD = "idAuthor";
 

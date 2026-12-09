@@ -5,27 +5,17 @@ import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 import javax.swing.JLabel;
 
-/**
- *
- * @author Dennis Noboa, 404 Founders, @ESPE
- */
 public class FrmMenu extends javax.swing.JFrame {
-
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmMenu.class.getName());
 
-    /**
-     * Creates new form FrmMenu
-     */
     public FrmMenu() {
         initComponents();
 
         ec.edu.espe.bookstoreapp.controller.DataStore.load();
 
-        // Configuración del contenido
         Content.setLayout(new BorderLayout());
-        Content.setBackground(new java.awt.Color(245, 245, 245));
+        Content.setBackground(BooklyTheme.BACKGROUND);
 
-        // Cargar logo de la librería
         javax.swing.ImageIcon icon = new javax.swing.ImageIcon(
                 getClass().getResource("/images/logo.PNG")
         );
@@ -38,7 +28,6 @@ public class FrmMenu extends javax.swing.JFrame {
         lblBookStoreLogo.setText("");
         lblBookStoreLogo.setHorizontalAlignment(SwingConstants.CENTER);
 
-        // Cargar logo 404 Founders
         javax.swing.ImageIcon iconBookly = new javax.swing.ImageIcon(
                 getClass().getResource("/images/booklyLogo.PNG")
         );
@@ -51,24 +40,19 @@ public class FrmMenu extends javax.swing.JFrame {
         lbl404FoundersLogo.setText("");
         lbl404FoundersLogo.setHorizontalAlignment(SwingConstants.CENTER);
 
-        // Configuración del título
         lblName.setText("LIBRERÍA - OLIVO CULTURAL");
-        lblName.setFont(new java.awt.Font(
-                "Segoe UI", java.awt.Font.BOLD, 24
-        ));
+        lblName.setFont(BooklyTheme.font(java.awt.Font.BOLD, 24));
         lblName.setForeground(java.awt.Color.WHITE);
         lblName.setHorizontalAlignment(SwingConstants.CENTER);
 
-        // Configuración del encabezado original jPanel1
-        jPanel1.setBackground(new java.awt.Color(24, 24, 24));
+        jPanel1.setBackground(BooklyTheme.BACKGROUND);
         jPanel1.setPreferredSize(new java.awt.Dimension(0, 95));
 
         jPanel1.setBorder(javax.swing.BorderFactory.createMatteBorder(
                 0, 0, 1, 0,
-                new java.awt.Color(55, 55, 55)
+                BooklyTheme.BORDER
         ));
 
-        // Configuración de los logos
         lblBookStoreLogo.setPreferredSize(
                 new java.awt.Dimension(110, 75)
         );
@@ -77,29 +61,23 @@ public class FrmMenu extends javax.swing.JFrame {
                 new java.awt.Dimension(110, 75)
         );
 
-        // Panel central de la aplicación
         JPanel centerPanel = new JPanel(new BorderLayout());
 
-        centerPanel.setBackground(new java.awt.Color(245, 245, 245));
+        centerPanel.setBackground(BooklyTheme.BACKGROUND);
 
         centerPanel.add(jPanel1, BorderLayout.NORTH);
         centerPanel.add(Content, BorderLayout.CENTER);
 
-        // Panel principal
         JPanel mainPanel = new JPanel(new BorderLayout());
 
-        mainPanel.setBackground(new java.awt.Color(15, 15, 15));
+        mainPanel.setBackground(BooklyTheme.SIDEBAR);
 
-        // Menú lateral
         mainPanel.add(createSidebar(), BorderLayout.WEST);
 
-        // Encabezado y contenido
         mainPanel.add(centerPanel, BorderLayout.CENTER);
 
-        // Establecer nuevo contenedor
         setContentPane(mainPanel);
 
-        // Configuración de ventana
         setMinimumSize(new java.awt.Dimension(1000, 650));
         setSize(1200, 750);
         setLocationRelativeTo(null);
@@ -109,33 +87,15 @@ public class FrmMenu extends javax.swing.JFrame {
     }
 
     private JPanel createSidebar() {
-
         JPanel sidebar = new JPanel();
+        SidebarParts.configurePanel(sidebar, new java.awt.Dimension(245, 0));
 
-        sidebar.setLayout(new javax.swing.BoxLayout(
-                sidebar, javax.swing.BoxLayout.Y_AXIS
-        ));
-
-        sidebar.setBackground(new java.awt.Color(15, 15, 15));
-        sidebar.setPreferredSize(new java.awt.Dimension(245, 0));
-
-        sidebar.setBorder(javax.swing.BorderFactory.createEmptyBorder(
-                15, 8, 15, 8
-        ));
-
-        JLabel title = new JLabel("  BOOKLY");
-
-        title.setForeground(java.awt.Color.WHITE);
-        title.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 23));
-        title.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
-
-        sidebar.add(title);
+        sidebar.add(SidebarParts.createTitle(23));
         sidebar.add(javax.swing.Box.createVerticalStrut(25));
 
-        addSidebarButton(sidebar, "⌂", "Panel principal",
-                () -> showHome());
+        SidebarParts.addButton(sidebar, "⌂", "Panel principal", () -> showHome());
 
-        addSidebarSeparator(sidebar);
+        SidebarParts.addSeparator(sidebar);
 
         SidebarSection management = new SidebarSection("GESTIÓN", false);
         management.addButton("▤", "Consultar libros", () -> showPanel(new PnlBooks()));
@@ -144,14 +104,14 @@ public class FrmMenu extends javax.swing.JFrame {
         management.addButton("▣", "Registrar compra", () -> showPanel(new PnlPurchase()));
         sidebar.add(management);
 
-        addSidebarSeparator(sidebar);
+        SidebarParts.addSeparator(sidebar);
 
         SidebarSection inventory = new SidebarSection("INVENTARIO", false);
         inventory.addButton("+", "Agregar libro", () -> showPanel(new PnlAddBook()));
         inventory.addButton("+", "Agregar revista", () -> showPanel(new PnlAddJournals()));
         sidebar.add(inventory);
 
-        addSidebarSeparator(sidebar);
+        SidebarParts.addSeparator(sidebar);
 
         SidebarSection reports = new SidebarSection("REPORTES", false);
         reports.addButton("▥", "Estado económico", () -> showPanel(new PnlEconomicStatus()));
@@ -164,76 +124,39 @@ public class FrmMenu extends javax.swing.JFrame {
 
         sidebar.add(javax.swing.Box.createVerticalGlue());
 
-        addSidebarSeparator(sidebar);
+        SidebarParts.addSeparator(sidebar);
 
-        addSidebarButton(sidebar, "↪", "Salir",
-                () -> System.exit(0));
+        SidebarParts.addButton(sidebar, "↪", "Salir", () -> System.exit(0));
 
         return sidebar;
     }
 
     private void exportPurchasesReportCsv() {
-        try {
-            java.nio.file.Path file = new ec.edu.espe.bookstoreapp.controller.ReportController()
-                    .exportPurchasesReportCsv();
-            FileSaveHelper.saveCopy(this, file, "Guardar reporte de compras");
-        } catch (ec.edu.espe.bookstoreapp.exception.InvalidValueException ex) {
-            javax.swing.JOptionPane.showMessageDialog(this, ex.getMessage(),
-                    "Reporte de compras", javax.swing.JOptionPane.WARNING_MESSAGE);
-        } catch (java.io.IOException ex) {
-            logger.log(java.util.logging.Level.SEVERE, "No se pudo generar el reporte de compras", ex);
-            javax.swing.JOptionPane.showMessageDialog(this,
-                    "No se pudo generar el reporte de compras: " + ex.getMessage(),
-                    "Reporte de compras", javax.swing.JOptionPane.ERROR_MESSAGE);
-        }
+        ReportExporter.export(this, logger,
+                () -> new ec.edu.espe.bookstoreapp.controller.ReportController().exportPurchasesReportCsv(),
+                "Guardar reporte de compras", "Reporte de compras",
+                "No se pudo generar el reporte de compras");
     }
 
     private void exportPurchasesReportPdf() {
-        try {
-            java.nio.file.Path file = new ec.edu.espe.bookstoreapp.controller.ReportController()
-                    .exportPurchasesReportPdf();
-            FileSaveHelper.saveCopy(this, file, "Guardar reporte de compras (PDF)");
-        } catch (ec.edu.espe.bookstoreapp.exception.InvalidValueException ex) {
-            javax.swing.JOptionPane.showMessageDialog(this, ex.getMessage(),
-                    "Reporte de compras", javax.swing.JOptionPane.WARNING_MESSAGE);
-        } catch (java.io.IOException ex) {
-            logger.log(java.util.logging.Level.SEVERE, "No se pudo generar el reporte de compras en PDF", ex);
-            javax.swing.JOptionPane.showMessageDialog(this,
-                    "No se pudo generar el reporte de compras en PDF: " + ex.getMessage(),
-                    "Reporte de compras", javax.swing.JOptionPane.ERROR_MESSAGE);
-        }
+        ReportExporter.export(this, logger,
+                () -> new ec.edu.espe.bookstoreapp.controller.ReportController().exportPurchasesReportPdf(),
+                "Guardar reporte de compras (PDF)", "Reporte de compras",
+                "No se pudo generar el reporte de compras en PDF");
     }
 
     private void exportSalesReportCsv() {
-        try {
-            java.nio.file.Path file = new ec.edu.espe.bookstoreapp.controller.ReportController()
-                    .exportSalesReportCsv();
-            FileSaveHelper.saveCopy(this, file, "Guardar reporte de ventas");
-        } catch (ec.edu.espe.bookstoreapp.exception.InvalidValueException ex) {
-            javax.swing.JOptionPane.showMessageDialog(this, ex.getMessage(),
-                    "Reporte de ventas", javax.swing.JOptionPane.WARNING_MESSAGE);
-        } catch (java.io.IOException ex) {
-            logger.log(java.util.logging.Level.SEVERE, "No se pudo generar el reporte de ventas", ex);
-            javax.swing.JOptionPane.showMessageDialog(this,
-                    "No se pudo generar el reporte de ventas: " + ex.getMessage(),
-                    "Reporte de ventas", javax.swing.JOptionPane.ERROR_MESSAGE);
-        }
+        ReportExporter.export(this, logger,
+                () -> new ec.edu.espe.bookstoreapp.controller.ReportController().exportSalesReportCsv(),
+                "Guardar reporte de ventas", "Reporte de ventas",
+                "No se pudo generar el reporte de ventas");
     }
 
     private void exportSalesReportPdf() {
-        try {
-            java.nio.file.Path file = new ec.edu.espe.bookstoreapp.controller.ReportController()
-                    .exportSalesReportPdf();
-            FileSaveHelper.saveCopy(this, file, "Guardar reporte de ventas (PDF)");
-        } catch (ec.edu.espe.bookstoreapp.exception.InvalidValueException ex) {
-            javax.swing.JOptionPane.showMessageDialog(this, ex.getMessage(),
-                    "Reporte de ventas", javax.swing.JOptionPane.WARNING_MESSAGE);
-        } catch (java.io.IOException ex) {
-            logger.log(java.util.logging.Level.SEVERE, "No se pudo generar el reporte de ventas en PDF", ex);
-            javax.swing.JOptionPane.showMessageDialog(this,
-                    "No se pudo generar el reporte de ventas en PDF: " + ex.getMessage(),
-                    "Reporte de ventas", javax.swing.JOptionPane.ERROR_MESSAGE);
-        }
+        ReportExporter.export(this, logger,
+                () -> new ec.edu.espe.bookstoreapp.controller.ReportController().exportSalesReportPdf(),
+                "Guardar reporte de ventas (PDF)", "Reporte de ventas",
+                "No se pudo generar el reporte de ventas en PDF");
     }
 
     private void showHome() {
@@ -242,15 +165,9 @@ public class FrmMenu extends javax.swing.JFrame {
         Content.repaint();
     }
 
-    /**
-     * This method is called from within the constructor to initialize the form.
-     * WARNING: Do NOT modify this code. The content of this method is always
-     * regenerated by the Form Editor.
-     */
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
-
         jPopupMenu1 = new javax.swing.JPopupMenu();
         jPanel1 = new javax.swing.JPanel();
         lblName = new javax.swing.JLabel();
@@ -275,11 +192,11 @@ public class FrmMenu extends javax.swing.JFrame {
 
         lblName.setText("LIBRERÍA - OLIVO CULTURAL");
 
-        lbl404FoundersLogo.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        lbl404FoundersLogo.setFont(new java.awt.Font("Georgia", 0, 12));
         lbl404FoundersLogo.setText("Our Logo");
         lbl404FoundersLogo.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
 
-        lblBookStoreLogo.setFont(new java.awt.Font("Georgia", 0, 12)); // NOI18N
+        lblBookStoreLogo.setFont(new java.awt.Font("Georgia", 0, 12));
         lblBookStoreLogo.setText("Logo");
         lblBookStoreLogo.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
 
@@ -459,59 +376,12 @@ public class FrmMenu extends javax.swing.JFrame {
         showPanel(new PnlCustomers());
     }//GEN-LAST:event_btmCustomersActionPerformed
 
-    private void addSidebarButton(
-            JPanel sidebar,
-            String icon,
-            String text,
-            Runnable action) {
-
-        SidebarButton button = new SidebarButton(icon, text);
-
-        button.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
-
-        button.addActionListener(e -> action.run());
-
-        sidebar.add(button);
-    }
-
-    private void addSidebarSection(JPanel sidebar, String text) {
-
-        JLabel label = new JLabel(text);
-
-        label.setForeground(new java.awt.Color(160, 160, 160));
-        label.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 11));
-
-        label.setBorder(javax.swing.BorderFactory.createEmptyBorder(
-                12, 12, 8, 0
-        ));
-
-        label.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
-
-        sidebar.add(label);
-    }
-
-    private void addSidebarSeparator(JPanel sidebar) {
-
-        javax.swing.JSeparator separator = new javax.swing.JSeparator();
-
-        separator.setForeground(new java.awt.Color(55, 55, 55));
-
-        separator.setMaximumSize(
-                new java.awt.Dimension(Integer.MAX_VALUE, 1)
-        );
-
-        sidebar.add(javax.swing.Box.createVerticalStrut(10));
-        sidebar.add(separator);
-        sidebar.add(javax.swing.Box.createVerticalStrut(10));
-    }
-
     void showPanel(JPanel p) {
         Content.removeAll();
         Content.add(p, BorderLayout.CENTER);
         Content.revalidate();
         Content.repaint();
     }
-
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel Content;

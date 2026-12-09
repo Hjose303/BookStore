@@ -6,10 +6,6 @@ import ec.edu.espe.bookstoreapp.model.Journal;
 import ec.edu.espe.bookstoreapp.model.Product;
 import java.util.ArrayList;
 
-/**
- *
- * @author Nestor Olivo, 404 Founders, @ESPE
- */
 public class InventoryController {
     private ArrayList<Product> products;
 
