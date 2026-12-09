@@ -1,0 +1,223 @@
+[
+  {
+    "idPurchase": 0,
+    "date": "2026-10-30",
+    "supplier": {
+      "idSupplier": 0,
+      "nameSupplier": "Jhon"
+    },
+    "details": [
+      {
+        "idPurchaseDetail": 0,
+        "stockPurchase": 3,
+        "purchasePrice": 10.0,
+        "product": {
+          "author": [
+            {
+              "idAuthor": 0,
+              "name": "Jerrorld E. Marsen"
+            },
+            {
+              "idAuthor": 1,
+              "name": "Anthony J. Tromba"
+            }
+          ],
+          "literaryGenre": {
+            "idLiteraryGenre": 0,
+            "literaryGenre": "Matematicas"
+          },
+          "educationalLevel": {
+            "idLevel": 0,
+            "nameEducationalLevel": "Universitario"
+          },
+          "idProduct": 0,
+          "title": "Calculo Vectorial",
+          "price": 10.0,
+          "stock": 4,
+          "state": "Usado",
+          "editorial": {
+            "idEditorial": 0,
+            "nameEditorial": "NAN"
+          },
+          "productType": "Book"
+        }
+      }
+    ]
+  },
+  {
+    "idPurchase": 1,
+    "date": "2026-10-30",
+    "supplier": {
+      "idSupplier": 1,
+      "nameSupplier": "Raul"
+    },
+    "details": [
+      {
+        "idPurchaseDetail": 1,
+        "stockPurchase": 3,
+        "purchasePrice": 2.0,
+        "product": {
+          "author": [
+            {
+              "idAuthor": 4,
+              "name": "Miguel de Servantes"
+            }
+          ],
+          "literaryGenre": {
+            "idLiteraryGenre": 3,
+            "literaryGenre": "Aventura "
+          },
+          "educationalLevel": {
+            "idLevel": 3,
+            "nameEducationalLevel": "Colegial"
+          },
+          "idProduct": 3,
+          "title": "Don Quijote",
+          "price": 20.0,
+          "stock": 3,
+          "state": "Nuevo",
+          "editorial": {
+            "idEditorial": 3,
+            "nameEditorial": "NAN"
+          },
+          "productType": "Book"
+        }
+      }
+    ]
+  },
+  {
+    "idPurchase": 2,
+    "date": "2026-10-30",
+    "supplier": {
+      "idSupplier": 2,
+      "nameSupplier": "Editorial Don Bosco"
+    },
+    "details": [
+      {
+        "idPurchaseDetail": 2,
+        "stockPurchase": 5,
+        "purchasePrice": 10.0,
+        "product": {
+          "author": [
+            {
+              "idAuthor": 0,
+              "name": "Jerrorld E. Marsen"
+            },
+            {
+              "idAuthor": 1,
+              "name": "Anthony J. Tromba"
+            }
+          ],
+          "literaryGenre": {
+            "idLiteraryGenre": 0,
+            "literaryGenre": "Matematicas"
+          },
+          "educationalLevel": {
+            "idLevel": 0,
+            "nameEducationalLevel": "Universitario"
+          },
+          "idProduct": 0,
+          "title": "Calculo Vectorial",
+          "price": 10.0,
+          "stock": 4,
+          "state": "Usado",
+          "editorial": {
+            "idEditorial": 0,
+            "nameEditorial": "NAN"
+          },
+          "productType": "Book"
+        }
+      },
+      {
+        "idPurchaseDetail": 3,
+        "stockPurchase": 10,
+        "purchasePrice": 5.0,
+        "product": {
+          "yearOfPublication": "2000-01-01",
+          "idProduct": 0,
+          "title": "Vanidades",
+          "price": 10.0,
+          "stock": 45,
+          "state": "Usadas",
+          "editorial": {
+            "idEditorial": 5,
+            "nameEditorial": "Vanidades"
+          },
+          "productType": "Journal"
+        }
+      },
+      {
+        "idPurchaseDetail": 4,
+        "stockPurchase": 5,
+        "purchasePrice": 15.0,
+        "product": {
+          "author": [
+            {
+              "idAuthor": 2,
+              "name": "Joseph H. Kindle"
+            }
+          ],
+          "literaryGenre": {
+            "idLiteraryGenre": 1,
+            "literaryGenre": "Matematicas"
+          },
+          "educationalLevel": {
+            "idLevel": 1,
+            "nameEducationalLevel": "Colegial"
+          },
+          "idProduct": 1,
+          "title": "Geometria Analitica",
+          "price": 15.0,
+          "stock": 8,
+          "state": "Usado",
+          "editorial": {
+            "idEditorial": 1,
+            "nameEditorial": "Schaum"
+          },
+          "productType": "Book"
+        }
+      }
+    ]
+  },
+  {
+    "idPurchase": 3,
+    "date": "2026-10-30",
+    "supplier": {
+      "idSupplier": 3,
+      "nameSupplier": "Juan Lino"
+    },
+    "details": [
+      {
+        "idPurchaseDetail": 5,
+        "stockPurchase": 10,
+        "purchasePrice": 10.0,
+        "product": {
+          "author": [
+            {
+              "idAuthor": 4,
+              "name": "Miguel de Servantes"
+            }
+          ],
+          "literaryGenre": {
+            "idLiteraryGenre": 3,
+            "literaryGenre": "Aventura "
+          },
+          "educationalLevel": {
+            "idLevel": 3,
+            "nameEducationalLevel": "Colegial"
+          },
+          "idProduct": 3,
+          "title": "Don Quijote",
+          "price": 20.0,
+          "stock": 3,
+          "state": "Nuevo",
+          "editorial": {
+            "idEditorial": 3,
+            "nameEditorial": "NAN"
+          },
+          "productType": "Book"
+        }
+      }
+    ]
+  }
+]

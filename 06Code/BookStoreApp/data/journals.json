@@ -1,0 +1,14 @@
+[
+  {
+    "yearOfPublication": "2000-01-01",
+    "idProduct": 0,
+    "title": "Vanidades",
+    "price": 10.0,
+    "stock": 45,
+    "state": "Usadas",
+    "editorial": {
+      "idEditorial": 5,
+      "nameEditorial": "Vanidades"
+    }
+  }
+]
