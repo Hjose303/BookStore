@@ -21,6 +21,7 @@ public class PnlBooks extends javax.swing.JPanel {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+
         jPanel1 = new javax.swing.JPanel();
         lblBooks = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
@@ -146,7 +147,7 @@ public class PnlBooks extends javax.swing.JPanel {
                     .addComponent(btnSearch)
                     .addComponent(btnShowAll)
                     .addComponent(lblCount))
-                .addGap(319, 319, 319))
+                .addGap(10, 10, 10))
         );
 
         jPanel3.setBackground(new java.awt.Color(51, 51, 51));
@@ -214,7 +215,7 @@ public class PnlBooks extends javax.swing.JPanel {
                 .addContainerGap()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, Short.MAX_VALUE)
-                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 159, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, 0)
                 .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
@@ -301,6 +302,7 @@ public class PnlBooks extends javax.swing.JPanel {
         jPanel2.setBorder(UiStyler.panelBorder());
 
         UiStyler.styleTitle(lblBooks, 22);
+        lblBooks.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
 
         UiStyler.styleLabels(Font.BOLD, 13, BooklyTheme.TEXT_SECONDARY,
             jLabel2, jLabel3, jLabel4, jLabel5);
