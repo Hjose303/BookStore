@@ -15,11 +15,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
-/**
- * Alta de libro. Orden: que libro es (titulo, autores, editorial), como se clasifica (genero, nivel) y con
- * que se ingresa al inventario (estado, precio, stock inicial). Las unidades posteriores entran por Compras.
- * Formulario escrito a mano (ya no usa el diseñador de NetBeans).
- */
+
 public class PnlAddBook extends JPanel {
     private static final String[] DEFAULT_LEVELS = {"Básico", "Bachillerato", "Universitario", "General"};
 
@@ -70,7 +66,7 @@ public class PnlAddBook extends JPanel {
         loadLevels();
     }
 
-    /** Los niveles se leen de MongoDB en segundo plano; sin conexion quedan los valores por defecto. */
+    
     private void loadLevels() {
         new javax.swing.SwingWorker<List<String>, Void>() {
             @Override

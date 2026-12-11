@@ -160,7 +160,6 @@ public class PnlRegistry<T> extends JPanel {
         }
     }
 
-    /** Vuelve a consultar los datos (en segundo plano) y, si se indica, deja seleccionado ese objeto. */
     public void reload(T select) {
         final long mine = ++ticket;
         final String query = txtSearch.getText();
@@ -179,7 +178,7 @@ public class PnlRegistry<T> extends JPanel {
             @Override
             protected void done() {
                 if (mine != ticket) {
-                    return; // llego una busqueda mas nueva
+                    return;
                 }
                 try {
                     refreshFromDatabase = false;

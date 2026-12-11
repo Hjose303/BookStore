@@ -49,7 +49,7 @@ public final class ErrorHandler {
             return "Revisa los campos numéricos: usa solo números (decimales con punto o coma).";
         }
         if (cause instanceof IllegalArgumentException && cause.getMessage() != null) {
-            return cause.getMessage(); // validaciones escritas por la aplicacion
+            return cause.getMessage(); 
         }
         LOGGER.log(Level.SEVERE, action, cause);
         if (cause instanceof MongoSecurityException) {
@@ -65,7 +65,7 @@ public final class ErrorHandler {
             return "La base de datos no pudo completar la operación. Inténtalo de nuevo.";
         }
         if (cause instanceof IllegalStateException && cause.getMessage() != null) {
-            return cause.getMessage(); // mensajes de configuracion o de negocio escritos por la aplicacion
+            return cause.getMessage(); 
         }
         if (cause instanceof IOException) {
             return "No se pudo leer o escribir el archivo. Revisa permisos y espacio en disco.";

@@ -55,10 +55,6 @@ public class ProductSearchPanel extends JPanel {
     private final JTable table = new JTable(model);
     private List<Product> results = new ArrayList<>();
 
-    /**
-     * @param purchaseMode  true en compras: pide el costo unitario y no filtra por stock.
-     * @param availability  unidades disponibles a mostrar (ventas: stock menos lo ya agregado); null = stock.
-     */
     public ProductSearchPanel(boolean purchaseMode, ToIntFunction<Product> availability, Adder adder) {
         super(new BorderLayout(0, 10));
         this.purchaseMode = purchaseMode;
@@ -144,7 +140,6 @@ public class ProductSearchPanel extends JPanel {
         bottom.add(lblStatus, BorderLayout.SOUTH);
         add(bottom, BorderLayout.SOUTH);
 
-        // Filtrado en vivo
         txtSearch.getDocument().addDocumentListener(new DocumentListener() {
             @Override
             public void insertUpdate(DocumentEvent e) {
@@ -164,7 +159,6 @@ public class ProductSearchPanel extends JPanel {
         cmbKind.addActionListener(e -> reload());
         chkInStock.addActionListener(e -> reload());
 
-        // Enter en el buscador agrega; flecha abajo baja a la tabla; Enter / doble clic en la tabla agrega
         txtSearch.addActionListener(e -> addSelected());
         txtSearch.getInputMap().put(KeyStroke.getKeyStroke("DOWN"), "toTable");
         txtSearch.getActionMap().put("toTable", new AbstractAction() {

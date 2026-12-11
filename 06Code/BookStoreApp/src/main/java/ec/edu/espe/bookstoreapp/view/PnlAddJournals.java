@@ -12,10 +12,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
-/**
- * Alta de revista: datos de la publicacion (nombre, editorial, año) e ingreso al inventario
- * (estado, precio, stock inicial). Formulario escrito a mano (ya no usa el diseñador de NetBeans).
- */
+
 public class PnlAddJournals extends JPanel {
     private final JournalController journalController = new JournalController();
     private final JTextField txtName = new JTextField();

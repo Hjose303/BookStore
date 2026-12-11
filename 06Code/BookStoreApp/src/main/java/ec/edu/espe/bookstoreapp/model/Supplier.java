@@ -4,7 +4,7 @@ public class Supplier {
     private static int idCurrent = 1;
     private int idSupplier;
     private String nameSupplier;
-    private String taxId;
+    private String ruc;
     private String phone;
     private String email;
     private String address;
@@ -20,18 +20,18 @@ public class Supplier {
 
     public Supplier(String nameSupplier, String taxId, String phone, String email, String address) {
         this(nameSupplier);
-        this.taxId = taxId;
+        this.ruc = taxId;
         this.phone = phone;
         this.email = email;
         this.address = address;
     }
 
-    public String getTaxId() {
-        return taxId;
+    public String getRuc() {
+        return ruc;
     }
 
-    public void setTaxId(String taxId) {
-        this.taxId = taxId;
+    public void setRuc(String ruc) {
+        this.ruc = ruc;
     }
 
     public String getPhone() {

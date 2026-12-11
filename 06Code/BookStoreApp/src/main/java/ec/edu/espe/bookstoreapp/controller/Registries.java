@@ -51,7 +51,7 @@ public final class Registries {
         return FieldSpec.text(key, label, true, "");
     }
 
-    // ------------------------------------------------------------------ catalogos de nombre
+
 
     public static Registry<Author> authors() {
         return new Registry<>("Autores", "autor", new String[]{"ID", "Nombre"},
@@ -126,10 +126,10 @@ public final class Registries {
                         FieldSpec.text("email", "Correo electrónico", false, "ventas@proveedor.com"),
                         FieldSpec.text("address", "Dirección", false, "")),
                 filter(DataStore::getSuppliers,
-                        s -> new String[]{s.getNameSupplier(), s.getTaxId(), s.getPhone(), s.getEmail(), s.getAddress()}),
-                s -> new Object[]{s.getIdSupplier(), dash(s.getNameSupplier()), dash(s.getTaxId()),
+                        s -> new String[]{s.getNameSupplier(), s.getRuc(), s.getPhone(), s.getEmail(), s.getAddress()}),
+                s -> new Object[]{s.getIdSupplier(), dash(s.getNameSupplier()), dash(s.getRuc()),
                     dash(s.getPhone()), dash(s.getEmail()), dash(s.getAddress())},
-                s -> s.getNameSupplier() + (s.getTaxId() == null ? "" : "  ·  " + s.getTaxId()),
+                s -> s.getNameSupplier() + (s.getRuc() == null ? "" : "  ·  " + s.getRuc()),
                 v -> CatalogService.registerSupplier(value(v, "name"), value(v, "taxId"), value(v, "phone"),
                         value(v, "email"), value(v, "address")));
     }

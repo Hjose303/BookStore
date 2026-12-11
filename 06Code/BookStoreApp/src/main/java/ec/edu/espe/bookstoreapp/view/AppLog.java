@@ -40,7 +40,7 @@ public final class AppLog {
         } catch (IOException | SecurityException ex) {
             LOGGER.log(Level.WARNING, "No se pudo crear el archivo de log; se usa solo la consola.", ex);
         }
-        // El driver de MongoDB es muy verboso en INFO.
+
         Logger.getLogger("org.mongodb.driver").setLevel(Level.WARNING);
 
         Thread.setDefaultUncaughtExceptionHandler((thread, error) -> {
