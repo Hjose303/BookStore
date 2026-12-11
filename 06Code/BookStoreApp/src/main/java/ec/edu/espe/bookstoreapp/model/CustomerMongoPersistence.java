@@ -17,14 +17,20 @@ public class CustomerMongoPersistence {
         for (Document document : MongoStore.findAll(COLLECTION, ID_FIELD)) {
             Customer customer = new Customer(MongoStore.text(document, "name"));
             customer.setIdCustomer(MongoStore.integer(document, ID_FIELD));
-            ArrayList<LocalDate> visits = new ArrayList<>();
-            for (String visit : MongoStore.texts(document, "visitHistory")) {
-                visits.add(LocalDate.parse(visit));
-            }
-            customer.setVisitHistory(visits);
+            customer.setIdNumber(MongoStore.text(document, "idNumber"));
+            customer.setEmail(MongoStore.text(document, "email"));
+            customer.setPhone(MongoStore.text(document, "phone"));
+            customer.setVisitHistory(new ArrayList<>(MongoStore.dates(document, "visitHistory")));
             customers.add(customer);
         }
         return customers;
+    }
+
+    /** Registra una visita sin reescribir el resto del cliente (evita pisar cambios hechos en otro equipo). */
+    public static void addVisit(Customer customer, LocalDate date) {
+        if (customer != null && date != null) {
+            MongoStore.push(COLLECTION, ID_FIELD, customer.getIdCustomer(), "visitHistory", MongoStore.format(date));
+        }
     }
 
     public static void saveCustomer(Customer customer) {
@@ -39,6 +45,9 @@ public class CustomerMongoPersistence {
         }
         Document document = new Document(ID_FIELD, customer.getIdCustomer())
                 .append("name", customer.getName())
+                .append("idNumber", customer.getIdNumber())
+                .append("email", customer.getEmail())
+                .append("phone", customer.getPhone())
                 .append("visitHistory", visits);
         MongoStore.upsert(COLLECTION, ID_FIELD, customer.getIdCustomer(), document);
     }

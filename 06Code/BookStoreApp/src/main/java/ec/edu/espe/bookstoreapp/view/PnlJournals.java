@@ -73,7 +73,7 @@ public class PnlJournals extends javax.swing.JPanel {
 
         lblCount.setBackground(new java.awt.Color(255, 255, 255));
         lblCount.setForeground(new java.awt.Color(255, 255, 255));
-        lblCount.setText("Monstrando 0 de 0 revistas");
+        lblCount.setText("Mostrando 0 de 0 revistas");
 
         javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
         jPanel6.setLayout(jPanel6Layout);

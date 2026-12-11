@@ -2,15 +2,21 @@ package ec.edu.espe.bookstoreapp.controller;
 
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
+import ec.edu.espe.bookstoreapp.exception.InvalidValueException;
+import ec.edu.espe.bookstoreapp.model.Author;
 import ec.edu.espe.bookstoreapp.model.Book;
 import ec.edu.espe.bookstoreapp.model.BookMongoPersistence;
 import ec.edu.espe.bookstoreapp.model.Customer;
 import ec.edu.espe.bookstoreapp.model.CustomerMongoPersistence;
+import ec.edu.espe.bookstoreapp.model.Editorial;
 import ec.edu.espe.bookstoreapp.model.EditorialMongoPersistence;
+import ec.edu.espe.bookstoreapp.model.EducationalLevel;
 import ec.edu.espe.bookstoreapp.model.Journal;
 import ec.edu.espe.bookstoreapp.model.JournalMongoPersistence;
 import ec.edu.espe.bookstoreapp.model.JsonPersistence;
+import ec.edu.espe.bookstoreapp.model.LiteraryGenre;
 import ec.edu.espe.bookstoreapp.model.MongoStore;
+import ec.edu.espe.bookstoreapp.model.Product;
 import ec.edu.espe.bookstoreapp.model.Purchase;
 import ec.edu.espe.bookstoreapp.model.PurchaseMongoPersistence;
 import ec.edu.espe.bookstoreapp.model.Sale;
@@ -51,6 +57,20 @@ final class LegacyMigration {
         }
         for (Supplier supplier : suppliers) {
             SupplierMongoPersistence.saveSupplier(supplier);
+        }
+        // Editoriales, autores, generos, niveles y metodos de pago se resuelven por nombre (una sola vez cada
+        // uno) antes de guardar: la version anterior creaba un registro nuevo por cada libro o venta.
+        for (Book book : books) {
+            resolveCatalogs(book);
+        }
+        for (Journal journal : journals) {
+            journal.setEditorial(editorialOf(journal));
+        }
+        for (Sale sale : sales) {
+            if (sale != null && sale.getPayment() != null && sale.getPayment().getPaymentMethod() != null) {
+                sale.getPayment().setPaymentMethod(resolve(() -> CatalogService.getOrCreatePaymentMethod(
+                        sale.getPayment().getPaymentMethod().getNamePaymentMethod())));
+            }
         }
         for (Journal journal : journals) {
             JournalMongoPersistence.saveJournal(journal);
@@ -101,6 +121,51 @@ final class LegacyMigration {
             }
         }
         return suppliers;
+    }
+
+    @FunctionalInterface
+    private interface CatalogLookup<T> {
+        T get() throws InvalidValueException;
+    }
+
+    /** Devuelve null si el nombre viene vacio en los datos antiguos (el registro queda sin esa referencia). */
+    private static <T> T resolve(CatalogLookup<T> lookup) {
+        try {
+            return lookup.get();
+        } catch (InvalidValueException ex) {
+            return null;
+        }
+    }
+
+    private static Editorial editorialOf(Product product) {
+        Editorial editorial = product == null ? null : product.getEditorial();
+        return editorial == null ? null
+                : resolve(() -> CatalogService.getOrCreateEditorial(editorial.getNameEditorial()));
+    }
+
+    private static void resolveCatalogs(Book book) {
+        if (book == null) {
+            return;
+        }
+        book.setEditorial(editorialOf(book));
+        LiteraryGenre genre = book.getLiteraryGenre();
+        book.setLiteraryGenre(genre == null ? null
+                : resolve(() -> CatalogService.getOrCreateGenre(genre.getLiteraryGenre())));
+        EducationalLevel level = book.getEducationalLevel();
+        book.setEducationalLevel(level == null ? null
+                : resolve(() -> CatalogService.getOrCreateLevel(level.getNameEducationalLevel())));
+        ArrayList<Author> authors = new ArrayList<>();
+        java.util.Set<Integer> seen = new java.util.HashSet<>();
+        if (book.getAuthor() != null) {
+            for (Author author : book.getAuthor()) {
+                Author resolved = author == null ? null
+                        : resolve(() -> CatalogService.getOrCreateAuthor(author.getName()));
+                if (resolved != null && seen.add(resolved.getIdAuthor())) {
+                    authors.add(resolved);
+                }
+            }
+        }
+        book.setAuthor(authors);
     }
 
     private static <T> ArrayList<T> nonNull(ArrayList<T> list) {

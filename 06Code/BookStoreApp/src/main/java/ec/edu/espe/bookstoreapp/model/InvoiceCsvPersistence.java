@@ -60,7 +60,7 @@ public class InvoiceCsvPersistence {
                         product.getIdProduct(),
                         product.getTitle(),
                         detail.getQuantityProduct(),
-                        ReportFormat.money(product.getPrice()),
+                        ReportFormat.money(detail.getUnitPrice()),
                         ReportFormat.money(detail.computeSubtotal())
                 );
             }

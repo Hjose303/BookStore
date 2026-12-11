@@ -28,6 +28,8 @@ public class FrmLogin extends javax.swing.JFrame {
 
         jLabel2.setText("Usuario");
         jLabel3.setText("Contraseña");
+        // Enter en cualquiera de los campos inicia sesion.
+        getRootPane().setDefaultButton(btmLogin);
         UiStyler.styleLabels(java.awt.Font.PLAIN, 14, BooklyTheme.TEXT, jLabel2, jLabel3);
 
         UiStyler.styleTextField(txtUserName, 14);
@@ -35,7 +37,6 @@ public class FrmLogin extends javax.swing.JFrame {
 
         jPanel3.setBackground(BooklyTheme.PANEL);
 
-        btmLogin.setText("Iniciar sesión");
         UiStyler.styleButton(btmLogin, BooklyTheme.ACCENT, 10, 25);
         btmLogin.setFont(BooklyTheme.font(java.awt.Font.BOLD, 14));
 
@@ -52,7 +53,6 @@ public class FrmLogin extends javax.swing.JFrame {
         UiStyler.styleButton(btmCreateAccount, BooklyTheme.NEUTRAL_BUTTON, 9, 15);
         btmCreateAccount.setFont(BooklyTheme.font(java.awt.Font.BOLD, 12));
 
-        btmCancel.setText("Cancelar");
         UiStyler.styleButton(btmCancel, BooklyTheme.NEUTRAL_BUTTON, 9, 15);
         btmCancel.setFont(BooklyTheme.font(java.awt.Font.PLAIN, 12));
 
@@ -131,7 +131,7 @@ public class FrmLogin extends javax.swing.JFrame {
                 .addContainerGap(33, Short.MAX_VALUE))
         );
 
-        btmLogin.setText("Iniciar sesión");
+        btmLogin.setText("Ingresar");
         btmLogin.addActionListener(this::btmLoginActionPerformed);
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
@@ -151,7 +151,7 @@ public class FrmLogin extends javax.swing.JFrame {
                 .addContainerGap(18, Short.MAX_VALUE))
         );
 
-        lblAskCreateAccount.setText("¿Todavía no tienes una cuenta?");
+        lblAskCreateAccount.setText("¿No tienes cuenta?");
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
@@ -172,7 +172,7 @@ public class FrmLogin extends javax.swing.JFrame {
         btmCreateAccount.setText("Crear cuenta");
         btmCreateAccount.addActionListener(this::btmCreateAccountActionPerformed);
 
-        btmCancel.setText("Cancelar");
+        btmCancel.setText("Salir");
         btmCancel.addActionListener(this::btmCancelActionPerformed);
 
         javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
@@ -233,22 +233,64 @@ public class FrmLogin extends javax.swing.JFrame {
     }//GEN-LAST:event_btmCancelActionPerformed
 
     private void btmLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btmLoginActionPerformed
-        String userName = txtUserName.getText().trim();
-        String password = new String(pwdPassword.getPassword());
-
-        try {
-            if (authController.authenticate(userName, password)) {
-                FrmMenu frmMenu = new FrmMenu();
-                this.setVisible(false);
-                frmMenu.setVisible(true);
-            } else {
-                JOptionPane.showMessageDialog(rootPane, "Usuario o contraseña incorrectos");
-            }
-        } catch (RuntimeException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-            JOptionPane.showMessageDialog(rootPane, "No se pudo conectar con MongoDB: " + ex.getMessage());
+        final String userName = txtUserName.getText().trim();
+        final String password = new String(pwdPassword.getPassword());
+        if (userName.isEmpty() || password.isEmpty()) {
+            JOptionPane.showMessageDialog(rootPane, "Ingresa usuario y contraseña.", "Iniciar sesión",
+                    JOptionPane.WARNING_MESSAGE);
+            (userName.isEmpty() ? txtUserName : pwdPassword).requestFocusInWindow();
+            return;
         }
+        setBusy(true, "Verificando...");
+        // Validacion y carga de datos fuera del hilo de la interfaz: la ventana nunca se congela.
+        new javax.swing.SwingWorker<Boolean, String>() {
+            @Override
+            protected Boolean doInBackground() {
+                if (!authController.authenticateWithRetry(userName, password)) {
+                    return false;
+                }
+                publish("Cargando datos...");
+                ec.edu.espe.bookstoreapp.controller.DataStore.load();
+                return true;
+            }
+
+            @Override
+            protected void process(java.util.List<String> chunks) {
+                btmLogin.setText(chunks.get(chunks.size() - 1));
+            }
+
+            @Override
+            protected void done() {
+                setBusy(false, "Ingresar");
+                try {
+                    if (get()) {
+                        logger.info("Inicio de sesion: " + userName);
+                        new FrmMenu().setVisible(true);
+                        FrmLogin.this.dispose();
+                    } else {
+                        logger.info("Credenciales incorrectas para el usuario: " + userName);
+                        JOptionPane.showMessageDialog(rootPane, "Usuario o contraseña incorrectos.",
+                                "Iniciar sesión", JOptionPane.WARNING_MESSAGE);
+                        pwdPassword.setText("");
+                        pwdPassword.requestFocusInWindow();
+                    }
+                } catch (InterruptedException ex) {
+                    Thread.currentThread().interrupt();
+                } catch (java.util.concurrent.ExecutionException | RuntimeException ex) {
+                    ErrorHandler.show(rootPane, "No se pudo iniciar sesión", "Error al iniciar sesion", ex);
+                }
+            }
+        }.execute();
     }//GEN-LAST:event_btmLoginActionPerformed
+
+    private void setBusy(boolean busy, String buttonText) {
+        btmLogin.setEnabled(!busy);
+        btmCreateAccount.setEnabled(!busy);
+        txtUserName.setEnabled(!busy);
+        pwdPassword.setEnabled(!busy);
+        btmLogin.setText(buttonText);
+        setCursor(busy ? java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.WAIT_CURSOR) : null);
+    }
 
     private void btmCreateAccountActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btmCreateAccountActionPerformed
         FrmCreateAccount frmCreateAccount = new FrmCreateAccount();

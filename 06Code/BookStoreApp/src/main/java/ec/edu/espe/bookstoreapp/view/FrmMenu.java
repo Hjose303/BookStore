@@ -17,7 +17,7 @@ public class FrmMenu extends javax.swing.JFrame {
         Content.setBackground(BooklyTheme.BACKGROUND);
 
         javax.swing.ImageIcon icon = new javax.swing.ImageIcon(
-                getClass().getResource("/images/logo.PNG")
+                getClass().getResource("/images/logo.png")
         );
 
         java.awt.Image img = icon.getImage().getScaledInstance(
@@ -29,7 +29,7 @@ public class FrmMenu extends javax.swing.JFrame {
         lblBookStoreLogo.setHorizontalAlignment(SwingConstants.CENTER);
 
         javax.swing.ImageIcon iconBookly = new javax.swing.ImageIcon(
-                getClass().getResource("/images/booklyLogo.PNG")
+                getClass().getResource("/images/booklyLogo.png")
         );
 
         java.awt.Image imgBookly = iconBookly.getImage().getScaledInstance(
@@ -110,6 +110,15 @@ public class FrmMenu extends javax.swing.JFrame {
         inventory.addButton("+", "Agregar libro", () -> showPanel(new PnlAddBook()));
         inventory.addButton("+", "Agregar revista", () -> showPanel(new PnlAddJournals()));
         sidebar.add(inventory);
+
+        SidebarParts.addSeparator(sidebar);
+
+        SidebarSection records = new SidebarSection("REGISTROS", false);
+        for (ec.edu.espe.bookstoreapp.controller.Registry<?> registry
+                : ec.edu.espe.bookstoreapp.controller.Registries.all()) {
+            records.addButton("+", registry.title(), () -> showRegistry(registry));
+        }
+        sidebar.add(records);
 
         SidebarParts.addSeparator(sidebar);
 
@@ -375,6 +384,10 @@ public class FrmMenu extends javax.swing.JFrame {
     private void btmCustomersActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btmCustomersActionPerformed
         showPanel(new PnlCustomers());
     }//GEN-LAST:event_btmCustomersActionPerformed
+
+    private <T> void showRegistry(ec.edu.espe.bookstoreapp.controller.Registry<T> registry) {
+        showPanel(new PnlRegistry<>(registry));
+    }
 
     void showPanel(JPanel p) {
         Content.removeAll();

@@ -68,7 +68,7 @@ public class SaleCsvPersistence {
                             product != null ? String.valueOf(product.getIdProduct()) : "N/A",
                             product != null ? product.getTitle() : "Detalle vacío",
                             detail.getQuantityProduct(),
-                            ReportFormat.money(product != null ? product.getPrice() : 0.0f),
+                            ReportFormat.money(detail.getUnitPrice()),
                             ReportFormat.money(detail.computeSubtotal())
                     );
                 }

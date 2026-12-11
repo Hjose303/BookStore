@@ -6,6 +6,7 @@ import ec.edu.espe.bookstoreapp.model.Customer;
 import ec.edu.espe.bookstoreapp.model.CustomerMongoPersistence;
 import ec.edu.espe.bookstoreapp.model.Journal;
 import ec.edu.espe.bookstoreapp.model.JournalMongoPersistence;
+import ec.edu.espe.bookstoreapp.model.MongoStore;
 import ec.edu.espe.bookstoreapp.model.Product;
 import ec.edu.espe.bookstoreapp.model.Purchase;
 import ec.edu.espe.bookstoreapp.model.PurchaseDetail;
@@ -43,7 +44,12 @@ public class DataStore {
         if (loaded) {
             return;
         }
-        LegacyMigration.run();
+        try {
+            LegacyMigration.run();
+        } catch (RuntimeException ex) {
+            // La importacion de datos antiguos (carpeta data/) es opcional: si falla no debe impedir el ingreso.
+            LOGGER.log(Level.WARNING, "No se pudo importar los datos antiguos de la carpeta data/.", ex);
+        }
         fetch();
         loaded = true;
     }
@@ -96,33 +102,102 @@ public class DataStore {
         JournalMongoPersistence.saveJournal(journal);
     }
 
+    public static synchronized void registerCustomer(Customer customer) {
+        load();
+        CustomerMongoPersistence.saveCustomer(customer);
+        customers.add(customer);
+    }
+
+    public static synchronized void registerSupplier(Supplier supplier) {
+        load();
+        SupplierMongoPersistence.saveSupplier(supplier);
+        suppliers.add(supplier);
+    }
+
+    /** Ids de ventas nuevas entregados por el servidor: dos cajas abiertas a la vez no repiten numero. */
+    private static void assignSaleIds(Sale sale) {
+        sale.setIdSale(MongoStore.nextId("Sales", "Sales", "idSale"));
+        if (sale.getPayment() != null) {
+            sale.getPayment().setIdPayment(MongoStore.nextId("Payments", "Payments", "idPayment"));
+        }
+        for (SaleDetail detail : sale.getDetails()) {
+            detail.setIdDetail(MongoStore.nextId("SaleDetails", "SaleDetails", "idDetail"));
+        }
+    }
+
+    private static void assignPurchaseIds(Purchase purchase) {
+        purchase.setIdPurchase(MongoStore.nextId("Purchases", "Purchases", "idPurchase"));
+        for (PurchaseDetail detail : purchase.getDetails()) {
+            detail.setIdPurchaseDetail(
+                    MongoStore.nextId("PurchaseDetails", "PurchaseDetails", "idPurchaseDetail"));
+        }
+    }
+
+    private static boolean adjustStock(Product product, int delta) {
+        String collection = product instanceof Book ? BookMongoPersistence.COLLECTION : JournalMongoPersistence.COLLECTION;
+        return MongoStore.adjust(collection, "idProduct", product.getIdProduct(), "stock", delta);
+    }
+
+    /**
+     * Guarda la venta y descuenta el stock en MongoDB con operaciones atomicas ($inc con control de existencias),
+     * de modo que dos cajas vendiendo el mismo libro no se pisen. Si algo falla se devuelve el stock ya descontado.
+     */
     public static synchronized void saveSale(Sale sale) {
         load();
-        SaleMongoPersistence.saveSale(sale);
-        Set<Product> products = new LinkedHashSet<>();
-        for (SaleDetail detail : sale.getDetails()) {
-            products.add(detail.getProduct());
+        assignSaleIds(sale);
+        ArrayList<SaleDetail> applied = new ArrayList<>();
+        try {
+            for (SaleDetail detail : sale.getDetails()) {
+                if (!adjustStock(detail.getProduct(), -detail.getQuantityProduct())) {
+                    throw new IllegalStateException("Stock insuficiente en la base de datos para \""
+                            + detail.getProduct().getTitle() + "\".");
+                }
+                applied.add(detail);
+            }
+            SaleMongoPersistence.saveSale(sale);
+        } catch (RuntimeException ex) {
+            for (SaleDetail detail : applied) {
+                try {
+                    adjustStock(detail.getProduct(), detail.getQuantityProduct());
+                } catch (RuntimeException rollbackError) {
+                    LOGGER.log(Level.SEVERE, "No se pudo devolver el stock de " + detail.getProduct().getTitle(),
+                            rollbackError);
+                }
+            }
+            throw ex;
         }
-        saveProducts(products);
+        try {
+            // La venta ya quedo guardada: si falla solo el historial de visitas se registra y no se revierte.
+            CustomerMongoPersistence.addVisit(sale.getCustomer(), sale.getDate());
+        } catch (RuntimeException ex) {
+            LOGGER.log(Level.WARNING, "Venta " + sale.getIdSale() + " guardada, pero no se pudo registrar la visita "
+                    + "del cliente.", ex);
+        }
     }
 
     public static synchronized void savePurchase(Purchase purchase) {
         load();
-        PurchaseMongoPersistence.savePurchase(purchase);
-        Set<Product> products = new LinkedHashSet<>();
-        for (PurchaseDetail detail : purchase.getDetails()) {
-            products.add(detail.getProduct());
-        }
-        saveProducts(products);
-    }
-
-    private static void saveProducts(Set<Product> products) {
-        for (Product product : products) {
-            if (product instanceof Book book) {
-                BookMongoPersistence.saveBook(book);
-            } else if (product instanceof Journal journal) {
-                JournalMongoPersistence.saveJournal(journal);
+        assignPurchaseIds(purchase);
+        ArrayList<PurchaseDetail> applied = new ArrayList<>();
+        try {
+            for (PurchaseDetail detail : purchase.getDetails()) {
+                if (!adjustStock(detail.getProduct(), detail.getStockPurchase())) {
+                    throw new IllegalStateException("El producto \"" + detail.getProduct().getTitle()
+                            + "\" ya no existe en la base de datos.");
+                }
+                applied.add(detail);
             }
+            PurchaseMongoPersistence.savePurchase(purchase);
+        } catch (RuntimeException ex) {
+            for (PurchaseDetail detail : applied) {
+                try {
+                    adjustStock(detail.getProduct(), -detail.getStockPurchase());
+                } catch (RuntimeException rollbackError) {
+                    LOGGER.log(Level.SEVERE, "No se pudo revertir el stock de " + detail.getProduct().getTitle(),
+                            rollbackError);
+                }
+            }
+            throw ex;
         }
     }
 

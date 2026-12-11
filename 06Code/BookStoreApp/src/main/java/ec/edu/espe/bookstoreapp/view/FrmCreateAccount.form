@@ -64,7 +64,7 @@
       <SubComponents>
         <Component class="javax.swing.JLabel" name="lblCreateAccount">
           <Properties>
-            <Property name="text" type="java.lang.String" value="CREAR CUENTA"/>
+            <Property name="text" type="java.lang.String" value="Crear cuenta"/>
           </Properties>
         </Component>
       </SubComponents>
@@ -117,17 +117,17 @@
       <SubComponents>
         <Component class="javax.swing.JLabel" name="jLabel1">
           <Properties>
-            <Property name="text" type="java.lang.String" value="Usuario:"/>
+            <Property name="text" type="java.lang.String" value="Usuario"/>
           </Properties>
         </Component>
         <Component class="javax.swing.JLabel" name="jLabel2">
           <Properties>
-            <Property name="text" type="java.lang.String" value="Contrase&#xf1;a:"/>
+            <Property name="text" type="java.lang.String" value="Contrase&#xf1;a (m&#xed;n. 6)"/>
           </Properties>
         </Component>
         <Component class="javax.swing.JLabel" name="jLabel3">
           <Properties>
-            <Property name="text" type="java.lang.String" value="Confirmar contrase&#xf1;a:"/>
+            <Property name="text" type="java.lang.String" value="Repite la contrase&#xf1;a"/>
           </Properties>
         </Component>
         <Component class="javax.swing.JTextField" name="txtUserName">
@@ -176,7 +176,7 @@
         </Component>
         <Component class="javax.swing.JButton" name="btmCreateAccount">
           <Properties>
-            <Property name="text" type="java.lang.String" value="Crear Cuenta"/>
+            <Property name="text" type="java.lang.String" value="Crear cuenta"/>
           </Properties>
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btmCreateAccountActionPerformed"/>

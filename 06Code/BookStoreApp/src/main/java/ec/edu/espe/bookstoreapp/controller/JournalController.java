@@ -7,22 +7,41 @@ import java.util.ArrayList;
 import java.util.Objects;
 
 public class JournalController {
-    public void addJournal(String name, String editorial, String yearText, String priceText,
+    public Journal addJournal(String name, String editorial, String yearText, String priceText,
             String stockText, String state) throws InvalidValueException {
         if (name.trim().isEmpty() || editorial.trim().isEmpty()) {
-            throw new InvalidValueException("Nombre y editorial son obligatorios.");
+            throw new InvalidValueException("Completa nombre y editorial.");
         }
 
         int year = Integer.parseInt(yearText.trim());
-        Operations.requireInRange(year, 1, LocalDate.now().getYear() + 1, "anio de publicacion");
-        float price = Float.parseFloat(priceText.trim());
+        Operations.requireInRange(year, 1900, LocalDate.now().getYear() + 1, "año de publicación");
+        float price = Float.parseFloat(priceText.trim().replace(',', '.'));
         Operations.requireNonNegative(price, "precio");
         int stock = Integer.parseInt(stockText.trim());
         Operations.requireInRange(stock, 0, 1000000, "stock inicial");
 
-        Journal journal = Operations.addJournal(DataStore.getJournals(), name.trim(), editorial.trim(),
+        ArrayList<Journal> inventory = DataStore.getJournals();
+        for (Journal existing : inventory) {
+            if (existing != null && BookController.sameText(existing.getTitle(), name)
+                    && existing.getEditorial() != null
+                    && BookController.sameText(existing.getEditorial().getNameEditorial(), editorial)
+                    && existing.getYearOfPublication() != null && existing.getYearOfPublication().getYear() == year
+                    && BookController.sameText(existing.getState(), state)) {
+                throw new InvalidValueException("Esa revista ya existe (ID " + existing.getIdProduct()
+                        + "). Para sumar unidades, registra una compra.");
+            }
+        }
+        Journal journal = Operations.addJournal(inventory, name.trim(), editorial.trim(),
                 LocalDate.of(year, 1, 1), price, stock, state);
-        DataStore.saveJournal(journal);
+        try {
+            journal.setEditorial(CatalogService.getOrCreateEditorial(editorial));
+            journal.setIdProduct(CatalogService.nextProductId());
+            DataStore.saveJournal(journal);
+        } catch (RuntimeException | InvalidValueException ex) {
+            inventory.remove(journal);
+            throw ex;
+        }
+        return journal;
     }
 
     public ArrayList<Journal> search(String title) {

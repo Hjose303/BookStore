@@ -69,7 +69,7 @@ public class SalePdfPersistence {
                         type,
                         fit(product != null ? product.getTitle() : "Detalle vacío", 36),
                         String.valueOf(detail.getQuantityProduct()),
-                        "$" + money(product != null ? product.getPrice() : 0.0f),
+                        "$" + money(detail.getUnitPrice()),
                         "$" + money(detail.computeSubtotal())
                     });
                 }

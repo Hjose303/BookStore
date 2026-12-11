@@ -1,7 +1,6 @@
 package ec.edu.espe.bookstoreapp.view;
 
 import ec.edu.espe.bookstoreapp.controller.Operations;
-import ec.edu.espe.bookstoreapp.exception.InvalidValueException;
 import ec.edu.espe.bookstoreapp.controller.AuthController;
 import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
@@ -54,7 +53,7 @@ public class FrmCreateAccount extends javax.swing.JFrame {
 
         jPanel1.setBackground(new java.awt.Color(102, 102, 255));
 
-        lblCreateAccount.setText("CREAR CUENTA");
+        lblCreateAccount.setText("Crear cuenta");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -70,11 +69,11 @@ public class FrmCreateAccount extends javax.swing.JFrame {
                 .addContainerGap(22, Short.MAX_VALUE))
         );
 
-        jLabel1.setText("Usuario:");
+        jLabel1.setText("Usuario");
 
-        jLabel2.setText("Contraseña:");
+        jLabel2.setText("Contraseña (mín. 6)");
 
-        jLabel3.setText("Confirmar contraseña:");
+        jLabel3.setText("Repite la contraseña");
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -114,7 +113,8 @@ public class FrmCreateAccount extends javax.swing.JFrame {
         btmCancel.setText("Cancelar");
         btmCancel.addActionListener(this::btmCancelActionPerformed);
 
-        btmCreateAccount.setText("Crear Cuenta");
+        btmCreateAccount.setText("Crear cuenta");
+        getRootPane().setDefaultButton(btmCreateAccount);
         btmCreateAccount.addActionListener(this::btmCreateAccountActionPerformed);
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
@@ -164,27 +164,27 @@ public class FrmCreateAccount extends javax.swing.JFrame {
     }//GEN-LAST:event_btmCancelActionPerformed
 
     private void btmCreateAccountActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btmCreateAccountActionPerformed
-
         String userName = txtUserName.getText().trim();
         String password = new String(pwdPassword.getPassword());
         String confirmPassword = new String(pwdConfirmPassword.getPassword());
-
-        try {
-            if (authController.register(userName, password, confirmPassword)) {
-                JOptionPane.showMessageDialog(rootPane, "Cuenta creada con éxito");
-                this.dispose();
-            } else {
-                JOptionPane.showMessageDialog(rootPane, "El usuario ya existe");
-            }
-        } catch (InvalidValueException ex) {
-            JOptionPane.showMessageDialog(rootPane, ex.getMessage());
-        } catch (RuntimeException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-            JOptionPane.showMessageDialog(rootPane, "No se pudo guardar en MongoDB: " + ex.getMessage());
-        }
+        // Registro en segundo plano: el hash y MongoDB no congelan la ventana.
+        FormLayout.runInBackground(getContentPane(), btmCreateAccount, "Creando...", "No se pudo crear la cuenta",
+                () -> authController.register(userName, password, confirmPassword),
+                created -> {
+                    if (created) {
+                        JOptionPane.showMessageDialog(rootPane, "Cuenta creada. Ya puedes ingresar.", "Crear cuenta",
+                                JOptionPane.INFORMATION_MESSAGE);
+                        dispose();
+                    } else {
+                        JOptionPane.showMessageDialog(rootPane, "Ese usuario ya existe. Elige otro.", "Crear cuenta",
+                                JOptionPane.WARNING_MESSAGE);
+                        txtUserName.requestFocusInWindow();
+                    }
+                });
     }//GEN-LAST:event_btmCreateAccountActionPerformed
 
     public static void main(String args[]) {
+        AppLog.init();
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
                 if ("Nimbus".equals(info.getName())) {

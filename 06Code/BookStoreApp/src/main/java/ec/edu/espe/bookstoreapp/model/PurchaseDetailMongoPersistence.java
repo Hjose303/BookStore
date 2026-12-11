@@ -5,6 +5,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import org.bson.Document;
 
+/** Solo lectura de ventas/compras guardadas con el formato anterior (colecciones separadas). */
 public class PurchaseDetailMongoPersistence {
     private static final String COLLECTION = "PurchaseDetails";
     private static final String ID_FIELD = "idPurchaseDetail";
@@ -20,17 +21,5 @@ public class PurchaseDetailMongoPersistence {
             details.put(detail.getIdPurchaseDetail(), detail);
         }
         return details;
-    }
-
-    public static void savePurchaseDetail(PurchaseDetail detail) {
-        if (detail == null) {
-            return;
-        }
-        Product product = detail.getProduct();
-        Document document = new Document(ID_FIELD, detail.getIdPurchaseDetail())
-                .append("stockPurchase", detail.getStockPurchase())
-                .append("purchasePrice", MongoStore.number(detail.getPurchasePrice()))
-                .append("idProduct", product == null ? null : product.getIdProduct());
-        MongoStore.upsert(COLLECTION, ID_FIELD, detail.getIdPurchaseDetail(), document);
     }
 }

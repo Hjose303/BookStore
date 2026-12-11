@@ -1,16 +1,19 @@
 package ec.edu.espe.bookstoreapp.controller;
 
-import ec.edu.espe.bookstoreapp.exception.EmptyInventoryException;
 import ec.edu.espe.bookstoreapp.exception.InvalidValueException;
 import ec.edu.espe.bookstoreapp.model.Book;
 import ec.edu.espe.bookstoreapp.model.Journal;
 import ec.edu.espe.bookstoreapp.model.Product;
 import ec.edu.espe.bookstoreapp.model.Purchase;
+import ec.edu.espe.bookstoreapp.model.PurchaseDetail;
+import ec.edu.espe.bookstoreapp.model.Supplier;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.List;
 
 public class NewPurchaseController {
+    private static final java.util.logging.Logger LOGGER =
+            java.util.logging.Logger.getLogger(NewPurchaseController.class.getName());
+
     public static class PurchaseLine {
         private final Product product;
         private final int quantity;
@@ -20,6 +23,10 @@ public class NewPurchaseController {
             this.product = product;
             this.quantity = quantity;
             this.unitCost = unitCost;
+        }
+
+        public Product getProduct() {
+            return product;
         }
 
         public String getType() {
@@ -63,29 +70,26 @@ public class NewPurchaseController {
 
     private final ArrayList<PurchaseLine> lines = new ArrayList<>();
 
-    public ArrayList<String> getProductLabels(boolean books) {
-        return InventoryLookup.labels(books,
-                product -> product.getTitle() + " (stock " + product.getStock() + ")");
-    }
-
-    public PurchaseLine addLine(boolean book, int index, String quantityText, String costText)
-            throws EmptyInventoryException, InvalidValueException {
-        List<? extends Product> inventory = InventoryLookup.requireSelectable(book, index);
-        int quantity = Integer.parseInt(quantityText.trim());
+    public PurchaseLine addLine(Product product, int quantity, float unitCost) throws InvalidValueException {
+        if (product == null) {
+            throw new InvalidValueException("Selecciona un producto de la lista.");
+        }
         Operations.requirePositive(quantity, "cantidad");
-        float cost = Float.parseFloat(costText.trim());
-        Operations.requireNonNegative(cost, "precio de compra");
-
-        Product selected = InventoryLookup.pick(inventory, index);
-
-        PurchaseLine line = new PurchaseLine(selected, quantity, cost);
+        Operations.requireNonNegative(unitCost, "precio de compra");
+        PurchaseLine line = new PurchaseLine(product, quantity, unitCost);
         lines.add(line);
         return line;
     }
 
     public void removeLine(int row) throws InvalidValueException {
-        InventoryLookup.requireRow(row, lines.size(), "Seleccione una fila de la compra.");
+        if (row < 0 || row >= lines.size()) {
+            throw new InvalidValueException("Selecciona una fila de la compra.");
+        }
         lines.remove(row);
+    }
+
+    public int lineCount() {
+        return lines.size();
     }
 
     public float getTotal() {
@@ -96,17 +100,16 @@ public class NewPurchaseController {
         return total;
     }
 
-    public PurchaseResult registerPurchase(String supplierName) throws InvalidValueException {
-        String name = supplierName.trim();
-        if (name.isEmpty()) {
-            throw new InvalidValueException("Ingrese el nombre del proveedor.");
+    /** Registra la compra a un proveedor ya registrado. Si falla el guardado se deshace el stock en memoria. */
+    public PurchaseResult registerPurchase(Supplier supplier) throws InvalidValueException {
+        if (supplier == null) {
+            throw new InvalidValueException("Elige o registra el proveedor.");
         }
         if (lines.isEmpty()) {
             throw new InvalidValueException("La compra no tiene productos.");
         }
 
-        Purchase purchase = new Purchase(LocalDate.now(),
-                Operations.findOrCreateSupplier(name, DataStore.getSuppliers()));
+        Purchase purchase = new Purchase(LocalDate.now(), supplier);
         for (PurchaseLine line : lines) {
             if (line.product instanceof Book book) {
                 Operations.addBookToPurchase(purchase, book, line.quantity, line.unitCost);
@@ -114,17 +117,23 @@ public class NewPurchaseController {
                 Operations.addJournalToPurchase(purchase, journal, line.quantity, line.unitCost);
             }
         }
-        Operations.registerPurchase(purchase, DataStore.getPurchases());
+        ArrayList<Purchase> purchases = DataStore.getPurchases();
+        Operations.registerPurchase(purchase, purchases);
 
-        String info = "";
         try {
             DataStore.savePurchase(purchase);
         } catch (RuntimeException ex) {
-            info = "\nNo se pudo guardar la compra en la base de datos: " + ex.getMessage();
+            for (PurchaseDetail detail : purchase.getDetails()) {
+                detail.getProduct().updateStock(-detail.getStockPurchase());
+            }
+            purchases.remove(purchase);
+            LOGGER.log(java.util.logging.Level.SEVERE, "Error al guardar la compra", ex);
+            throw new InvalidValueException("No se pudo guardar la compra. No se sumó stock y la lista se conserva; "
+                    + "revisa la conexión e inténtalo de nuevo.");
         }
 
         float total = purchase.computeTotal();
         lines.clear();
-        return new PurchaseResult(total, info);
+        return new PurchaseResult(total, "");
     }
 }

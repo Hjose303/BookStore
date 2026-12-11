@@ -81,18 +81,69 @@ public final class UiStyler {
         field.setForeground(BooklyTheme.TEXT);
         field.setBackground(BooklyTheme.FIELD);
         field.setCaretColor(Color.WHITE);
-        field.setBorder(fieldBorder(7, 9));
+        field.setDisabledTextColor(BooklyTheme.TEXT_MUTED);
+        Border normal = fieldBorder(7, 9);
+        Border focused = BorderFactory.createCompoundBorder(
+                new LineBorder(BooklyTheme.ACCENT_TEXT, 1, true), new EmptyBorder(7, 9, 7, 9));
+        field.setBorder(normal);
+        field.addFocusListener(new java.awt.event.FocusAdapter() {
+            @Override
+            public void focusGained(java.awt.event.FocusEvent e) {
+                field.setBorder(focused);
+            }
+
+            @Override
+            public void focusLost(java.awt.event.FocusEvent e) {
+                field.setBorder(normal);
+            }
+        });
     }
 
+    /**
+     * Nimbus ignora setBackground/setForeground en combos y spinners (quedaban letras claras sobre fondo blanco),
+     * asi que estos dos controles usan la UI basica de Swing, que respeta los colores del tema.
+     */
+    @SuppressWarnings("unchecked")
     public static void styleComboBox(JComboBox<?> comboBox) {
+        comboBox.setUI(new javax.swing.plaf.basic.BasicComboBoxUI() {
+            @Override
+            public void paintCurrentValueBackground(java.awt.Graphics g, java.awt.Rectangle bounds, boolean hasFocus) {
+                // La UI basica pinta con UIManager "ComboBox.background" (claro) e ignora el color del componente.
+                g.setColor(comboBox.getBackground());
+                g.fillRect(bounds.x, bounds.y, bounds.width, bounds.height);
+            }
+
+            @Override
+            protected JButton createArrowButton() {
+                javax.swing.plaf.basic.BasicArrowButton arrow = new javax.swing.plaf.basic.BasicArrowButton(
+                        SwingConstants.SOUTH, BooklyTheme.TABLE_HEADER_BORDER, BooklyTheme.TABLE_HEADER_BORDER,
+                        BooklyTheme.TEXT, BooklyTheme.TABLE_HEADER_BORDER);
+                arrow.setBorder(new EmptyBorder(0, 6, 0, 6));
+                return arrow;
+            }
+        });
         comboBox.setFont(BooklyTheme.font(Font.PLAIN, DEFAULT_FONT_SIZE));
         comboBox.setForeground(BooklyTheme.TEXT);
         comboBox.setBackground(BooklyTheme.FIELD);
         comboBox.setBorder(fieldBorder());
         comboBox.setFocusable(false);
+        ((JComboBox<Object>) comboBox).setRenderer(new javax.swing.DefaultListCellRenderer() {
+            @Override
+            public Component getListCellRendererComponent(javax.swing.JList<?> list, Object value, int index,
+                    boolean isSelected, boolean cellHasFocus) {
+                super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+                setBorder(new EmptyBorder(6, 9, 6, 9));
+                setBackground(isSelected ? BooklyTheme.ACCENT : BooklyTheme.FIELD);
+                setForeground(isSelected ? Color.WHITE : BooklyTheme.TEXT);
+                return this;
+            }
+        });
     }
 
     public static void styleSpinner(JSpinner spinner) {
+        spinner.setUI(new javax.swing.plaf.basic.BasicSpinnerUI());
+        spinner.setBackground(BooklyTheme.FIELD);
+        spinner.setForeground(BooklyTheme.TEXT);
         spinner.setFont(BooklyTheme.font(Font.PLAIN, DEFAULT_FONT_SIZE));
         spinner.setBorder(fieldBorder());
 
@@ -127,6 +178,23 @@ public final class UiStyler {
         button.setContentAreaFilled(true);
         button.setBorder(new EmptyBorder(vertical, horizontal, vertical, horizontal));
         button.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        button.setOpaque(true);
+        Color hover = background.equals(BooklyTheme.ACCENT) ? BooklyTheme.ACCENT_HOVER
+                : background.equals(BooklyTheme.NEUTRAL_BUTTON) ? BooklyTheme.NEUTRAL_BUTTON_HOVER
+                : background.brighter();
+        button.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseEntered(java.awt.event.MouseEvent e) {
+                if (button.isEnabled()) {
+                    button.setBackground(hover);
+                }
+            }
+
+            @Override
+            public void mouseExited(java.awt.event.MouseEvent e) {
+                button.setBackground(background);
+            }
+        });
     }
 
     public static void styleScrollPane(JScrollPane scrollPane) {
@@ -138,10 +206,10 @@ public final class UiStyler {
     public static void styleTable(JTable table) {
         table.setFont(BooklyTheme.font(Font.PLAIN, DEFAULT_FONT_SIZE));
         table.setForeground(BooklyTheme.TABLE_TEXT);
-        table.setBackground(BooklyTheme.PANEL);
-        table.setSelectionBackground(BooklyTheme.ACCENT);
-        table.setSelectionForeground(Color.WHITE);
-        table.setGridColor(BooklyTheme.BORDER);
+        table.setBackground(BooklyTheme.TABLE_BG);
+        table.setSelectionBackground(BooklyTheme.TABLE_SELECTION);
+        table.setSelectionForeground(BooklyTheme.TABLE_TEXT);
+        table.setGridColor(BooklyTheme.TABLE_GRID);
         table.setRowHeight(34);
         table.setShowGrid(true);
         table.setFillsViewportHeight(true);
@@ -149,18 +217,64 @@ public final class UiStyler {
 
         table.getTableHeader().setFont(BooklyTheme.font(Font.BOLD, 12));
         table.getTableHeader().setBackground(BooklyTheme.TABLE_HEADER);
-        table.getTableHeader().setForeground(Color.WHITE);
+        table.getTableHeader().setForeground(BooklyTheme.TABLE_TEXT);
         table.getTableHeader().setReorderingAllowed(false);
-        table.getTableHeader().setBorder(BorderFactory.createMatteBorder(
-                0, 0, 1, 0, BooklyTheme.TABLE_HEADER_BORDER));
+        // Nimbus ignora setBackground/setForeground del encabezado: se usa un renderizador propio.
+        table.getTableHeader().setDefaultRenderer(new HeaderRenderer());
+        if (table.getParent() instanceof javax.swing.JViewport viewport) {
+            viewport.setBackground(BooklyTheme.TABLE_BG);
+        }
 
-        DefaultTableCellRenderer renderer = new DefaultTableCellRenderer();
-        renderer.setBackground(BooklyTheme.PANEL);
-        renderer.setForeground(BooklyTheme.TABLE_TEXT);
-        renderer.setHorizontalAlignment(SwingConstants.CENTER);
+        table.setIntercellSpacing(new java.awt.Dimension(0, 1));
+        table.setDefaultRenderer(Object.class, new ZebraRenderer(SwingConstants.CENTER));
+        table.setDefaultRenderer(Number.class, new ZebraRenderer(SwingConstants.RIGHT));
+        table.setDefaultRenderer(Integer.class, new ZebraRenderer(SwingConstants.RIGHT));
+        table.setDefaultRenderer(Float.class, new ZebraRenderer(SwingConstants.RIGHT));
+        table.setDefaultRenderer(Double.class, new ZebraRenderer(SwingConstants.RIGHT));
+    }
 
-        for (int i = 0; i < table.getColumnCount(); i++) {
-            table.getColumnModel().getColumn(i).setCellRenderer(renderer);
+    /** Filas alternadas y celdas con margen; se registra por tipo de dato, asi no se pierde al cambiar el modelo. */
+    private static final class ZebraRenderer extends DefaultTableCellRenderer {
+        private final int alignment;
+
+        ZebraRenderer(int alignment) {
+            this.alignment = alignment;
+        }
+
+        @Override
+        public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected,
+                boolean hasFocus, int row, int column) {
+            Component c = super.getTableCellRendererComponent(table, value, isSelected, false, row, column);
+            setHorizontalAlignment(alignment);
+            setBorder(new EmptyBorder(0, 10, 0, 10));
+            setForeground(BooklyTheme.TABLE_TEXT);
+            if (isSelected) {
+                setBackground(BooklyTheme.TABLE_SELECTION);
+            } else {
+                setBackground(row % 2 == 0 ? BooklyTheme.TABLE_BG : BooklyTheme.ROW_ALT);
+            }
+            return c;
+        }
+    }
+
+    /** Encabezado claro con texto negro en negrita y separadores finos. */
+    private static final class HeaderRenderer extends DefaultTableCellRenderer {
+        HeaderRenderer() {
+            setHorizontalAlignment(SwingConstants.CENTER);
+            setOpaque(true);
+        }
+
+        @Override
+        public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected,
+                boolean hasFocus, int row, int column) {
+            super.getTableCellRendererComponent(table, value, false, false, row, column);
+            setFont(BooklyTheme.font(Font.BOLD, 12));
+            setBackground(BooklyTheme.TABLE_HEADER);
+            setForeground(BooklyTheme.TABLE_TEXT);
+            setBorder(BorderFactory.createCompoundBorder(
+                    BorderFactory.createMatteBorder(0, 0, 1, 1, BooklyTheme.TABLE_GRID),
+                    new EmptyBorder(8, 10, 8, 10)));
+            return this;
         }
     }
 }

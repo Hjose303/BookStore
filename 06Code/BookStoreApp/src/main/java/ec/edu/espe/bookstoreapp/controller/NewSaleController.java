@@ -1,19 +1,24 @@
 package ec.edu.espe.bookstoreapp.controller;
 
-import ec.edu.espe.bookstoreapp.exception.EmptyInventoryException;
 import ec.edu.espe.bookstoreapp.exception.InvalidValueException;
 import ec.edu.espe.bookstoreapp.model.Book;
 import ec.edu.espe.bookstoreapp.model.Customer;
 import ec.edu.espe.bookstoreapp.model.InvoiceCsvPersistence;
 import ec.edu.espe.bookstoreapp.model.InvoicePdfPersistence;
 import ec.edu.espe.bookstoreapp.model.Journal;
+import ec.edu.espe.bookstoreapp.model.PaymentMethod;
 import ec.edu.espe.bookstoreapp.model.Product;
 import ec.edu.espe.bookstoreapp.model.Sale;
+import ec.edu.espe.bookstoreapp.model.SaleDetail;
+import java.nio.file.Path;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-import java.nio.file.Path;
 
 public class NewSaleController {
+    private static final java.util.logging.Logger LOGGER =
+            java.util.logging.Logger.getLogger(NewSaleController.class.getName());
+
     public static class CartLine {
         private final Product product;
         private final int quantity;
@@ -21,6 +26,10 @@ public class NewSaleController {
         CartLine(Product product, int quantity) {
             this.product = product;
             this.quantity = quantity;
+        }
+
+        public Product getProduct() {
+            return product;
         }
 
         public String getType() {
@@ -76,33 +85,36 @@ public class NewSaleController {
 
     private final ArrayList<CartLine> cart = new ArrayList<>();
 
-    public ArrayList<String> getProductLabels(boolean books) {
-        return InventoryLookup.labels(books,
-                product -> product.getTitle() + " - $" + product.getPrice() + " (stock " + product.getStock() + ")");
+    /** Unidades que aun se pueden agregar de un producto: stock menos lo que ya esta en el carrito. */
+    public int availableFor(Product product) {
+        return product == null ? 0 : Math.max(0, product.getStock() - quantityInCart(product));
     }
 
-    public CartLine addToCart(boolean book, int index, int quantity)
-            throws EmptyInventoryException, InvalidValueException {
-        List<? extends Product> inventory = InventoryLookup.requireSelectable(book, index);
-        Operations.requirePositive(quantity, "cantidad");
-
-        Product selected = InventoryLookup.pick(inventory, index);
-
-        int stock = selected.getStock();
-        int alreadyInCart = quantityInCart(selected);
-        if (alreadyInCart + quantity > stock) {
-            throw new InvalidValueException("Stock insuficiente. Disponible: " + stock
-                    + ", ya en el carrito: " + alreadyInCart + ".");
+    public CartLine addToCart(Product product, int quantity) throws InvalidValueException {
+        if (product == null) {
+            throw new InvalidValueException("Selecciona un producto de la lista.");
         }
-
-        CartLine line = new CartLine(selected, quantity);
+        Operations.requirePositive(quantity, "cantidad");
+        int available = availableFor(product);
+        if (quantity > available) {
+            throw new InvalidValueException("Stock insuficiente de \"" + product.getTitle() + "\". Disponible: "
+                    + available + " (stock " + product.getStock() + ", ya en el carrito "
+                    + quantityInCart(product) + ").");
+        }
+        CartLine line = new CartLine(product, quantity);
         cart.add(line);
         return line;
     }
 
     public void removeLine(int row) throws InvalidValueException {
-        InventoryLookup.requireRow(row, cart.size(), "Seleccione una fila del carrito.");
+        if (row < 0 || row >= cart.size()) {
+            throw new InvalidValueException("Selecciona una fila del carrito.");
+        }
         cart.remove(row);
+    }
+
+    public int lineCount() {
+        return cart.size();
     }
 
     public float getTotal() {
@@ -115,27 +127,41 @@ public class NewSaleController {
         return total;
     }
 
-    public SaleResult processSale(String customerName, String paidText, String saleType, String paymentMethod)
+    /**
+     * Procesa la venta. Si customer es null se registra como "Consumidor Final". Si no se puede guardar en la
+     * base de datos se deshace todo (stock, historial de visitas, lista en memoria) y el carrito se conserva.
+     */
+    public SaleResult processSale(Customer customer, String paidText, String saleType, String paymentMethodName)
             throws InvalidValueException {
-        String name = customerName.trim();
-        if (name.isEmpty()) {
-            throw new InvalidValueException("Ingrese el nombre del cliente.");
-        }
         if (cart.isEmpty()) {
-            throw new InvalidValueException("El carrito esta vacio.");
+            throw new InvalidValueException("El carrito está vacío.");
         }
-        float paid = Float.parseFloat(paidText.trim());
+        float paid;
+        try {
+            paid = Float.parseFloat(paidText.trim().replace(',', '.'));
+        } catch (NumberFormatException ex) {
+            throw new InvalidValueException("El monto abonado debe ser un número válido.");
+        }
         float total = getTotal();
         if (paid < total) {
             throw new InvalidValueException(String.format("El monto abonado ($%.2f) es menor al total ($%.2f).", paid, total));
         }
+        if (paymentMethodName == null || paymentMethodName.isBlank()) {
+            throw new InvalidValueException("Selecciona el método de pago.");
+        }
 
-        Customer customer = Operations.findOrCreateCustomer(name, DataStore.getCustomers());
-        Sale sale = Operations.createSale(customer, saleType);
+        PaymentMethod method;
+        Customer buyer;
+        try {
+            method = CatalogService.getOrCreatePaymentMethod(paymentMethodName);
+            buyer = customer != null ? customer : CatalogService.consumerFinal();
+        } catch (RuntimeException ex) {
+            LOGGER.log(java.util.logging.Level.SEVERE, "Error al leer cliente/metodo de pago", ex);
+            throw new InvalidValueException("No se pudo leer la base de datos. Revisa la conexión e inténtalo de nuevo.");
+        }
+
+        Sale sale = Operations.createSale(buyer, saleType);
         for (CartLine line : cart) {
-            if (line == null || line.product == null) {
-                continue;
-            }
             boolean added;
             if (line.product instanceof Book book) {
                 added = Operations.addBookToSale(sale, book, line.quantity);
@@ -148,15 +174,26 @@ public class NewSaleController {
                 throw new InvalidValueException("Stock insuficiente para " + line.getName() + ".");
             }
         }
-        if (!Operations.registerPayment(sale, paymentMethod, paid, DataStore.getSales())) {
-            throw new InvalidValueException("No se pudo registrar el pago (stock o monto no validos).");
+        ArrayList<Sale> sales = DataStore.getSales();
+        if (!Operations.registerPayment(sale, method.getNamePaymentMethod(), paid, sales)) {
+            throw new InvalidValueException("No se pudo registrar el pago (revisa stock y monto).");
         }
+        sale.getPayment().setPaymentMethod(method);
+        buyer.addVisitDate(LocalDate.now());
 
-        String dbInfo = "";
         try {
             DataStore.saveSale(sale);
         } catch (RuntimeException ex) {
-            dbInfo = "\nNo se pudo guardar la venta en la base de datos: " + ex.getMessage();
+            for (SaleDetail detail : sale.getDetails()) {
+                detail.getProduct().updateStock(detail.getQuantityProduct());
+            }
+            sales.remove(sale);
+            if (!buyer.getVisitHistory().isEmpty()) {
+                buyer.getVisitHistory().remove(buyer.getVisitHistory().size() - 1);
+            }
+            LOGGER.log(java.util.logging.Level.SEVERE, "Error al guardar la venta", ex);
+            throw new InvalidValueException("No se pudo guardar la venta. No se descontó stock y el carrito se conserva; "
+                    + "revisa la conexión e inténtalo de nuevo.");
         }
 
         StringBuilder invoiceInfo = new StringBuilder();
@@ -165,17 +202,22 @@ public class NewSaleController {
         try {
             csvFile = InvoiceCsvPersistence.generateInvoice(sale);
         } catch (java.io.IOException ex) {
-            invoiceInfo.append("\nNo se pudo generar la factura CSV: ").append(ex.getMessage());
+            LOGGER.log(java.util.logging.Level.WARNING, "Error al generar factura CSV", ex);
+            invoiceInfo.append("\nNo se pudo generar la factura CSV (detalle en la carpeta logs).");
         }
         try {
             pdfFile = InvoicePdfPersistence.generateInvoice(sale);
         } catch (java.io.IOException ex) {
-            invoiceInfo.append("\nNo se pudo generar la factura PDF: ").append(ex.getMessage());
+            LOGGER.log(java.util.logging.Level.WARNING, "Error al generar factura PDF", ex);
+            invoiceInfo.append("\nNo se pudo generar la factura PDF (detalle en la carpeta logs).");
         }
-        invoiceInfo.append(dbInfo);
 
         cart.clear();
         return new SaleResult(paid - total, invoiceInfo.toString(), csvFile, pdfFile);
+    }
+
+    public List<CartLine> getLines() {
+        return List.copyOf(cart);
     }
 
     private int quantityInCart(Product product) {

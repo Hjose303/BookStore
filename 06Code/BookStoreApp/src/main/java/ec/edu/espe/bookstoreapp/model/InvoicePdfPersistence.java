@@ -86,7 +86,7 @@ public class InvoicePdfPersistence {
                     text(out, FONT, 10, COL_X[0], y, type);
                     text(out, FONT, 10, COL_X[1], y, fit(product.getTitle(), 38));
                     text(out, FONT, 10, COL_X[2], y, String.valueOf(detail.getQuantityProduct()));
-                    text(out, FONT, 10, COL_X[3], y, "$" + money(product.getPrice()));
+                    text(out, FONT, 10, COL_X[3], y, "$" + money(detail.getUnitPrice()));
                     text(out, FONT, 10, COL_X[4], y, "$" + money(detail.computeSubtotal()));
                     y -= LINE;
                 }

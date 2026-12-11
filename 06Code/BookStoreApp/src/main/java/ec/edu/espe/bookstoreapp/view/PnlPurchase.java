@@ -1,471 +1,246 @@
 package ec.edu.espe.bookstoreapp.view;
 
+import ec.edu.espe.bookstoreapp.controller.DataStore;
 import ec.edu.espe.bookstoreapp.controller.NewPurchaseController;
-import ec.edu.espe.bookstoreapp.exception.EmptyInventoryException;
+import ec.edu.espe.bookstoreapp.controller.Registries;
 import ec.edu.espe.bookstoreapp.exception.InvalidValueException;
-import javax.swing.JOptionPane;
-import javax.swing.table.DefaultTableModel;
+import ec.edu.espe.bookstoreapp.model.Supplier;
+import java.awt.BorderLayout;
+import java.awt.FlowLayout;
 import java.awt.Font;
-import javax.swing.BorderFactory;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.GridLayout;
+import java.awt.Insets;
+import java.util.concurrent.ExecutionException;
+import javax.swing.JButton;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.JTextField;
+import javax.swing.SwingWorker;
 import javax.swing.border.EmptyBorder;
-import javax.swing.border.LineBorder;
+import javax.swing.table.DefaultTableModel;
 
-public class PnlPurchase extends javax.swing.JPanel {
-    public PnlPurchase() {
-        initComponents();
-        initLogic();
-        applyDesign();
-    }
-
-    @SuppressWarnings("unchecked")
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
-    private void initComponents() {
-
-        jPanel1 = new javax.swing.JPanel();
-        lblPurchase = new javax.swing.JLabel();
-        jPanel2 = new javax.swing.JPanel();
-        lblSupplier = new javax.swing.JLabel();
-        txtSupplier = new javax.swing.JTextField();
-        jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
-        jLabel4 = new javax.swing.JLabel();
-        cmbProductType = new javax.swing.JComboBox<>();
-        cmbProduct = new javax.swing.JComboBox<>();
-        txtQuantity = new javax.swing.JTextField();
-        txtCost = new javax.swing.JTextField();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
-        jPanel3 = new javax.swing.JPanel();
-        btmDelete = new javax.swing.JButton();
-        jPanel4 = new javax.swing.JPanel();
-        lblTotalText = new javax.swing.JLabel();
-        lblTotal = new javax.swing.JLabel();
-        jPanel5 = new javax.swing.JPanel();
-        btmAddToPurchase = new javax.swing.JButton();
-        jPanel7 = new javax.swing.JPanel();
-        btmRegister = new javax.swing.JButton();
-
-        setBackground(new java.awt.Color(51, 51, 51));
-
-        jPanel1.setBackground(new java.awt.Color(51, 51, 51));
-
-        lblPurchase.setBackground(new java.awt.Color(255, 255, 255));
-        lblPurchase.setForeground(new java.awt.Color(255, 255, 255));
-        lblPurchase.setText("Registrar compra");
-
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(lblPurchase, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-        );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(15, 15, 15)
-                .addComponent(lblPurchase)
-                .addContainerGap(20, Short.MAX_VALUE))
-        );
-
-        jPanel2.setBackground(new java.awt.Color(51, 51, 51));
-
-        lblSupplier.setBackground(new java.awt.Color(255, 255, 255));
-        lblSupplier.setForeground(new java.awt.Color(255, 255, 255));
-        lblSupplier.setText("Proveedor:");
-
-        jLabel1.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel1.setText("Tipo:");
-
-        jLabel2.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel2.setText("Producto:");
-
-        jLabel3.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel3.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel3.setText("Cantidad:");
-
-        jLabel4.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel4.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel4.setText("Precio de compra:");
-
-        cmbProductType.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Libro", "Revista" }));
-
-        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
-        jPanel2.setLayout(jPanel2Layout);
-        jPanel2Layout.setHorizontalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(132, 132, 132)
-                        .addComponent(lblSupplier)
-                        .addGap(18, 18, 18)
-                        .addComponent(txtSupplier, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                                .addComponent(jLabel1)
-                                .addGap(18, 18, 18)
-                                .addComponent(cmbProductType, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(jPanel2Layout.createSequentialGroup()
-                                .addComponent(jLabel2)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(cmbProduct, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGap(166, 166, 166)
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jLabel4)
-                            .addComponent(jLabel3))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(txtQuantity, javax.swing.GroupLayout.DEFAULT_SIZE, 95, Short.MAX_VALUE)
-                            .addComponent(txtCost))))
-                .addContainerGap(37, Short.MAX_VALUE))
-        );
-        jPanel2Layout.setVerticalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblSupplier)
-                    .addComponent(txtSupplier, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel1)
-                    .addComponent(jLabel3)
-                    .addComponent(cmbProductType, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtQuantity, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel2)
-                    .addComponent(jLabel4)
-                    .addComponent(cmbProduct, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtCost, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(8, Short.MAX_VALUE))
-        );
-
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
-            },
-            new String [] {
-                "Tipo", "Producto", "Cantidad", "Precio de compra"
-            }
-        ));
-        jTable1.setGridColor(new java.awt.Color(255, 255, 255));
-        jTable1.setSelectionBackground(new java.awt.Color(255, 255, 255));
-        jScrollPane1.setViewportView(jTable1);
-
-        jPanel3.setBackground(new java.awt.Color(51, 51, 51));
-
-        btmDelete.setText("Quitar seleccionado");
-        btmDelete.addActionListener(this::btmDeleteActionPerformed);
-
-        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
-        jPanel3.setLayout(jPanel3Layout);
-        jPanel3Layout.setHorizontalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel3Layout.createSequentialGroup()
-                .addGap(196, 196, 196)
-                .addComponent(btmDelete)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-        jPanel3Layout.setVerticalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
-                .addGap(0, 2, Short.MAX_VALUE)
-                .addComponent(btmDelete))
-        );
-
-        jPanel4.setBackground(new java.awt.Color(51, 51, 51));
-
-        lblTotalText.setBackground(new java.awt.Color(255, 255, 255));
-        lblTotalText.setForeground(new java.awt.Color(255, 255, 255));
-        lblTotalText.setText("Total de la compra:");
-
-        lblTotal.setBackground(new java.awt.Color(255, 255, 255));
-        lblTotal.setForeground(new java.awt.Color(255, 255, 255));
-        lblTotal.setText("$0.00");
-        lblTotal.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-
-        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
-        jPanel4.setLayout(jPanel4Layout);
-        jPanel4Layout.setHorizontalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel4Layout.createSequentialGroup()
-                .addGap(156, 156, 156)
-                .addComponent(lblTotalText)
-                .addGap(32, 32, 32)
-                .addComponent(lblTotal)
-                .addContainerGap(218, Short.MAX_VALUE))
-        );
-        jPanel4Layout.setVerticalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel4Layout.createSequentialGroup()
-                .addGap(13, 13, 13)
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblTotalText)
-                    .addComponent(lblTotal))
-                .addContainerGap(13, Short.MAX_VALUE))
-        );
-
-        jPanel5.setBackground(new java.awt.Color(51, 51, 51));
-
-        btmAddToPurchase.setText("Agregar compra");
-        btmAddToPurchase.addActionListener(this::btmAddToPurchaseActionPerformed);
-
-        javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
-        jPanel5.setLayout(jPanel5Layout);
-        jPanel5Layout.setHorizontalGroup(
-            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
-            .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(jPanel5Layout.createSequentialGroup()
-                    .addGap(210, 210, 210)
-                    .addComponent(btmAddToPurchase)
-                    .addContainerGap(210, Short.MAX_VALUE)))
-        );
-        jPanel5Layout.setVerticalGroup(
-            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 36, Short.MAX_VALUE)
-            .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(jPanel5Layout.createSequentialGroup()
-                    .addContainerGap()
-                    .addComponent(btmAddToPurchase)
-                    .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-        );
-
-        jPanel7.setBackground(new java.awt.Color(51, 51, 51));
-
-        btmRegister.setText("Registrar compra");
-        btmRegister.addActionListener(this::btmRegisterActionPerformed);
-
-        javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
-        jPanel7.setLayout(jPanel7Layout);
-        jPanel7Layout.setHorizontalGroup(
-            jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel7Layout.createSequentialGroup()
-                .addGap(191, 191, 191)
-                .addComponent(btmRegister)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-        jPanel7Layout.setVerticalGroup(
-            jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel7Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(btmRegister)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
-        this.setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
-            .addComponent(jPanel3, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(jPanel7, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, 0)
-                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(3, 3, 3)
-                .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(3, 3, 3)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 111, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(3, 3, 3)
-                .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, 0)
-                .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, 0)
-                .addComponent(jPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, Short.MAX_VALUE))
-        );
-    }// </editor-fold>//GEN-END:initComponents
-
-    private void btmAddToPurchaseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btmAddToPurchaseActionPerformed
-        try {
-            NewPurchaseController.PurchaseLine line = purchaseController.addLine(
-                    isBook(), cmbProduct.getSelectedIndex(), txtQuantity.getText(), txtCost.getText());
-            ((DefaultTableModel) jTable1.getModel()).addRow(new Object[]{
-                line.getType(),
-                line.getName(),
-                line.getQuantity(),
-                line.getUnitCost()
-            });
-            txtQuantity.setText("");
-            txtCost.setText("");
-            refreshTotal();
-        } catch (NumberFormatException ex) {
-            JOptionPane.showMessageDialog(this, "Cantidad y precio de compra deben ser numeros validos.",
-                    "Dato invalido", JOptionPane.ERROR_MESSAGE);
-        } catch (EmptyInventoryException | InvalidValueException ex) {
-            JOptionPane.showMessageDialog(this, ex.getMessage(), "No se pudo agregar",
-                    JOptionPane.ERROR_MESSAGE);
-        }
-    }//GEN-LAST:event_btmAddToPurchaseActionPerformed
-
-    private void btmDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btmDeleteActionPerformed
-        int row = jTable1.getSelectedRow();
-        try {
-            purchaseController.removeLine(row);
-            ((DefaultTableModel) jTable1.getModel()).removeRow(row);
-            refreshTotal();
-        } catch (InvalidValueException ex) {
-            JOptionPane.showMessageDialog(this, ex.getMessage());
-        }
-    }//GEN-LAST:event_btmDeleteActionPerformed
-
-    private void btmRegisterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btmRegisterActionPerformed
-        try {
-            NewPurchaseController.PurchaseResult result = purchaseController.registerPurchase(txtSupplier.getText());
-            JOptionPane.showMessageDialog(this,
-                    String.format("Compra registrada con exito.\nTotal: $%.2f", result.getTotal())
-                    + result.getInfo());
-            ((DefaultTableModel) jTable1.getModel()).setRowCount(0);
-            txtSupplier.setText("");
-            refreshTotal();
-            fillProducts();
-        } catch (InvalidValueException ex) {
-            JOptionPane.showMessageDialog(this, ex.getMessage(), "No se pudo registrar",
-                    JOptionPane.ERROR_MESSAGE);
-        }
-    }//GEN-LAST:event_btmRegisterActionPerformed
-
+/**
+ * Registrar compra. Izquierda: buscador dinamico de productos con costo unitario. Derecha: proveedor
+ * (coleccion Suppliers), detalle de la compra y total. Todo se lee y se guarda en MongoDB.
+ */
+public class PnlPurchase extends JPanel {
     private final NewPurchaseController purchaseController = new NewPurchaseController();
+    private final ProductSearchPanel searchPanel;
+    private final JTextField txtSupplier = new JTextField();
+    private final JLabel lblTotal = new JLabel("$0.00");
+    private final JLabel lblStatus = new JLabel(" ");
+    private final JButton btnRegister = new JButton("Registrar compra");
+    private final DefaultTableModel model = new DefaultTableModel(
+            new String[]{"Tipo", "Producto", "Cant.", "Costo unit.", "Subtotal"}, 0) {
+        @Override
+        public boolean isCellEditable(int row, int column) {
+            return false;
+        }
 
-    private void initLogic() {
-        cmbProductType.addActionListener(e -> fillProducts());
-        ((DefaultTableModel) jTable1.getModel()).setRowCount(0);
-        fillProducts();
+        @Override
+        public Class<?> getColumnClass(int column) {
+            return column >= 2 ? Number.class : String.class;
+        }
+    };
+    private final JTable table = new JTable(model);
+    private Supplier supplier;
+
+    public PnlPurchase() {
+        super(new BorderLayout(0, 12));
+        searchPanel = new ProductSearchPanel(true, null, (product, qty, cost) -> {
+            NewPurchaseController.PurchaseLine line = purchaseController.addLine(product, qty, cost);
+            model.addRow(new Object[]{line.getType(), line.getName(), line.getQuantity(),
+                money(line.getUnitCost()), money(line.getSubtotal())});
+            refreshTotal();
+        });
+        buildUi();
+        loadFromDatabase();
     }
 
-    private void applyDesign() {
-        Font regularFont = BooklyTheme.font(Font.PLAIN, 13);
-        Font boldFont = BooklyTheme.font(Font.BOLD, 13);
+    private static String money(float value) {
+        return String.format("$%.2f", value);
+    }
 
+    private JPanel card(String title) {
+        JPanel panel = new JPanel(new BorderLayout(0, 10));
+        panel.setBackground(BooklyTheme.PANEL);
+        panel.setBorder(UiStyler.panelBorder());
+        JLabel label = new JLabel(title);
+        UiStyler.styleLabel(label, Font.BOLD, 16, BooklyTheme.TEXT);
+        panel.add(label, BorderLayout.NORTH);
+        return panel;
+    }
+
+    private JLabel label(String text) {
+        JLabel l = new JLabel(text);
+        UiStyler.styleLabel(l, Font.BOLD, 13, BooklyTheme.TEXT_SECONDARY);
+        return l;
+    }
+
+    private void buildUi() {
         setBackground(BooklyTheme.BACKGROUND);
         setBorder(new EmptyBorder(15, 20, 15, 20));
 
-        jPanel1.setBackground(BooklyTheme.BACKGROUND);
-        jPanel2.setBackground(BooklyTheme.PANEL);
-        jPanel3.setBackground(BooklyTheme.BACKGROUND);
-        jPanel4.setBackground(BooklyTheme.PANEL);
-        jPanel5.setBackground(BooklyTheme.BACKGROUND);
-        jPanel7.setBackground(BooklyTheme.BACKGROUND);
+        JLabel title = new JLabel("Registrar compra");
+        UiStyler.styleTitle(title, 22);
+        add(title, BorderLayout.NORTH);
 
-        jPanel2.setBorder(BorderFactory.createCompoundBorder(
-                new LineBorder(BooklyTheme.BORDER, 1, true),
-                new EmptyBorder(15, 18, 15, 18)
-        ));
-
-        jPanel4.setBorder(BorderFactory.createCompoundBorder(
-                new LineBorder(BooklyTheme.BORDER, 1, true),
-                new EmptyBorder(12, 18, 12, 18)
-        ));
-
-        UiStyler.styleTitle(lblPurchase, 24);
-
-        JLabel[] labels = {
-            lblSupplier, jLabel1, jLabel2,
-            jLabel3, jLabel4, lblTotalText
-        };
-
-        for (JLabel label : labels) {
-            label.setFont(boldFont);
-            label.setForeground(BooklyTheme.TEXT_SECONDARY);
-        }
-
-        lblTotal.setFont(BooklyTheme.font(Font.BOLD, 22));
-        lblTotal.setForeground(BooklyTheme.ACCENT);
+        JPanel left = card("1. Buscar y agregar productos");
+        left.add(searchPanel, BorderLayout.CENTER);
 
         UiStyler.styleTextField(txtSupplier);
-        UiStyler.styleTextField(txtQuantity);
-        UiStyler.styleTextField(txtCost);
+        txtSupplier.setEditable(false);
+        txtSupplier.setText("Sin seleccionar");
+        JButton btnSupplier = new JButton("Elegir...");
+        UiStyler.styleButton(btnSupplier, BooklyTheme.ACCENT, 7, 12);
+        btnSupplier.addActionListener(e -> chooseSupplier());
+        JPanel supplierRow = new JPanel(new GridBagLayout());
+        supplierRow.setOpaque(false);
+        GridBagConstraints gc = new GridBagConstraints();
+        gc.insets = new Insets(3, 3, 3, 3);
+        gc.fill = GridBagConstraints.HORIZONTAL;
+        gc.gridx = 0; supplierRow.add(label("Proveedor:"), gc);
+        gc.gridx = 1; gc.weightx = 1; supplierRow.add(txtSupplier, gc);
+        gc.gridx = 2; gc.weightx = 0; supplierRow.add(btnSupplier, gc);
 
-        UiStyler.styleComboBox(cmbProductType);
-        UiStyler.styleComboBox(cmbProduct);
+        UiStyler.styleTable(table);
+        table.setRowHeight(30);
+        JScrollPane scroll = new JScrollPane(table);
+        UiStyler.styleScrollPane(scroll);
+        JButton btnRemove = new JButton("Quitar");
+        UiStyler.styleButton(btnRemove, BooklyTheme.NEUTRAL_BUTTON);
+        btnRemove.addActionListener(e -> removeSelected());
+        JPanel removeRow = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
+        removeRow.setOpaque(false);
+        removeRow.add(btnRemove);
 
-        UiStyler.styleButton(btmAddToPurchase, BooklyTheme.ACCENT);
-        UiStyler.styleButton(btmRegister, BooklyTheme.ACCENT);
-        UiStyler.styleButton(btmDelete, BooklyTheme.NEUTRAL_BUTTON);
+        lblTotal.setFont(BooklyTheme.font(Font.BOLD, 24));
+        lblTotal.setForeground(BooklyTheme.ACCENT_TEXT);
+        UiStyler.styleButton(btnRegister, BooklyTheme.ACCENT, 11, 26);
+        btnRegister.addActionListener(e -> register());
+        UiStyler.styleLabel(lblStatus, Font.PLAIN, 12, BooklyTheme.TEXT_MUTED);
+        JPanel totalRow = new JPanel(new BorderLayout(10, 0));
+        totalRow.setOpaque(false);
+        JPanel totalText = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
+        totalText.setOpaque(false);
+        totalText.add(label("Total:"));
+        totalText.add(lblTotal);
+        totalRow.add(totalText, BorderLayout.WEST);
+        totalRow.add(btnRegister, BorderLayout.EAST);
+        JPanel bottom = new JPanel(new BorderLayout(0, 4));
+        bottom.setOpaque(false);
+        bottom.add(totalRow, BorderLayout.CENTER);
+        bottom.add(lblStatus, BorderLayout.SOUTH);
 
-        UiStyler.styleTable(jTable1);
+        JPanel middle = new JPanel(new BorderLayout(0, 8));
+        middle.setOpaque(false);
+        middle.add(scroll, BorderLayout.CENTER);
+        middle.add(removeRow, BorderLayout.SOUTH);
 
-        jScrollPane1.setBorder(new LineBorder(BooklyTheme.BORDER, 1));
-        jScrollPane1.getViewport().setBackground(BooklyTheme.PANEL);
-        jScrollPane1.setBackground(BooklyTheme.PANEL);
-        
-        jPanel5.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 15, 5));
-        jPanel5.removeAll();        
-        jPanel5.add(btmAddToPurchase);
-        jPanel5.revalidate();
-        jPanel5.repaint();
-        
-        jPanel3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 15, 5));
-        jPanel3.removeAll();        
-        jPanel3.add(btmDelete);
-        jPanel3.revalidate();
-        jPanel3.repaint();
-        
-        jPanel7.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 15, 5));
-        jPanel7.removeAll();        
-        jPanel7.add(btmRegister);
-        jPanel7.revalidate();
-        jPanel7.repaint();
+        JPanel right = card("2. Proveedor y detalle de la compra");
+        JPanel body = new JPanel(new BorderLayout(0, 10));
+        body.setOpaque(false);
+        body.add(supplierRow, BorderLayout.NORTH);
+        body.add(middle, BorderLayout.CENTER);
+        body.add(bottom, BorderLayout.SOUTH);
+        right.add(body, BorderLayout.CENTER);
+
+        JPanel center = new JPanel(new GridLayout(1, 2, 14, 0));
+        center.setOpaque(false);
+        center.add(left);
+        center.add(right);
+        add(center, BorderLayout.CENTER);
     }
 
-    private boolean isBook() {
-        return cmbProductType.getSelectedIndex() == 0;
+    private void loadFromDatabase() {
+        btnRegister.setEnabled(false);
+        say("Cargando datos...", BooklyTheme.TEXT_MUTED);
+        new SwingWorker<Void, Void>() {
+            @Override
+            protected Void doInBackground() {
+                DataStore.refresh();
+                return null;
+            }
+
+            @Override
+            protected void done() {
+                try {
+                    get();
+                    searchPanel.reload();
+                    searchPanel.focusSearch();
+                    btnRegister.setEnabled(true);
+                    say(" ", BooklyTheme.TEXT_MUTED);
+                } catch (InterruptedException ex) {
+                    Thread.currentThread().interrupt();
+                } catch (ExecutionException ex) {
+                    say(ErrorHandler.userMessage("Error al cargar datos de compras", ex), BooklyTheme.DANGER);
+                }
+            }
+        }.execute();
     }
 
-    private void fillProducts() {
-        cmbProduct.removeAllItems();
-        for (String label : purchaseController.getProductLabels(isBook())) {
-            cmbProduct.addItem(label);
+    private void chooseSupplier() {
+        Supplier chosen = EntityPickerDialog.pick(this, Registries.suppliers());
+        if (chosen != null) {
+            supplier = chosen;
+            txtSupplier.setText(chosen.getNameSupplier());
+        }
+    }
+
+    private void removeSelected() {
+        int row = table.getSelectedRow();
+        try {
+            purchaseController.removeLine(row);
+            model.removeRow(row);
+            refreshTotal();
+        } catch (InvalidValueException ex) {
+            say(ex.getMessage(), BooklyTheme.DANGER);
         }
     }
 
     private void refreshTotal() {
-        lblTotal.setText(String.format("$%.2f", purchaseController.getTotal()));
+        lblTotal.setText(money(purchaseController.getTotal()));
     }
 
-    // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btmAddToPurchase;
-    private javax.swing.JButton btmDelete;
-    private javax.swing.JButton btmRegister;
-    private javax.swing.JComboBox<String> cmbProduct;
-    private javax.swing.JComboBox<String> cmbProductType;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
-    private javax.swing.JPanel jPanel4;
-    private javax.swing.JPanel jPanel5;
-    private javax.swing.JPanel jPanel7;
-    private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
-    private javax.swing.JLabel lblPurchase;
-    private javax.swing.JLabel lblSupplier;
-    private javax.swing.JLabel lblTotal;
-    private javax.swing.JLabel lblTotalText;
-    private javax.swing.JTextField txtCost;
-    private javax.swing.JTextField txtQuantity;
-    private javax.swing.JTextField txtSupplier;
-    // End of variables declaration//GEN-END:variables
+    private void say(String message, java.awt.Color color) {
+        lblStatus.setForeground(color);
+        lblStatus.setText("<html>" + message.replace("<", "&lt;") + "</html>");
+    }
+
+    private void register() {
+        final Supplier selected = supplier;
+        btnRegister.setEnabled(false);
+        say("Guardando la compra...", BooklyTheme.TEXT_MUTED);
+        new SwingWorker<NewPurchaseController.PurchaseResult, Void>() {
+            @Override
+            protected NewPurchaseController.PurchaseResult doInBackground() throws Exception {
+                return purchaseController.registerPurchase(selected);
+            }
+
+            @Override
+            protected void done() {
+                btnRegister.setEnabled(true);
+                try {
+                    NewPurchaseController.PurchaseResult result = get();
+                    JOptionPane.showMessageDialog(PnlPurchase.this,
+                            String.format("Compra registrada con exito.\nTotal: $%.2f", result.getTotal()));
+                    model.setRowCount(0);
+                    supplier = null;
+                    txtSupplier.setText("Sin seleccionar");
+                    refreshTotal();
+                    searchPanel.reload();
+                    say(" ", BooklyTheme.TEXT_MUTED);
+                } catch (InterruptedException ex) {
+                    Thread.currentThread().interrupt();
+                } catch (ExecutionException ex) {
+                    say(ErrorHandler.userMessage("Error al registrar la compra", ex), BooklyTheme.DANGER);
+                }
+            }
+        }.execute();
+    }
 }

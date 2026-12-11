@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.Set;
 import org.bson.Document;
 
+/** Solo lectura de ventas/compras guardadas con el formato anterior (colecciones separadas). */
 public class PaymentMongoPersistence {
     private static final String COLLECTION = "Payments";
     private static final String ID_FIELD = "idPayment";
@@ -29,17 +30,5 @@ public class PaymentMongoPersistence {
             payments.put(payment.getIdPayment(), payment);
         }
         return payments;
-    }
-
-    public static void savePayment(Payment payment) {
-        if (payment == null) {
-            return;
-        }
-        PaymentMethodMongoPersistence.savePaymentMethod(payment.getPaymentMethod());
-        PaymentMethod method = payment.getPaymentMethod();
-        Document document = new Document(ID_FIELD, payment.getIdPayment())
-                .append("amountPayment", MongoStore.number(payment.getAmountPayment()))
-                .append("idPaymentMethod", method == null ? null : method.getIdPaymentMethod());
-        MongoStore.upsert(COLLECTION, ID_FIELD, payment.getIdPayment(), document);
     }
 }
