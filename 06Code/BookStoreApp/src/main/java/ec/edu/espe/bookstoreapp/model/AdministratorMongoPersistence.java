@@ -4,15 +4,15 @@ import com.mongodb.client.model.Filters;
 import com.mongodb.client.model.Updates;
 import org.bson.Document;
 
-/** Coleccion Accounts: { idAdmin, userName, password }. El nombre de usuario es unico sin distinguir mayusculas. */
+
 public class AdministratorMongoPersistence {
     private static final String COLLECTION = "Accounts";
     private static final String ID_FIELD = "idAdmin";
     private static final String USER_FIELD = "userName";
-    /** Nombre del campo en cuentas creadas por versiones anteriores. */
+    
     private static final String LEGACY_USER_FIELD = "username";
 
-    /** @return false si el usuario ya existe. */
+    
     public static boolean saveAdministrator(Administrator administrator) {
         if (findByUserName(administrator.getUsername()) != null) {
             return false;
@@ -47,7 +47,7 @@ public class AdministratorMongoPersistence {
         return administrator;
     }
 
-    /** Reemplaza la contrasena guardada (migracion al hash seguro); filtra por usuario y valor anterior. */
+    
     public static void updatePassword(Administrator administrator, String previousStored, String newStoredPassword) {
         MongoStore.collection(COLLECTION).updateOne(
                 Filters.and(Filters.eq("password", previousStored),

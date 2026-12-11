@@ -7,20 +7,7 @@ import java.util.Map;
 import java.util.Set;
 import org.bson.Document;
 
-/**
- * Coleccion Sales. Segun el diagrama de clases, Sale se compone (rombo relleno) de SaleDetail y Payment:
- * ambos se guardan EMBEBIDOS en el documento de la venta, en una sola escritura atomica, para que no queden
- * detalles o pagos huerfanos si algo falla a mitad. Customer y PaymentMethod son asociaciones: solo se
- * guarda su id y nunca se reescriben desde aqui.
- *
- * Documento:
- * { idSale, date, typeSale, footerNote, idCustomer,
- *   payment: { idPayment, amountPayment, idPaymentMethod },
- *   details: [ { idDetail, idProduct, quantityProduct, unitPrice } ] }
- *
- * Las ventas guardadas con el formato anterior (detailIds / idPayment en colecciones separadas) se siguen
- * leyendo sin cambios.
- */
+
 public class SaleMongoPersistence {
     public static final String COLLECTION = "Sales";
     public static final String ID_FIELD = "idSale";

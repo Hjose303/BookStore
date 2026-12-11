@@ -10,10 +10,7 @@ import java.util.logging.SimpleFormatter;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 
-/**
- * Registro tecnico en logs/bookly0.log (rota a 1 MB, 5 archivos) y manejador de excepciones no capturadas:
- * ningun error queda en silencio y el usuario ve un aviso breve en lugar de una pantalla congelada.
- */
+
 public final class AppLog {
     private static final Logger LOGGER = Logger.getLogger(AppLog.class.getName());
     private static final Path DIRECTORY = Path.of("logs");
@@ -22,7 +19,7 @@ public final class AppLog {
     private AppLog() {
     }
 
-    /** Texto para los mensajes al usuario. */
+    
     public static String location() {
         return "la carpeta logs";
     }

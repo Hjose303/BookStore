@@ -84,8 +84,7 @@ public class NewSaleController {
     }
 
     private final ArrayList<CartLine> cart = new ArrayList<>();
-
-    /** Unidades que aun se pueden agregar de un producto: stock menos lo que ya esta en el carrito. */
+    
     public int availableFor(Product product) {
         return product == null ? 0 : Math.max(0, product.getStock() - quantityInCart(product));
     }
@@ -126,11 +125,7 @@ public class NewSaleController {
         }
         return total;
     }
-
-    /**
-     * Procesa la venta. Si customer es null se registra como "Consumidor Final". Si no se puede guardar en la
-     * base de datos se deshace todo (stock, historial de visitas, lista en memoria) y el carrito se conserva.
-     */
+    
     public SaleResult processSale(Customer customer, String paidText, String saleType, String paymentMethodName)
             throws InvalidValueException {
         if (cart.isEmpty()) {
@@ -146,8 +141,8 @@ public class NewSaleController {
         if (paid < total) {
             throw new InvalidValueException(String.format("El monto abonado ($%.2f) es menor al total ($%.2f).", paid, total));
         }
-        if (paymentMethodName == null || paymentMethodName.isBlank()) {
-            throw new InvalidValueException("Selecciona el método de pago.");
+                if (paymentMethodName == null || !CatalogService.PAYMENT_METHOD_NAMES.contains(paymentMethodName)) {
+            throw new InvalidValueException("Selecciona el método de pago: Efectivo, Transferencia o Tarjeta.");
         }
 
         PaymentMethod method;

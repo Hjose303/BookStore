@@ -33,11 +33,7 @@ public class SaleDetail {
         return computeSubtotal(getUnitPrice(), quantityProduct);
     }
 
-    /**
-     * Precio con el que se vendio. Se guarda en el detalle para que un cambio posterior de precio
-     * del producto no altere ventas, facturas ni reportes ya emitidos. Los detalles antiguos (sin precio
-     * guardado) usan el precio actual del producto.
-     */
+    
     public float getUnitPrice() {
         if (unitPrice > 0.0f || product == null) {
             return unitPrice;

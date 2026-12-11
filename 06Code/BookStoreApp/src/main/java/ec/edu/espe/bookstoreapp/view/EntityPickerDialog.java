@@ -14,7 +14,7 @@ import javax.swing.KeyStroke;
 import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
 
-/** Selector con busqueda en vivo y boton "+ Nuevo": sirve para elegir cliente, proveedor, editorial, autor, etc. */
+
 public final class EntityPickerDialog<T> extends JDialog {
     private T chosen;
 
@@ -56,7 +56,7 @@ public final class EntityPickerDialog<T> extends JDialog {
         setLocationRelativeTo(parent);
     }
 
-    /** Devuelve el objeto elegido (o recien registrado) o null si se cancelo. */
+    
     public static <T> T pick(Component parent, Registry<T> registry) {
         EntityPickerDialog<T> dialog = new EntityPickerDialog<>(parent, registry);
         dialog.setVisible(true);

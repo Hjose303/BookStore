@@ -114,7 +114,7 @@ public class DataStore {
         suppliers.add(supplier);
     }
 
-    /** Ids de ventas nuevas entregados por el servidor: dos cajas abiertas a la vez no repiten numero. */
+    
     private static void assignSaleIds(Sale sale) {
         sale.setIdSale(MongoStore.nextId("Sales", "Sales", "idSale"));
         if (sale.getPayment() != null) {
@@ -138,10 +138,7 @@ public class DataStore {
         return MongoStore.adjust(collection, "idProduct", product.getIdProduct(), "stock", delta);
     }
 
-    /**
-     * Guarda la venta y descuenta el stock en MongoDB con operaciones atomicas ($inc con control de existencias),
-     * de modo que dos cajas vendiendo el mismo libro no se pisen. Si algo falla se devuelve el stock ya descontado.
-     */
+    
     public static synchronized void saveSale(Sale sale) {
         load();
         assignSaleIds(sale);

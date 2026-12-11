@@ -10,18 +10,6 @@ import java.util.List;
 import java.util.Map;
 import org.bson.Document;
 
-/**
- * Fusiona registros duplicados de los catalogos (la version anterior creaba una editorial, un autor, un genero,
- * un nivel y un metodo de pago NUEVOS por cada libro o venta). Para cada grupo de nombres iguales (sin
- * mayusculas ni tildes) se conserva el de menor id, se reapuntan los libros, revistas y pagos que usaban los
- * duplicados y se borran los duplicados.
- *
- * Uso (desde la carpeta del proyecto, con MONGODB_URI definida):
- *   mvn -q compile exec:java -Dexec.mainClass=ec.edu.espe.bookstoreapp.controller.CatalogMigration
- *       -> SIMULACION: solo muestra lo que cambiaria.
- *   mvn -q compile exec:java -Dexec.mainClass=ec.edu.espe.bookstoreapp.controller.CatalogMigration -Dexec.args=--apply
- *       -> aplica los cambios. HAGA UN RESPALDO ANTES (mongodump o "Export Collection" en Atlas/Compass).
- */
 public final class CatalogMigration {
     private record Catalog(String collection, String idField, String nameField, List<String[]> references) {
     }

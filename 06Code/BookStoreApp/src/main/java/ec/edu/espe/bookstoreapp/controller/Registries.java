@@ -15,15 +15,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 
-/**
- * Un Registry por cada objeto del sistema. Todos leen y escriben en su propia coleccion de MongoDB:
- * Authors, Editorials, LiteraryGenres, EducationalLevels, PaymentMethods, Customers, Suppliers, Books y Journals.
- */
+
 public final class Registries {
     private Registries() {
     }
 
-    /** Todos los registros, en el orden en que se muestran en el menu. */
+    
     public static List<Registry<?>> all() {
         return List.of(customers(), suppliers(), authors(), editorials(), genres(), levels(), paymentMethods());
     }

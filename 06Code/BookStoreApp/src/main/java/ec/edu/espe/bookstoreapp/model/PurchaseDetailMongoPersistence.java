@@ -5,7 +5,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import org.bson.Document;
 
-/** Solo lectura de ventas/compras guardadas con el formato anterior (colecciones separadas). */
+
 public class PurchaseDetailMongoPersistence {
     private static final String COLLECTION = "PurchaseDetails";
     private static final String ID_FIELD = "idPurchaseDetail";

@@ -28,12 +28,7 @@ public class AuthController {
     public boolean login(String username, String password) {
         return this.currentAdmin != null && this.currentAdmin.validateCredentials(username, password);
     }
-
-    /**
-     * Igual que authenticate, pero reintenta ante fallos de red/timeout (arranque en frio del cluster,
-     * wifi inestable). Las credenciales incorrectas no se reintentan. Si todos los intentos fallan se relanza
-     * la ultima excepcion para que la interfaz muestre un mensaje de conexion.
-     */
+    
     public boolean authenticateWithRetry(String userName, String password) {
         RuntimeException last = null;
         for (int attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {

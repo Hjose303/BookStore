@@ -6,15 +6,7 @@ import java.util.Map;
 import java.util.Set;
 import org.bson.Document;
 
-/**
- * Coleccion Purchases. Purchase se compone de PurchaseDetail (rombo relleno en el diagrama): los detalles se
- * guardan embebidos en la compra, en una sola escritura. Supplier es una asociacion: solo se guarda su id.
- *
- * Documento: { idPurchase, date, idSupplier,
- *              details: [ { idPurchaseDetail, idProduct, stockPurchase, purchasePrice } ] }
- *
- * Las compras con el formato anterior (detailIds en PurchaseDetails) se siguen leyendo.
- */
+
 public class PurchaseMongoPersistence {
     private static final String COLLECTION = "Purchases";
     private static final String ID_FIELD = "idPurchase";

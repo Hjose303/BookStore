@@ -27,14 +27,10 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableModel;
 
-/**
- * Buscador dinamico de libros y revistas para ventas y compras. Filtra mientras se escribe (titulo, autor,
- * editorial, genero, nivel o codigo, sin importar mayusculas ni tildes), agrega con doble clic / Enter / boton y
- * permite registrar un libro o una revista nueva sin salir de la pantalla. Los datos vienen de MongoDB (DataStore).
- */
+
 public class ProductSearchPanel extends JPanel {
 
-    /** Quien recibe el producto elegido: el carrito de ventas o la lista de compras. */
+    
     @FunctionalInterface
     public interface Adder {
         void add(Product product, int quantity, float unitCost) throws InvalidValueException;
@@ -207,7 +203,7 @@ public class ProductSearchPanel extends JPanel {
         };
     }
 
-    /** Vuelve a filtrar con el texto actual conservando la fila seleccionada. */
+    
     public void reload() {
         Product previous = selectedProduct();
         results = ProductSearch.search(txtSearch.getText(), kind(), chkInStock.isVisible() && chkInStock.isSelected());

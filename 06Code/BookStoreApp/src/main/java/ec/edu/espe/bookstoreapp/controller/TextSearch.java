@@ -3,7 +3,7 @@ package ec.edu.espe.bookstoreapp.controller;
 import java.text.Normalizer;
 import java.util.Locale;
 
-/** Busqueda de texto sin distinguir mayusculas ni tildes ("garcia" encuentra "García"). */
+
 public final class TextSearch {
     private TextSearch() {
     }
@@ -16,7 +16,7 @@ public final class TextSearch {
         return decomposed.replaceAll("\\p{M}+", "").toLowerCase(Locale.ROOT).trim();
     }
 
-    /** Verdadero si cada palabra de la consulta aparece en alguno de los campos. Consulta vacia = todo. */
+    
     public static boolean matches(String query, String... fields) {
         String normalizedQuery = normalize(query);
         if (normalizedQuery.isEmpty()) {

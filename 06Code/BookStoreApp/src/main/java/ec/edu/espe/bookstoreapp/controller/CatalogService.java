@@ -22,22 +22,18 @@ import java.util.function.Function;
 import java.util.regex.Pattern;
 import org.bson.Document;
 
-/**
- * Altas y consultas de todos los objetos "pequenos" del sistema (autores, editoriales, generos, niveles,
- * metodos de pago, clientes y proveedores). Cada tipo vive en su propia coleccion de MongoDB, el nombre es
- * unico sin distinguir mayusculas/tildes y el id lo entrega el servidor (MongoStore.nextId).
- */
 public final class CatalogService {
+
     private static final Pattern EMAIL = Pattern.compile("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$");
     private static final Pattern PHONE = Pattern.compile("^\\+?[0-9][0-9 \\-]{5,18}$");
     private static final Pattern DOCUMENT = Pattern.compile("^[A-Za-z0-9\\-]{5,20}$");
 
     public static final String CONSUMER_FINAL_NAME = "Consumidor Final";
     public static final String CONSUMER_FINAL_ID = "9999999999999";
-
-    /** Descripcion de un catalogo de "solo nombre". */
+    
     private record Simple<T>(String label, String collection, String idField, String nameField,
             BiFunction<Integer, String, T> create, Function<Document, T> fromDocument, Consumer<T> save) {
+
     }
 
     private static final Simple<Author> AUTHOR = new Simple<>("autor", "Authors", "idAuthor", "name",
@@ -103,9 +99,7 @@ public final class CatalogService {
 
     private CatalogService() {
     }
-
-    // ------------------------------------------------------------------ utilidades
-
+    
     public static String clean(String text) {
         return text == null ? "" : text.trim().replaceAll("\\s+", " ");
     }
@@ -136,8 +130,7 @@ public final class CatalogService {
         try {
             spec.save().accept(created);
         } catch (RuntimeException ex) {
-            if (MongoStore.isDuplicateKey(ex)) {
-                // Otro equipo lo registro al mismo tiempo: se reutiliza el existente.
+            if (MongoStore.isDuplicateKey(ex)) {                
                 Document raced = MongoStore.findByName(spec.collection(), spec.nameField(), name);
                 if (raced != null && !failIfExists) {
                     return spec.fromDocument().apply(raced);
@@ -156,9 +149,7 @@ public final class CatalogService {
         }
         return items;
     }
-
-    // ------------------------------------------------------------------ catalogos de nombre
-
+    
     public static ArrayList<Author> authors() {
         return all(AUTHOR);
     }
@@ -225,23 +216,20 @@ public final class CatalogService {
         return getOrCreate(PAYMENT, name, false);
     }
 
-    /** Metodos de pago por defecto la primera vez que se usa una base vacia. */
+     static final List<String> PAYMENT_METHOD_NAMES = List.of("Efectivo", "Transferencia", "Tarjeta");
+    
     public static ArrayList<PaymentMethod> paymentMethodsOrDefaults() {
-        ArrayList<PaymentMethod> methods = paymentMethods();
-        if (methods.isEmpty()) {
-            try {
-                for (String name : List.of("Efectivo", "Tarjeta", "Transferencia")) {
-                    getOrCreatePaymentMethod(name);
-                }
-            } catch (InvalidValueException ex) {
-                throw new IllegalStateException(ex);
+        ArrayList<PaymentMethod> methods = new ArrayList<>();
+        try {
+            for (String name : PAYMENT_METHOD_NAMES) {
+                methods.add(getOrCreatePaymentMethod(name));
             }
-            methods = paymentMethods();
+        } catch (InvalidValueException ex) {
+            throw new IllegalStateException(ex);
         }
         return methods;
     }
-
-    /** Niveles educativos por defecto la primera vez que se usa una base vacia. */
+   
     public static ArrayList<EducationalLevel> levelsOrDefaults() {
         ArrayList<EducationalLevel> levels = levels();
         if (levels.isEmpty()) {
@@ -256,15 +244,11 @@ public final class CatalogService {
         }
         return levels;
     }
-
-    // ------------------------------------------------------------------ productos
-
+    
     public static int nextProductId() {
         return MongoStore.nextId("Products", "Books", "idProduct", "Journals", "idProduct");
     }
-
-    // ------------------------------------------------------------------ clientes
-
+    
     public static Customer registerCustomer(String name, String idNumber, String email, String phone)
             throws InvalidValueException {
         String cleanName = clean(name);
@@ -295,8 +279,7 @@ public final class CatalogService {
         DataStore.registerCustomer(customer);
         return customer;
     }
-
-    /** Cliente generico para ventas sin datos del comprador; se crea una sola vez. */
+    
     public static Customer consumerFinal() {
         for (Customer existing : DataStore.getCustomers()) {
             if (CONSUMER_FINAL_ID.equals(existing.getIdNumber())) {
@@ -309,9 +292,7 @@ public final class CatalogService {
             throw new IllegalStateException(ex);
         }
     }
-
-    // ------------------------------------------------------------------ proveedores
-
+  
     public static Supplier registerSupplier(String name, String taxId, String phone, String email, String address)
             throws InvalidValueException {
         String cleanName = clean(name);

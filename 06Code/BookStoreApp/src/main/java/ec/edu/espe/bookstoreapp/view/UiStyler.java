@@ -99,10 +99,7 @@ public final class UiStyler {
         });
     }
 
-    /**
-     * Nimbus ignora setBackground/setForeground en combos y spinners (quedaban letras claras sobre fondo blanco),
-     * asi que estos dos controles usan la UI basica de Swing, que respeta los colores del tema.
-     */
+    
     @SuppressWarnings("unchecked")
     public static void styleComboBox(JComboBox<?> comboBox) {
         comboBox.setUI(new javax.swing.plaf.basic.BasicComboBoxUI() {
@@ -233,7 +230,7 @@ public final class UiStyler {
         table.setDefaultRenderer(Double.class, new ZebraRenderer(SwingConstants.RIGHT));
     }
 
-    /** Filas alternadas y celdas con margen; se registra por tipo de dato, asi no se pierde al cambiar el modelo. */
+    
     private static final class ZebraRenderer extends DefaultTableCellRenderer {
         private final int alignment;
 
@@ -257,7 +254,7 @@ public final class UiStyler {
         }
     }
 
-    /** Encabezado claro con texto negro en negrita y separadores finos. */
+    
     private static final class HeaderRenderer extends DefaultTableCellRenderer {
         HeaderRenderer() {
             setHorizontalAlignment(SwingConstants.CENTER);

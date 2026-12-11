@@ -29,10 +29,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.SwingWorker;
 import javax.swing.border.EmptyBorder;
 
-/**
- * Formulario de registro generico: se arma solo a partir de un Registry (campos, obligatorios, listas de opciones)
- * y guarda en la coleccion de MongoDB que corresponda. Un unico formulario sirve para todos los objetos.
- */
+
 public final class RegistrationDialog<T> extends JDialog {
     private final Registry<T> registry;
     private final Map<String, JComponent> inputs = new LinkedHashMap<>();
@@ -50,7 +47,7 @@ public final class RegistrationDialog<T> extends JDialog {
         setLocationRelativeTo(parent);
     }
 
-    /** Abre el formulario y devuelve el objeto creado, o null si se cancelo. */
+    
     public static <T> T show(Component parent, Registry<T> registry) {
         RegistrationDialog<T> dialog = new RegistrationDialog<>(parent, registry);
         dialog.setVisible(true);

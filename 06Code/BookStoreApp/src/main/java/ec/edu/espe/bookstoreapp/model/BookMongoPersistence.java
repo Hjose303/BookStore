@@ -52,11 +52,7 @@ public class BookMongoPersistence {
         return books;
     }
 
-    /**
-     * Guarda solo el libro. Editorial, autores, genero y nivel son agregaciones (rombo vacio en el diagrama):
-     * se referencian por id y deben existir ya en su coleccion (CatalogService.getOrCreate*). Antes se volvian
-     * a escribir con cada libro, lo que podia renombrar o duplicar registros de catalogo.
-     */
+    
     public static void saveBook(Book book) {
         if (book == null) {
             return;

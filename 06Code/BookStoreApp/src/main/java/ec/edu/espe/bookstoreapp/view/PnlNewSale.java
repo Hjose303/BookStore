@@ -32,11 +32,8 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableModel;
 
-/**
- * Nueva venta. Izquierda: buscador dinamico de productos. Derecha: cliente (de la coleccion Customers),
- * carrito y cobro. Metodos de pago, clientes y productos se leen de MongoDB.
- */
 public class PnlNewSale extends JPanel {
+
     private final NewSaleController saleController = new NewSaleController();
     private final ProductSearchPanel searchPanel;
     private final JTextField txtCustomer = new JTextField();
@@ -96,11 +93,11 @@ public class PnlNewSale extends JPanel {
         UiStyler.styleTitle(title, 22);
         add(title, BorderLayout.NORTH);
 
-        // ---- izquierda: buscar y agregar productos
+        
         JPanel left = card("1. Buscar y agregar productos");
         left.add(searchPanel, BorderLayout.CENTER);
 
-        // ---- derecha: cliente + carrito + cobro
+        
         JPanel customerBox = new JPanel(new GridBagLayout());
         customerBox.setOpaque(false);
         GridBagConstraints gc = new GridBagConstraints();
@@ -119,14 +116,29 @@ public class PnlNewSale extends JPanel {
         UiStyler.styleComboBox(cmbPayment);
         UiStyler.styleComboBox(cmbSaleType);
 
-        gc.gridx = 0; gc.gridy = 0; gc.weightx = 0; customerBox.add(label("Cliente:"), gc);
-        gc.gridx = 1; gc.weightx = 1; customerBox.add(txtCustomer, gc);
-        gc.gridx = 2; gc.weightx = 0; customerBox.add(btnCustomer, gc);
-        gc.gridx = 3; customerBox.add(btnFinal, gc);
-        gc.gridx = 0; gc.gridy = 1; customerBox.add(label("Método de pago:"), gc);
-        gc.gridx = 1; gc.weightx = 1; customerBox.add(cmbPayment, gc);
-        gc.gridx = 2; gc.weightx = 0; customerBox.add(label("Tipo:"), gc);
-        gc.gridx = 3; customerBox.add(cmbSaleType, gc);
+        gc.gridx = 0;
+        gc.gridy = 0;
+        gc.weightx = 0;
+        customerBox.add(label("Cliente:"), gc);
+        gc.gridx = 1;
+        gc.weightx = 1;
+        customerBox.add(txtCustomer, gc);
+        gc.gridx = 2;
+        gc.weightx = 0;
+        customerBox.add(btnCustomer, gc);
+        gc.gridx = 3;
+        customerBox.add(btnFinal, gc);
+        gc.gridx = 0;
+        gc.gridy = 1;
+        customerBox.add(label("Método de pago:"), gc);
+        gc.gridx = 1;
+        gc.weightx = 1;
+        customerBox.add(cmbPayment, gc);
+        gc.gridx = 2;
+        gc.weightx = 0;
+        customerBox.add(label("Tipo:"), gc);
+        gc.gridx = 3;
+        customerBox.add(cmbSaleType, gc);
 
         UiStyler.styleTable(cartTable);
         cartTable.setRowHeight(30);
@@ -171,14 +183,32 @@ public class PnlNewSale extends JPanel {
 
         JPanel pay = new JPanel(new GridBagLayout());
         pay.setOpaque(false);
-        gc.gridx = 0; gc.gridy = 0; gc.weightx = 0; pay.add(label("Total:"), gc);
-        gc.gridx = 1; gc.weightx = 1; pay.add(lblTotal, gc);
-        gc.gridx = 2; gc.weightx = 0; pay.add(label("Monto abonado $:"), gc);
-        gc.gridx = 3; gc.weightx = 0.6; pay.add(txtPaid, gc);
-        gc.gridx = 0; gc.gridy = 1; gc.weightx = 0; pay.add(label("Cambio:"), gc);
-        gc.gridx = 1; gc.weightx = 1; pay.add(lblChange, gc);
-        gc.gridx = 2; gc.gridwidth = 2; gc.weightx = 0; gc.fill = GridBagConstraints.NONE;
-        gc.anchor = GridBagConstraints.EAST; pay.add(btnProcess, gc);
+        gc.gridx = 0;
+        gc.gridy = 0;
+        gc.weightx = 0;
+        pay.add(label("Total:"), gc);
+        gc.gridx = 1;
+        gc.weightx = 1;
+        pay.add(lblTotal, gc);
+        gc.gridx = 2;
+        gc.weightx = 0;
+        pay.add(label("Monto abonado $:"), gc);
+        gc.gridx = 3;
+        gc.weightx = 0.6;
+        pay.add(txtPaid, gc);
+        gc.gridx = 0;
+        gc.gridy = 1;
+        gc.weightx = 0;
+        pay.add(label("Cambio:"), gc);
+        gc.gridx = 1;
+        gc.weightx = 1;
+        pay.add(lblChange, gc);
+        gc.gridx = 2;
+        gc.gridwidth = 2;
+        gc.weightx = 0;
+        gc.fill = GridBagConstraints.NONE;
+        gc.anchor = GridBagConstraints.EAST;
+        pay.add(btnProcess, gc);
 
         UiStyler.styleLabel(lblStatus, Font.PLAIN, 12, BooklyTheme.TEXT_MUTED);
         JPanel payBox = new JPanel(new BorderLayout(0, 4));
@@ -205,8 +235,7 @@ public class PnlNewSale extends JPanel {
         UiStyler.styleLabel(l, Font.BOLD, 13, BooklyTheme.TEXT_SECONDARY);
         return l;
     }
-
-    /** Lee de MongoDB los productos actualizados y los metodos de pago. */
+    
     private void loadFromDatabase() {
         btnProcess.setEnabled(false);
         say("Cargando datos...", BooklyTheme.TEXT_MUTED);
@@ -224,6 +253,7 @@ public class PnlNewSale extends JPanel {
             @Override
             protected void done() {
                 try {
+                    cmbPayment.removeAllItems();
                     for (String name : get()) {
                         cmbPayment.addItem(name);
                     }

@@ -31,14 +31,7 @@ import java.util.logging.Logger;
 import org.bson.Document;
 import org.bson.conversions.Bson;
 
-/**
- * Punto unico de acceso a MongoDB.
- *
- * Configuracion por variables de entorno (nada de credenciales en el codigo):
- *   MONGODB_URI       cadena de conexion completa (recomendado), p. ej. mongodb+srv://usuario:clave@cluster/...
- *   MONGODB_PASSWORD  alternativa heredada: solo la clave; se usa con el usuario/cluster por defecto de abajo.
- *   MONGODB_DATABASE  nombre de la base (por defecto "Bookly").
- */
+
 public final class MongoStore {
     private static final Logger LOGGER = Logger.getLogger(MongoStore.class.getName());
     private static final String LEGACY_URI = "mongodb+srv://jaolalla_db_user:%s@cluster0.qzrdwnw.mongodb.net/";
@@ -94,7 +87,7 @@ public final class MongoStore {
         return client;
     }
 
-    /** Comprueba que el servidor responde; util para mostrar un error claro al iniciar la aplicacion. */
+    
     public static void ping() {
         client().getDatabase(databaseName()).runCommand(new Document("ping", 1));
     }
@@ -109,12 +102,7 @@ public final class MongoStore {
         return client().getDatabase(databaseName()).getCollection(name);
     }
 
-    /**
-     * Crea los indices una sola vez. Antes se comprueba la conexion: si el servidor no responde se lanza la
-     * excepcion de inmediato (antes cada createIndex esperaba el timeout y el error se tragaba, por lo que el
-     * inicio de sesion quedaba "Conectando..." varios minutos). Los indices de "nombre unico" pueden fallar si
-     * la base ya tiene duplicados: se avisa en el log y se debe ejecutar CatalogMigration.
-     */
+    
     private static synchronized void ensureIndexes() {
         if (indexesChecked) {
             return;
@@ -175,11 +163,7 @@ public final class MongoStore {
         }
     }
 
-    /**
-     * Siguiente identificador de una secuencia, atomico en el servidor (no depende de contadores en memoria,
-     * asi dos equipos abiertos a la vez no repiten ids). La primera vez se siembra con el maximo existente en
-     * las colecciones indicadas como pares {coleccion, campoId}.
-     */
+    
     public static int nextId(String sequence, String... collectionAndIdField) {
         MongoCollection<Document> counters = raw(COUNTERS);
         long max = 0;
@@ -203,10 +187,7 @@ public final class MongoStore {
         return updated == null ? 1 : integer(updated, "seq");
     }
 
-    /**
-     * Suma (o resta) a un campo numerico de forma atomica en el servidor. Si delta es negativo solo se aplica
-     * cuando el valor actual alcanza (por ejemplo, no deja el stock bajo cero). Devuelve false si no se aplico.
-     */
+    
     public static boolean adjust(String collection, String idField, int id, String field, int delta) {
         Bson filter = delta < 0
                 ? Filters.and(Filters.eq(idField, id), Filters.gte(field, -delta))
@@ -214,7 +195,7 @@ public final class MongoStore {
         return collection(collection).updateOne(filter, Updates.inc(field, delta)).getMatchedCount() > 0;
     }
 
-    /** Busca por igualdad de texto sin distinguir mayusculas ni tildes. */
+    
     public static Document findByName(String collection, String field, String value) {
         return collection(collection).find(Filters.eq(field, value)).collation(CASE_INSENSITIVE).first();
     }
@@ -272,11 +253,7 @@ public final class MongoStore {
         }
     }
 
-    /**
-     * Lectores tolerantes: los documentos editados a mano (Atlas/Compass) o importados pueden traer numeros
-     * como Int64/Double/String o fechas como Date. Antes un solo dato con otro tipo lanzaba ClassCastException
-     * al cargar los datos y el inicio de sesion fallaba con un "error inesperado".
-     */
+    
     private static Integer toInteger(Object value) {
         if (value instanceof Number number) {
             return number.intValue();
@@ -371,7 +348,7 @@ public final class MongoStore {
         return result;
     }
 
-    /** Subdocumentos embebidos (composicion del diagrama: detalles de venta/compra y pago). */
+    
     public static List<Document> documents(Document document, String key) {
         List<Document> result = new ArrayList<>();
         if (document.get(key) instanceof List<?> values) {
@@ -388,7 +365,7 @@ public final class MongoStore {
         return document.get(key) instanceof Document child ? child : null;
     }
 
-    /** Agrega un valor a un arreglo sin reescribir el resto del documento. */
+    
     public static void push(String collection, String idField, int id, String field, Object value) {
         collection(collection).updateOne(Filters.eq(idField, id), Updates.push(field, value));
     }

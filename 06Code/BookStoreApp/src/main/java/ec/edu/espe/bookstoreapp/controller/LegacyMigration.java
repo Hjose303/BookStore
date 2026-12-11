@@ -128,7 +128,7 @@ final class LegacyMigration {
         T get() throws InvalidValueException;
     }
 
-    /** Devuelve null si el nombre viene vacio en los datos antiguos (el registro queda sin esa referencia). */
+    
     private static <T> T resolve(CatalogLookup<T> lookup) {
         try {
             return lookup.get();

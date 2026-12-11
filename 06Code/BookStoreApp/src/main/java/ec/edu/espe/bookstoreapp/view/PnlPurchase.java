@@ -24,10 +24,7 @@ import javax.swing.SwingWorker;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 
-/**
- * Registrar compra. Izquierda: buscador dinamico de productos con costo unitario. Derecha: proveedor
- * (coleccion Suppliers), detalle de la compra y total. Todo se lee y se guarda en MongoDB.
- */
+
 public class PnlPurchase extends JPanel {
     private final NewPurchaseController purchaseController = new NewPurchaseController();
     private final ProductSearchPanel searchPanel;

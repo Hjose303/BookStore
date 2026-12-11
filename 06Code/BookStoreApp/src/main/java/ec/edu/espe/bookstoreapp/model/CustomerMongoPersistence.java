@@ -26,7 +26,7 @@ public class CustomerMongoPersistence {
         return customers;
     }
 
-    /** Registra una visita sin reescribir el resto del cliente (evita pisar cambios hechos en otro equipo). */
+    
     public static void addVisit(Customer customer, LocalDate date) {
         if (customer != null && date != null) {
             MongoStore.push(COLLECTION, ID_FIELD, customer.getIdCustomer(), "visitHistory", MongoStore.format(date));

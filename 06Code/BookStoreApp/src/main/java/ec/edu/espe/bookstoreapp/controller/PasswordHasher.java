@@ -7,11 +7,7 @@ import java.util.Base64;
 import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
 
-/**
- * Hash de contrasenas con PBKDF2-HMAC-SHA256 y sal aleatoria.
- * Formato guardado: pbkdf2$iteraciones$sal$hash (Base64).
- * Sustituye al "cifrado" anterior (sumar 1 al codigo de cada letra), que no protege nada.
- */
+
 public final class PasswordHasher {
     private static final String PREFIX = "pbkdf2";
     private static final int ITERATIONS = 600_000;

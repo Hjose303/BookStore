@@ -15,18 +15,14 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JOptionPane;
 
-/**
- * Traduce excepciones a mensajes claros para el usuario y deja el detalle tecnico en el log
- * (carpeta logs/). Los errores de validacion se muestran tal cual y no se registran como fallos.
- * Nunca se muestran trazas ni mensajes internos del driver.
- */
+
 public final class ErrorHandler {
     private static final Logger LOGGER = Logger.getLogger(ErrorHandler.class.getName());
 
     private ErrorHandler() {
     }
 
-    /** Quita los envoltorios de SwingWorker / reflexion para llegar a la causa real. */
+    
     public static Throwable unwrap(Throwable error) {
         Throwable current = error;
         while (current.getCause() != null && (current instanceof ExecutionException
@@ -43,7 +39,7 @@ public final class ErrorHandler {
                 || cause instanceof IllegalArgumentException; // incluye NumberFormatException
     }
 
-    /** Mensaje para el usuario; registra el detalle tecnico salvo en errores de validacion. */
+    
     public static String userMessage(String action, Throwable error) {
         Throwable cause = unwrap(error);
         if (cause instanceof InvalidValueException || cause instanceof EmptyInventoryException) {
@@ -77,7 +73,7 @@ public final class ErrorHandler {
         return "Ocurrió un error inesperado. El detalle quedó registrado en " + AppLog.location() + ".";
     }
 
-    /** Muestra un dialogo: advertencia para validaciones, error para fallos tecnicos. */
+    
     public static void show(Component parent, String title, String action, Throwable error) {
         String message = userMessage(action, error);
         int type = isValidation(error) ? JOptionPane.WARNING_MESSAGE : JOptionPane.ERROR_MESSAGE;

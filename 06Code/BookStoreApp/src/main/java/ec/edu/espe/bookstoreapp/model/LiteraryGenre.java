@@ -4,7 +4,7 @@ public class LiteraryGenre {
     private static int idCurrentGenre = 1;
     private int idLiteraryGenre;
     private String literaryGenre;
-    /** Ubicacion del genero en la tienda (estante/pasillo), segun el diagrama de clases. Opcional. */
+    
     private String location;
 
     public LiteraryGenre() {

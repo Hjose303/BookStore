@@ -7,7 +7,7 @@ import ec.edu.espe.bookstoreapp.model.Product;
 import java.util.ArrayList;
 import java.util.Comparator;
 
-/** Busqueda en vivo de libros y revistas (titulo, autor, editorial, genero, nivel o codigo). */
+
 public final class ProductSearch {
     public enum Kind { ALL, BOOKS, JOURNALS }
 
@@ -68,7 +68,7 @@ public final class ProductSearch {
                 ? "" : product.getEditorial().getNameEditorial();
     }
 
-    /** Genero y nivel para libros; anio de publicacion para revistas. */
+    
     public static String category(Product product) {
         if (product instanceof Book book) {
             String genre = book.getLiteraryGenre() == null || book.getLiteraryGenre().getLiteraryGenre() == null

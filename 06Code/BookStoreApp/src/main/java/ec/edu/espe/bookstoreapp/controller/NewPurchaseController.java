@@ -100,7 +100,7 @@ public class NewPurchaseController {
         return total;
     }
 
-    /** Registra la compra a un proveedor ya registrado. Si falla el guardado se deshace el stock en memoria. */
+    
     public PurchaseResult registerPurchase(Supplier supplier) throws InvalidValueException {
         if (supplier == null) {
             throw new InvalidValueException("Elige o registra el proveedor.");

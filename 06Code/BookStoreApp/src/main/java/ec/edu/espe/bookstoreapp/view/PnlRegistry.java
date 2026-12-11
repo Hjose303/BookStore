@@ -22,10 +22,7 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableModel;
 
-/**
- * Pantalla generica de un tipo de objeto: lista los registros de su coleccion en MongoDB, busca mientras se
- * escribe y permite registrar uno nuevo. En modo seleccion (pickMode) se usa como selector dentro de un dialogo.
- */
+
 public class PnlRegistry<T> extends JPanel {
     private final Registry<T> registry;
     private final boolean pickMode;
