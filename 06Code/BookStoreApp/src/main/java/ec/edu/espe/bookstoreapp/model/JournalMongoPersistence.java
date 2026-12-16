@@ -7,8 +7,8 @@ import java.util.Set;
 import org.bson.Document;
 
 public class JournalMongoPersistence {
-    private static final String COLLECTION = "Journals";
-    private static final String ID_FIELD = "idProduct";
+    public static final String COLLECTION = "Journals";
+    public static final String ID_FIELD = "idProduct";
 
     public static boolean isEmpty() {
         return MongoStore.isEmpty(COLLECTION);
@@ -41,7 +41,6 @@ public class JournalMongoPersistence {
         if (journal == null) {
             return;
         }
-        EditorialMongoPersistence.saveEditorial(journal.getEditorial());
         Editorial editorial = journal.getEditorial();
         Document document = new Document(ID_FIELD, journal.getIdProduct())
                 .append("title", journal.getTitle())

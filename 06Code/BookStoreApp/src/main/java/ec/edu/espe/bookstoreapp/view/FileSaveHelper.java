@@ -59,9 +59,7 @@ public class FileSaveHelper {
         try {
             Files.copy(source, target.toPath(), StandardCopyOption.REPLACE_EXISTING);
         } catch (IOException ex) {
-            JOptionPane.showMessageDialog(parent,
-                    "No se pudo guardar el archivo: " + ex.getMessage(),
-                    "Error", JOptionPane.ERROR_MESSAGE);
+            ErrorHandler.show(parent, "Guardar archivo", "Error al copiar el archivo a " + target, ex);
             return null;
         }
 

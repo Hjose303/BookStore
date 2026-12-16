@@ -15,14 +15,20 @@ final class PdfReportCursor {
 
     private final PDDocument document;
     private final String title;
+    private final String subtitle;
     private final String[] headers;
     private final float[] columnX;
     private PDPageContentStream out;
     float y;
 
     PdfReportCursor(PDDocument document, String title, String[] headers, float[] columnX) {
+        this(document, title, null, headers, columnX);
+    }
+
+    PdfReportCursor(PDDocument document, String title, String subtitle, String[] headers, float[] columnX) {
         this.document = document;
         this.title = title;
+        this.subtitle = subtitle;
         this.headers = headers;
         this.columnX = columnX;
     }
@@ -37,6 +43,10 @@ final class PdfReportCursor {
         if (first) {
             text(PdfSupport.FONT_BOLD, 16, MARGIN, title);
             y -= LINE * 1.3f;
+            if (subtitle != null && !subtitle.isBlank()) {
+                text(PdfSupport.FONT_BOLD, 11, MARGIN, subtitle);
+                y -= LINE * 1.2f;
+            }
             text(PdfSupport.FONT, 9, MARGIN, "Generado: " + ReportFormat.displayTimestamp());
             y -= LINE * 1.8f;
         }

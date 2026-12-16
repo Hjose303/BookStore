@@ -52,11 +52,11 @@ public class BookMongoPersistence {
         return books;
     }
 
+    
     public static void saveBook(Book book) {
         if (book == null) {
             return;
         }
-        saveReferences(book);
         MongoStore.upsert(COLLECTION, ID_FIELD, book.getIdProduct(), toDocument(book));
     }
 
@@ -64,22 +64,10 @@ public class BookMongoPersistence {
         List<Document> documents = new ArrayList<>();
         for (Book book : books) {
             if (book != null) {
-                saveReferences(book);
                 documents.add(toDocument(book));
             }
         }
         MongoStore.replaceAll(COLLECTION, documents);
-    }
-
-    private static void saveReferences(Book book) {
-        EditorialMongoPersistence.saveEditorial(book.getEditorial());
-        LiteraryGenreMongoPersistence.saveLiteraryGenre(book.getLiteraryGenre());
-        EducationalLevelMongoPersistence.saveEducationalLevel(book.getEducationalLevel());
-        if (book.getAuthor() != null) {
-            for (Author author : book.getAuthor()) {
-                AuthorMongoPersistence.saveAuthor(author);
-            }
-        }
     }
 
     private static Document toDocument(Book book) {

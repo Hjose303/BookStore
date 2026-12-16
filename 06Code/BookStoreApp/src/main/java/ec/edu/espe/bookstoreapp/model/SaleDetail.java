@@ -4,6 +4,7 @@ public class SaleDetail {
     private static int idCurrent = 1;
     private int idDetail;
     private int quantityProduct;
+    private float unitPrice;
     private Product product;
 
     public SaleDetail() {
@@ -14,6 +15,7 @@ public class SaleDetail {
         this.idDetail = idCurrent++;
         this.product = product;
         this.quantityProduct = quantityProduct;
+        this.unitPrice = product != null ? product.getPrice() : 0.0f;
     }
 
     public boolean validateProduct() {
@@ -28,7 +30,19 @@ public class SaleDetail {
         if (product == null) {
             return 0.0f;
         }
-        return computeSubtotal(product.getPrice(), quantityProduct);
+        return computeSubtotal(getUnitPrice(), quantityProduct);
+    }
+
+    
+    public float getUnitPrice() {
+        if (unitPrice > 0.0f || product == null) {
+            return unitPrice;
+        }
+        return product.getPrice();
+    }
+
+    public void setUnitPrice(float unitPrice) {
+        this.unitPrice = unitPrice;
     }
 
     public static int getIdCurrent() {

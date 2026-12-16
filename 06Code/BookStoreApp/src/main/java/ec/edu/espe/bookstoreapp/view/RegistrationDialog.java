@@ -1,7 +1,10 @@
 package ec.edu.espe.bookstoreapp.view;
 
 import ec.edu.espe.bookstoreapp.controller.FieldSpec;
+<<<<<<< HEAD
 import ec.edu.espe.bookstoreapp.controller.RecordCrud;
+=======
+>>>>>>> 362d8fd79eb8893b610ba4584ad9c88a07be73f9
 import ec.edu.espe.bookstoreapp.controller.Registry;
 import java.awt.BorderLayout;
 import java.awt.Component;
@@ -37,6 +40,7 @@ public final class RegistrationDialog<T> extends JDialog {
     private final JLabel lblError = new JLabel(" ");
     private final JButton btnSave = new JButton("Guardar");
     private final JButton btnCancel = new JButton("Cancelar");
+<<<<<<< HEAD
     private final Integer editingId;
     private T created;
     private boolean saved;
@@ -53,6 +57,14 @@ public final class RegistrationDialog<T> extends JDialog {
         this.editingId = editingId;
         buildUi();
         fill(currentValues);
+=======
+    private T created;
+
+    private RegistrationDialog(Component parent, Registry<T> registry) {
+        super(SwingUtilities.getWindowAncestor(parent), "Nuevo " + registry.singular(), Dialog.ModalityType.APPLICATION_MODAL);
+        this.registry = registry;
+        buildUi();
+>>>>>>> 362d8fd79eb8893b610ba4584ad9c88a07be73f9
         pack();
         setMinimumSize(new Dimension(440, getHeight()));
         setLocationRelativeTo(parent);
@@ -65,6 +77,7 @@ public final class RegistrationDialog<T> extends JDialog {
         return dialog.created;
     }
 
+<<<<<<< HEAD
     /**
      * Abre el formulario con los datos actuales del registro para modificarlo.
      *
@@ -102,12 +115,18 @@ public final class RegistrationDialog<T> extends JDialog {
         }
     }
 
+=======
+>>>>>>> 362d8fd79eb8893b610ba4584ad9c88a07be73f9
     private void buildUi() {
         JPanel root = new JPanel(new BorderLayout(0, 14));
         root.setBackground(BooklyTheme.PANEL);
         root.setBorder(new EmptyBorder(18, 22, 16, 22));
 
+<<<<<<< HEAD
         JLabel title = new JLabel((editingId == null ? "Registrar " : "Editar ") + registry.singular());
+=======
+        JLabel title = new JLabel("Registrar " + registry.singular());
+>>>>>>> 362d8fd79eb8893b610ba4584ad9c88a07be73f9
         UiStyler.styleLabel(title, Font.BOLD, 19, BooklyTheme.TEXT);
         root.add(title, BorderLayout.NORTH);
 
@@ -227,10 +246,13 @@ public final class RegistrationDialog<T> extends JDialog {
         new SwingWorker<T, Void>() {
             @Override
             protected T doInBackground() throws Exception {
+<<<<<<< HEAD
                 if (editingId != null) {
                     RecordCrud.update(registry.title(), editingId, values);
                     return null;
                 }
+=======
+>>>>>>> 362d8fd79eb8893b610ba4584ad9c88a07be73f9
                 return registry.creator().create(values);
             }
 
@@ -238,7 +260,10 @@ public final class RegistrationDialog<T> extends JDialog {
             protected void done() {
                 try {
                     created = get();
+<<<<<<< HEAD
                     saved = true;
+=======
+>>>>>>> 362d8fd79eb8893b610ba4584ad9c88a07be73f9
                     dispose();
                 } catch (InterruptedException ex) {
                     Thread.currentThread().interrupt();

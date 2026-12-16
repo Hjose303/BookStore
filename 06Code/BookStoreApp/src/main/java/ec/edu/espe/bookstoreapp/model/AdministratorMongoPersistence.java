@@ -21,8 +21,12 @@ public class AdministratorMongoPersistence {
         try {
             MongoStore.collection(COLLECTION).insertOne(new Document(ID_FIELD, administrator.getIdAdmin())
                     .append(USER_FIELD, administrator.getUsername())
+<<<<<<< HEAD
                     .append("password", administrator.getPassword())
                     .append("profile", administrator.getProfile().name()));
+=======
+                    .append("password", administrator.getPassword()));
+>>>>>>> 362d8fd79eb8893b610ba4584ad9c88a07be73f9
         } catch (RuntimeException ex) {
             if (MongoStore.isDuplicateKey(ex)) {
                 return false; // otro equipo registro el mismo usuario al mismo tiempo

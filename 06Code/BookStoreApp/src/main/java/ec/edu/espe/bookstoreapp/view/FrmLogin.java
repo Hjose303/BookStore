@@ -269,8 +269,12 @@ public class FrmLogin extends javax.swing.JFrame {
                 try {
                     if (get()) {
                         logger.info("Inicio de sesion: " + userName);
+<<<<<<< HEAD
                         ec.edu.espe.bookstoreapp.model.Administrator session = authController.getCurrentAdmin();
                         new FrmMenu(session.getProfile(), session.getUsername()).setVisible(true);
+=======
+                        new FrmMenu().setVisible(true);
+>>>>>>> 362d8fd79eb8893b610ba4584ad9c88a07be73f9
                         FrmLogin.this.dispose();
                     } else {
                         logger.info("Credenciales incorrectas para el usuario: " + userName);

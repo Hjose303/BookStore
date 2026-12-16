@@ -13,6 +13,16 @@ public class EditorialMongoPersistence {
         return MongoStore.isEmpty(COLLECTION);
     }
 
+    public static java.util.ArrayList<Editorial> loadAll() {
+        java.util.ArrayList<Editorial> all = new java.util.ArrayList<>();
+        for (Document document : MongoStore.findAll(COLLECTION, ID_FIELD)) {
+            Editorial item = new Editorial(MongoStore.text(document, "nameEditorial"));
+            item.setIdEditorial(MongoStore.integer(document, ID_FIELD));
+            all.add(item);
+        }
+        return all;
+    }
+
     public static Map<Integer, Editorial> loadByIds(Collection<Integer> ids) {
         Map<Integer, Editorial> editorials = new LinkedHashMap<>();
         for (Document document : MongoStore.findByIds(COLLECTION, ID_FIELD, ids)) {

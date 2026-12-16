@@ -28,7 +28,7 @@ final class ReportExporter {
         } catch (IOException ex) {
             logger.log(Level.SEVERE, failureMessage, ex);
             JOptionPane.showMessageDialog(parent,
-                    failureMessage + ": " + ex.getMessage(),
+                    failureMessage + ". Revisa permisos y espacio en disco; el detalle quedó en la carpeta logs.",
                     dialogTitle, JOptionPane.ERROR_MESSAGE);
         }
     }

@@ -4,6 +4,8 @@ public class LiteraryGenre {
     private static int idCurrentGenre = 1;
     private int idLiteraryGenre;
     private String literaryGenre;
+    
+    private String location;
 
     public LiteraryGenre() {
         this.idLiteraryGenre = idCurrentGenre++;
@@ -44,6 +46,14 @@ public class LiteraryGenre {
 
     public void setLiteraryGenre(String literaryGenre) {
         this.literaryGenre = literaryGenre;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
     }
 
     @Override

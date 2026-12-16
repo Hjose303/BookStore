@@ -10,6 +10,10 @@ public class SaleCsvPersistence {
     private static final Path REPORT_DIRECTORY = Path.of("reports");
 
     public static Path generateSalesReport(List<Sale> sales) throws IOException {
+        return generateSalesReport(sales, null, null);
+    }
+
+    public static Path generateSalesReport(List<Sale> sales, LocalDate from, LocalDate to) throws IOException {
         if (sales == null || sales.isEmpty()) {
             throw new IllegalArgumentException("La lista de ventas no puede estar vacía.");
         }
@@ -17,7 +21,8 @@ public class SaleCsvPersistence {
         try (CsvReportFile csv = CsvReportFile.create(REPORT_DIRECTORY, "reporte_ventas_")) {
             CSVPrinter printer = csv.printer();
 
-            printer.printRecord("REPORTE HISTORICO DE VENTAS");
+            printer.printRecord("REPORTE DE VENTAS");
+            printer.printRecord(ReportFormat.period(from, to));
             printer.println();
 
             printer.printRecord(
@@ -68,7 +73,7 @@ public class SaleCsvPersistence {
                             product != null ? String.valueOf(product.getIdProduct()) : "N/A",
                             product != null ? product.getTitle() : "Detalle vacío",
                             detail.getQuantityProduct(),
-                            ReportFormat.money(product != null ? product.getPrice() : 0.0f),
+                            ReportFormat.money(detail.getUnitPrice()),
                             ReportFormat.money(detail.computeSubtotal())
                     );
                 }

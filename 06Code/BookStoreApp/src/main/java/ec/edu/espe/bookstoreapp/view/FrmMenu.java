@@ -151,6 +151,15 @@ public class FrmMenu extends javax.swing.JFrame {
             addSection(sidebar, records);
         }
 
+        SidebarSection records = new SidebarSection("REGISTROS", false);
+        for (ec.edu.espe.bookstoreapp.controller.Registry<?> registry
+                : ec.edu.espe.bookstoreapp.controller.Registries.all()) {
+            records.addButton("+", registry.title(), () -> showRegistry(registry));
+        }
+        sidebar.add(records);
+
+        SidebarParts.addSeparator(sidebar);
+
         SidebarSection reports = new SidebarSection("REPORTES", false);
         if (profile.canSeeReports()) {
             reports.addButton("▥", "Estado económico", () -> showPanel(new PnlEconomicStatus()));
@@ -522,10 +531,16 @@ public class FrmMenu extends javax.swing.JFrame {
     }//GEN-LAST:event_btmCustomersActionPerformed
 
     private <T> void showRegistry(ec.edu.espe.bookstoreapp.controller.Registry<T> registry) {
+<<<<<<< HEAD
         showPanel(new PnlRegistry<>(registry, false, profile.canEditRecords()));
     }
 
     /** Muestra un panel y lo registra en el historial de navegación (Atrás / Adelante). */
+=======
+        showPanel(new PnlRegistry<>(registry));
+    }
+
+>>>>>>> 362d8fd79eb8893b610ba4584ad9c88a07be73f9
     void showPanel(JPanel p) {
         while (history.size() > historyIndex + 1) {
             history.remove(history.size() - 1);

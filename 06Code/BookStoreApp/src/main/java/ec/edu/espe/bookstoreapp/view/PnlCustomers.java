@@ -157,7 +157,7 @@ private void applyDesign() {
     );
     lblCountText.setForeground(BooklyTheme.TEXT_SECONDARY);
 
-    UiStyler.styleBadge(lblCount, 16, BooklyTheme.ACCENT, 5, 10);
+    UiStyler.styleBadge(lblCount, 16, BooklyTheme.ACCENT_TEXT, 5, 10);
 
     UiStyler.styleTable(tblCustomers);
 

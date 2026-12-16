@@ -167,6 +167,7 @@ public class FrmCreateAccount extends javax.swing.JFrame {
         String userName = txtUserName.getText().trim();
         String password = new String(pwdPassword.getPassword());
         String confirmPassword = new String(pwdConfirmPassword.getPassword());
+<<<<<<< HEAD
         final ec.edu.espe.bookstoreapp.model.UserProfile profile = (ec.edu.espe.bookstoreapp.model.UserProfile) JOptionPane.showInputDialog(
                 rootPane, "Seleccione el perfil de la cuenta:", "Crear cuenta", JOptionPane.QUESTION_MESSAGE, null,
                 ec.edu.espe.bookstoreapp.model.UserProfile.values(), ec.edu.espe.bookstoreapp.model.UserProfile.VENDEDOR);
@@ -176,6 +177,11 @@ public class FrmCreateAccount extends javax.swing.JFrame {
         // Registro en segundo plano: el hash y MongoDB no congelan la ventana.
         FormLayout.runInBackground(getContentPane(), btmCreateAccount, "Creando...", "No se pudo crear la cuenta",
                 () -> authController.register(userName, password, confirmPassword, profile),
+=======
+        // Registro en segundo plano: el hash y MongoDB no congelan la ventana.
+        FormLayout.runInBackground(getContentPane(), btmCreateAccount, "Creando...", "No se pudo crear la cuenta",
+                () -> authController.register(userName, password, confirmPassword),
+>>>>>>> 362d8fd79eb8893b610ba4584ad9c88a07be73f9
                 created -> {
                     if (created) {
                         JOptionPane.showMessageDialog(rootPane, "Cuenta creada. Ya puedes ingresar.", "Crear cuenta",

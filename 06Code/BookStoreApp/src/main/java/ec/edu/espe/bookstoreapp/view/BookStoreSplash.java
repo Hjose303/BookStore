@@ -28,7 +28,7 @@ public class BookStoreSplash extends javax.swing.JFrame {
         lblName.setHorizontalAlignment(SwingConstants.CENTER);
 
         javax.swing.ImageIcon icon = new javax.swing.ImageIcon(
-                getClass().getResource("/images/logo.PNG")
+                getClass().getResource("/images/logo.png")
         );
 
         java.awt.Image img = icon.getImage().getScaledInstance(
@@ -57,7 +57,23 @@ public class BookStoreSplash extends javax.swing.JFrame {
         pack();
         setLocationRelativeTo(null);
 
+        // Comprueba la conexion a MongoDB mientras se muestra la pantalla de inicio.
+        final java.util.concurrent.atomic.AtomicReference<String> connectionError =
+                new java.util.concurrent.atomic.AtomicReference<>();
+        new Thread(() -> {
+            try {
+                ec.edu.espe.bookstoreapp.model.MongoStore.ping();
+            } catch (RuntimeException ex) {
+                connectionError.set(ErrorHandler.userMessage("Fallo la comprobacion inicial de MongoDB", ex));
+            }
+        }, "mongo-ping").start();
+
         timer = new javax.swing.Timer(5000, e -> {
+            if (connectionError.get() != null) {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                        connectionError.get() + "\nPuedes intentar ingresar igual; se reintentará la conexión.",
+                        "Sin conexión a la base de datos", javax.swing.JOptionPane.WARNING_MESSAGE);
+            }
             new FrmLogin().setVisible(true);
             dispose();
         });
@@ -143,6 +159,7 @@ public class BookStoreSplash extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     public static void main(String args[]) {
+        AppLog.init();
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
                 if ("Nimbus".equals(info.getName())) {

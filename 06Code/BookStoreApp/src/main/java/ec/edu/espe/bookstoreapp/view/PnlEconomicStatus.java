@@ -272,7 +272,7 @@ public class PnlEconomicStatus extends javax.swing.JPanel {
 
         lblIncome.setForeground(BooklyTheme.SUCCESS);
         lblExpenses.setForeground(BooklyTheme.DANGER);
-        lblBalance.setForeground(BooklyTheme.ACCENT);
+        lblBalance.setForeground(BooklyTheme.ACCENT_TEXT);
 
         styleDateChooser(jdcStart);
         styleDateChooser(jdcEnd);

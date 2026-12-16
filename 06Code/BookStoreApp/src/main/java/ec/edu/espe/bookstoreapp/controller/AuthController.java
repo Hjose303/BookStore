@@ -5,7 +5,10 @@ import com.mongodb.MongoTimeoutException;
 import ec.edu.espe.bookstoreapp.exception.InvalidValueException;
 import ec.edu.espe.bookstoreapp.model.Administrator;
 import ec.edu.espe.bookstoreapp.model.AdministratorMongoPersistence;
+<<<<<<< HEAD
 import ec.edu.espe.bookstoreapp.model.UserProfile;
+=======
+>>>>>>> 362d8fd79eb8893b610ba4584ad9c88a07be73f9
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Pattern;
@@ -86,11 +89,14 @@ public class AuthController {
     }
 
     public boolean register(String userName, String password, String confirmPassword) throws InvalidValueException {
+<<<<<<< HEAD
         return register(userName, password, confirmPassword, UserProfile.ADMINISTRADOR);
     }
 
     public boolean register(String userName, String password, String confirmPassword, UserProfile profile)
             throws InvalidValueException {
+=======
+>>>>>>> 362d8fd79eb8893b610ba4584ad9c88a07be73f9
         String user = userName == null ? "" : userName.trim();
         if (user.isEmpty() || password == null || password.isEmpty()) {
             throw new InvalidValueException("Ingresa usuario y contraseña.");
@@ -104,7 +110,11 @@ public class AuthController {
         if (!password.equals(confirmPassword)) {
             throw new InvalidValueException("Las contraseñas no coinciden.");
         }
+<<<<<<< HEAD
         return AdministratorMongoPersistence.saveAdministrator(new Administrator(user, PasswordHasher.hash(password), profile));
+=======
+        return AdministratorMongoPersistence.saveAdministrator(new Administrator(user, PasswordHasher.hash(password)));
+>>>>>>> 362d8fd79eb8893b610ba4584ad9c88a07be73f9
     }
 
     public void logout() {

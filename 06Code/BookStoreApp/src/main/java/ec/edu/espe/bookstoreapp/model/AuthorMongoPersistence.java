@@ -9,6 +9,16 @@ public class AuthorMongoPersistence {
     private static final String COLLECTION = "Authors";
     private static final String ID_FIELD = "idAuthor";
 
+    public static java.util.ArrayList<Author> loadAll() {
+        java.util.ArrayList<Author> all = new java.util.ArrayList<>();
+        for (Document document : MongoStore.findAll(COLLECTION, ID_FIELD)) {
+            Author item = new Author(MongoStore.text(document, "name"));
+            item.setIdAuthor(MongoStore.integer(document, ID_FIELD));
+            all.add(item);
+        }
+        return all;
+    }
+
     public static Map<Integer, Author> loadByIds(Collection<Integer> ids) {
         Map<Integer, Author> authors = new LinkedHashMap<>();
         for (Document document : MongoStore.findByIds(COLLECTION, ID_FIELD, ids)) {

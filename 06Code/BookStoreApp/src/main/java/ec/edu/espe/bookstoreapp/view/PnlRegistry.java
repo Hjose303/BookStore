@@ -1,7 +1,10 @@
 package ec.edu.espe.bookstoreapp.view;
 
 import ec.edu.espe.bookstoreapp.controller.DataStore;
+<<<<<<< HEAD
 import ec.edu.espe.bookstoreapp.controller.RecordCrud;
+=======
+>>>>>>> 362d8fd79eb8893b610ba4584ad9c88a07be73f9
 import ec.edu.espe.bookstoreapp.controller.Registry;
 import java.awt.BorderLayout;
 import java.awt.Font;
@@ -27,7 +30,10 @@ import javax.swing.table.DefaultTableModel;
 public class PnlRegistry<T> extends JPanel {
     private final Registry<T> registry;
     private final boolean pickMode;
+<<<<<<< HEAD
     private final boolean allowManage;
+=======
+>>>>>>> 362d8fd79eb8893b610ba4584ad9c88a07be73f9
     private final JTextField txtSearch = new JTextField();
     private final JLabel lblCount = new JLabel("0");
     private final JLabel lblStatus = new JLabel(" ");
@@ -44,6 +50,7 @@ public class PnlRegistry<T> extends JPanel {
     }
 
     public PnlRegistry(Registry<T> registry, boolean pickMode) {
+<<<<<<< HEAD
         this(registry, pickMode, !pickMode);
     }
 
@@ -55,6 +62,11 @@ public class PnlRegistry<T> extends JPanel {
         this.registry = registry;
         this.pickMode = pickMode;
         this.allowManage = allowManage && !pickMode && RecordCrud.supports(registry.title());
+=======
+        super(new BorderLayout(0, 12));
+        this.registry = registry;
+        this.pickMode = pickMode;
+>>>>>>> 362d8fd79eb8893b610ba4584ad9c88a07be73f9
         this.refreshFromDatabase = !pickMode;
         this.model = new DefaultTableModel(registry.columns(), 0) {
             @Override
@@ -94,6 +106,7 @@ public class PnlRegistry<T> extends JPanel {
         UiStyler.styleButton(btnNew, BooklyTheme.ACCENT);
         btnNew.addActionListener(e -> register());
         right.add(btnNew);
+<<<<<<< HEAD
         if (allowManage) {
             JButton btnEdit = new JButton("Editar");
             UiStyler.styleButton(btnEdit, BooklyTheme.NEUTRAL_BUTTON);
@@ -104,6 +117,8 @@ public class PnlRegistry<T> extends JPanel {
             btnDelete.addActionListener(e -> deleteSelected());
             right.add(btnDelete);
         }
+=======
+>>>>>>> 362d8fd79eb8893b610ba4584ad9c88a07be73f9
         header.add(right, BorderLayout.EAST);
 
         UiStyler.styleTextField(txtSearch);
@@ -170,6 +185,7 @@ public class PnlRegistry<T> extends JPanel {
         }
     }
 
+<<<<<<< HEAD
     private int idOf(T value) {
         return ((Number) registry.row().apply(value)[0]).intValue();
     }
@@ -226,6 +242,8 @@ public class PnlRegistry<T> extends JPanel {
         }.execute();
     }
 
+=======
+>>>>>>> 362d8fd79eb8893b610ba4584ad9c88a07be73f9
     private void register() {
         T created = RegistrationDialog.show(this, registry);
         if (created != null) {

@@ -1,5 +1,6 @@
 package ec.edu.espe.bookstoreapp.model;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
@@ -17,6 +18,27 @@ public final class ReportFormat {
 
     public static String displayTimestamp() {
         return LocalDateTime.now().format(DISPLAY_FORMAT);
+    }
+
+    private static final DateTimeFormatter PERIOD_FORMAT = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+    /** Texto del periodo del reporte: "Periodo: 01/12/2026 al 15/12/2026", "desde ...", "hasta ..." o todo el historial. */
+    public static String period(LocalDate from, LocalDate to) {
+        if (from != null && to != null && from.isAfter(to)) {
+            LocalDate swap = from;
+            from = to;
+            to = swap;
+        }
+        if (from == null && to == null) {
+            return "Periodo: todo el historial";
+        }
+        if (from == null) {
+            return "Periodo: hasta el " + to.format(PERIOD_FORMAT);
+        }
+        if (to == null) {
+            return "Periodo: desde el " + from.format(PERIOD_FORMAT);
+        }
+        return "Periodo: " + from.format(PERIOD_FORMAT) + " al " + to.format(PERIOD_FORMAT);
     }
 
     public static String money(float value) {

@@ -1,12 +1,23 @@
 package ec.edu.espe.bookstoreapp.model;
 
+import com.mongodb.ConnectionString;
+import com.mongodb.ErrorCategory;
+import com.mongodb.MongoClientSettings;
+import com.mongodb.MongoWriteException;
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
 import com.mongodb.client.MongoCollection;
+import com.mongodb.client.model.Collation;
+import com.mongodb.client.model.CollationStrength;
+import com.mongodb.client.model.FindOneAndUpdateOptions;
 import com.mongodb.client.model.Filters;
+import com.mongodb.client.model.IndexOptions;
+import com.mongodb.client.model.Indexes;
 import com.mongodb.client.model.Projections;
 import com.mongodb.client.model.ReplaceOptions;
+import com.mongodb.client.model.ReturnDocument;
 import com.mongodb.client.model.Sorts;
+import com.mongodb.client.model.Updates;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
@@ -14,31 +25,217 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import org.bson.Document;
+import org.bson.conversions.Bson;
+
 
 public final class MongoStore {
-    private static final String URI = "mongodb+srv://jaolalla_db_user:%s@cluster0.qzrdwnw.mongodb.net/";
-    private static final String DATABASE = "Bookly";
+    private static final Logger LOGGER = Logger.getLogger(MongoStore.class.getName());
+    private static final String LEGACY_URI = "mongodb+srv://jaolalla_db_user:%s@cluster0.qzrdwnw.mongodb.net/";
+    private static final String DEFAULT_DATABASE = "Bookly";
+    private static final String COUNTERS = "Counters";
+    private static final Collation CASE_INSENSITIVE = Collation.builder()
+            .locale("es").collationStrength(CollationStrength.PRIMARY).build();
+
     private static MongoClient client;
+    private static boolean indexesChecked;
+    private static final List<String> INDEX_PROBLEMS = new ArrayList<>();
 
     private MongoStore() {
     }
 
+    private static String databaseName() {
+        String name = System.getenv("MONGODB_DATABASE");
+        return name == null || name.isBlank() ? DEFAULT_DATABASE : name.trim();
+    }
+
+    private static String connectionString() {
+        String uri = System.getenv("MONGODB_URI");
+        if (uri != null && !uri.isBlank()) {
+            return uri.trim();
+        }
+        String password = System.getenv("MONGODB_PASSWORD");
+        if (password == null || password.isBlank()) {
+            throw new IllegalStateException(
+                    "Falta configurar la conexión: define la variable de entorno MONGODB_URI (o MONGODB_PASSWORD).");
+        }
+        return LEGACY_URI.formatted(URLEncoder.encode(password, StandardCharsets.UTF_8));
+    }
+
     private static synchronized MongoClient client() {
         if (client == null) {
-            String password = System.getenv("MONGODB_PASSWORD");
-            if (password == null || password.isBlank()) {
-                throw new IllegalStateException("Falta la variable de entorno MONGODB_PASSWORD.");
+            ConnectionString uri;
+            try {
+                uri = new ConnectionString(connectionString());
+            } catch (IllegalArgumentException ex) {
+                throw new IllegalStateException(
+                        "La variable MONGODB_URI no tiene un formato válido (mongodb:// o mongodb+srv://).", ex);
             }
-            MongoClient created = MongoClients.create(URI.formatted(URLEncoder.encode(password, StandardCharsets.UTF_8)));
+            MongoClientSettings settings = MongoClientSettings.builder()
+                    .applyConnectionString(uri)
+                    .applyToClusterSettings(b -> b.serverSelectionTimeout(10, TimeUnit.SECONDS))
+                    .applyToSocketSettings(b -> b.connectTimeout(10, TimeUnit.SECONDS).readTimeout(15, TimeUnit.SECONDS))
+                    .applyToConnectionPoolSettings(b -> b.maxSize(10).minSize(1))
+                    .retryWrites(true)
+                    .build();
+            MongoClient created = MongoClients.create(settings);
             Runtime.getRuntime().addShutdownHook(new Thread(created::close));
             client = created;
         }
         return client;
     }
 
+    
+    public static void ping() {
+        client().getDatabase(databaseName()).runCommand(new Document("ping", 1));
+    }
+
     public static MongoCollection<Document> collection(String name) {
-        return client().getDatabase(DATABASE).getCollection(name);
+        MongoCollection<Document> target = client().getDatabase(databaseName()).getCollection(name);
+        ensureIndexes();
+        return target;
+    }
+
+    private static MongoCollection<Document> raw(String name) {
+        return client().getDatabase(databaseName()).getCollection(name);
+    }
+
+    
+    private static synchronized void ensureIndexes() {
+        if (indexesChecked) {
+            return;
+        }
+        client().getDatabase(databaseName()).runCommand(new Document("ping", 1));
+        indexesChecked = true;
+        unique("Books", "idProduct");
+        unique("Journals", "idProduct");
+        unique("Customers", "idCustomer");
+        unique("Suppliers", "idSupplier");
+        unique("Sales", "idSale");
+        unique("SaleDetails", "idDetail");
+        unique("Payments", "idPayment");
+        unique("Purchases", "idPurchase");
+        unique("PurchaseDetails", "idPurchaseDetail");
+        unique("Authors", "idAuthor");
+        unique("Editorials", "idEditorial");
+        unique("LiteraryGenres", "idLiteraryGenre");
+        unique("EducationalLevels", "idLevel");
+        unique("PaymentMethods", "idPaymentMethod");
+        unique("Accounts", "idAdmin");
+        uniqueName("Authors", "name");
+        uniqueName("Editorials", "nameEditorial");
+        uniqueName("LiteraryGenres", "literaryGenre");
+        uniqueName("EducationalLevels", "nameEducationalLevel");
+        uniqueName("PaymentMethods", "namePaymentMethod");
+        uniqueName("Suppliers", "nameSupplier");
+        uniqueName("Accounts", "userName");
+        plain("Books", "title");
+        plain("Journals", "title");
+        plain("Sales", "date");
+        plain("Purchases", "date");
+        plain("Customers", "name");
+    }
+
+    private static void unique(String collection, String field) {
+        createIndex(collection, Indexes.ascending(field), new IndexOptions().unique(true));
+    }
+
+    private static void uniqueName(String collection, String field) {
+        createIndex(collection, Indexes.ascending(field),
+                new IndexOptions().unique(true).collation(CASE_INSENSITIVE).sparse(true));
+    }
+
+    private static void plain(String collection, String field) {
+        createIndex(collection, Indexes.ascending(field), new IndexOptions());
+    }
+
+    private static void createIndex(String collection, Bson keys, IndexOptions options) {
+        try {
+            raw(collection).createIndex(keys, options);
+        } catch (com.mongodb.MongoTimeoutException | com.mongodb.MongoSocketException ex) {
+            indexesChecked = false; // se reintentara en la siguiente operacion
+            throw ex;
+        } catch (RuntimeException ex) {
+            synchronized (INDEX_PROBLEMS) {
+                INDEX_PROBLEMS.add(collection);
+            }
+            String message = ex.getMessage() == null ? ex.getClass().getSimpleName() : ex.getMessage();
+            String reason = message.contains("E11000")
+                    ? "hay nombres repetidos (se comparan sin distinguir mayusculas ni acentos)"
+                    : message.substring(0, Math.min(message.length(), 200));
+            // Una sola linea: el detalle completo del driver llenaba la consola con trazas enormes.
+            LOGGER.log(Level.WARNING, "No se pudo crear el indice unico de {0} {1}: {2}. "
+                    + "Se corrige solo al iniciar sesion o con CatalogMigration --apply.",
+                    new Object[]{collection, keys, reason});
+        }
+    }
+
+    /** Indica si algun indice unico no pudo crearse (normalmente por nombres duplicados en un catalogo). */
+    public static boolean hasIndexProblems() {
+        synchronized (INDEX_PROBLEMS) {
+            return !INDEX_PROBLEMS.isEmpty();
+        }
+    }
+
+    /** Vuelve a intentar crear los indices, por ejemplo despues de fusionar duplicados. */
+    public static synchronized void retryIndexes() {
+        synchronized (INDEX_PROBLEMS) {
+            INDEX_PROBLEMS.clear();
+        }
+        indexesChecked = false;
+        ensureIndexes();
+    }
+
+    
+    public static int nextId(String sequence, String... collectionAndIdField) {
+        MongoCollection<Document> counters = raw(COUNTERS);
+        long max = 0;
+        for (int i = 0; i + 1 < collectionAndIdField.length; i += 2) {
+            Document last = raw(collectionAndIdField[i]).find()
+                    .sort(Sorts.descending(collectionAndIdField[i + 1])).limit(1).first();
+            if (last != null) {
+                max = Math.max(max, integer(last, collectionAndIdField[i + 1]));
+            }
+        }
+        try {
+            counters.updateOne(Filters.eq("_id", sequence), Updates.setOnInsert("seq", max),
+                    new com.mongodb.client.model.UpdateOptions().upsert(true));
+        } catch (MongoWriteException ex) {
+            if (ex.getError().getCategory() != ErrorCategory.DUPLICATE_KEY) {
+                throw ex;
+            }
+        }
+        Document updated = counters.findOneAndUpdate(Filters.eq("_id", sequence), Updates.inc("seq", 1),
+                new FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER));
+        return updated == null ? 1 : integer(updated, "seq");
+    }
+
+    
+    public static boolean adjust(String collection, String idField, int id, String field, int delta) {
+        Bson filter = delta < 0
+                ? Filters.and(Filters.eq(idField, id), Filters.gte(field, -delta))
+                : Filters.eq(idField, id);
+        return collection(collection).updateOne(filter, Updates.inc(field, delta)).getMatchedCount() > 0;
+    }
+
+    
+    public static Document findByName(String collection, String field, String value) {
+        return collection(collection).find(Filters.eq(field, value)).collation(CASE_INSENSITIVE).first();
+    }
+
+    public static boolean isDuplicateKey(RuntimeException ex) {
+        return ex instanceof MongoWriteException write && write.getError().getCategory() == ErrorCategory.DUPLICATE_KEY;
+    }
+
+    public static ArrayList<Document> find(String collection, String idField, Bson filter) {
+        ArrayList<Document> documents = new ArrayList<>();
+        for (Document document : collection(collection).find(filter).sort(Sorts.ascending(idField))) {
+            documents.add(document);
+        }
+        return documents;
     }
 
     public static ArrayList<Document> findAll(String collection, String idField) {
@@ -82,9 +279,23 @@ public final class MongoStore {
         }
     }
 
+    
+    private static Integer toInteger(Object value) {
+        if (value instanceof Number number) {
+            return number.intValue();
+        }
+        if (value instanceof String text && !text.isBlank()) {
+            try {
+                return (int) Double.parseDouble(text.trim());
+            } catch (NumberFormatException ex) {
+                LOGGER.log(Level.WARNING, "Valor numerico no valido en MongoDB: {0}", text);
+            }
+        }
+        return null;
+    }
+
     public static Integer reference(Document document, String key) {
-        Number value = document.get(key, Number.class);
-        return value == null ? null : value.intValue();
+        return toInteger(document.get(key));
     }
 
     public static void collect(Collection<Integer> target, Document document, String key) {
@@ -100,25 +311,89 @@ public final class MongoStore {
     }
 
     public static float decimal(Document document, String key) {
-        Number value = document.get(key, Number.class);
-        return value == null ? 0.0f : value.floatValue();
+        Object value = document.get(key);
+        if (value instanceof Number number) {
+            return number.floatValue();
+        }
+        if (value instanceof String text && !text.isBlank()) {
+            try {
+                return Float.parseFloat(text.trim().replace(',', '.'));
+            } catch (NumberFormatException ex) {
+                LOGGER.log(Level.WARNING, "Valor decimal no valido en MongoDB ({0}): {1}", new Object[]{key, text});
+            }
+        }
+        return 0.0f;
     }
 
     public static String text(Document document, String key) {
-        return document.getString(key);
+        Object value = document.get(key);
+        return value == null ? null : value.toString();
     }
 
     public static LocalDate date(Document document, String key) {
-        String value = document.getString(key);
-        return value == null || value.isBlank() ? null : LocalDate.parse(value);
+        return toDate(document.get(key));
+    }
+
+    private static LocalDate toDate(Object value) {
+        if (value instanceof java.util.Date date) {
+            return date.toInstant().atZone(java.time.ZoneOffset.UTC).toLocalDate();
+        }
+        if (value instanceof String text && !text.isBlank()) {
+            try {
+                return LocalDate.parse(text.trim().length() > 10 ? text.trim().substring(0, 10) : text.trim());
+            } catch (java.time.format.DateTimeParseException ex) {
+                LOGGER.log(Level.WARNING, "Fecha no valida en MongoDB: {0}", text);
+            }
+        }
+        return null;
     }
 
     public static List<Integer> ids(Document document, String key) {
-        return document.getList(key, Integer.class, new ArrayList<>());
+        List<Integer> result = new ArrayList<>();
+        if (document.get(key) instanceof List<?> values) {
+            for (Object value : values) {
+                Integer id = toInteger(value);
+                if (id != null) {
+                    result.add(id);
+                }
+            }
+        }
+        return result;
     }
 
-    public static List<String> texts(Document document, String key) {
-        return document.getList(key, String.class, new ArrayList<>());
+    public static List<LocalDate> dates(Document document, String key) {
+        List<LocalDate> result = new ArrayList<>();
+        if (document.get(key) instanceof List<?> values) {
+            for (Object value : values) {
+                LocalDate date = toDate(value);
+                if (date != null) {
+                    result.add(date);
+                }
+            }
+        }
+        return result;
+    }
+
+    
+    public static List<Document> documents(Document document, String key) {
+        List<Document> result = new ArrayList<>();
+        if (document.get(key) instanceof List<?> values) {
+            for (Object value : values) {
+                if (value instanceof Document child) {
+                    result.add(child);
+                }
+            }
+        }
+        return result;
+    }
+
+    public static Document document(Document document, String key) {
+        return document.get(key) instanceof Document child ? child : null;
+    }
+
+    
+    public static void push(String collection, String idField, int id, String field, Object value) {
+        collection(collection).updateOne(Filters.eq(idField, id), Updates.push(field, value));
     }
 
     public static double number(float value) {

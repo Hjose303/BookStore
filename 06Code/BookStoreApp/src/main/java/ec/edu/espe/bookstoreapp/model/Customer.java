@@ -7,6 +7,9 @@ public class Customer {
     private static int idCurrent = 1;
     private int idCustomer;
     private String name;
+    private String idNumber;
+    private String email;
+    private String phone;
     private ArrayList<LocalDate> visitHistory;
 
     public Customer() {
@@ -18,6 +21,37 @@ public class Customer {
         this.idCustomer = idCurrent++;
         this.name = name;
         this.visitHistory = new ArrayList<>();
+    }
+
+    public Customer(String name, String idNumber, String email, String phone) {
+        this(name);
+        this.idNumber = idNumber;
+        this.email = email;
+        this.phone = phone;
+    }
+
+    public String getIdNumber() {
+        return idNumber;
+    }
+
+    public void setIdNumber(String idNumber) {
+        this.idNumber = idNumber;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
     }
 
     public void addVisitDate(LocalDate date) {

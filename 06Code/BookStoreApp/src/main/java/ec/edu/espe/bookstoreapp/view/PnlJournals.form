@@ -185,7 +185,7 @@
             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="ff" green="ff" red="ff" type="rgb"/>
             </Property>
-            <Property name="text" type="java.lang.String" value="Monstrando 0 de 0 revistas"/>
+            <Property name="text" type="java.lang.String" value="Mostrando 0 de 0 revistas"/>
           </Properties>
         </Component>
       </SubComponents>

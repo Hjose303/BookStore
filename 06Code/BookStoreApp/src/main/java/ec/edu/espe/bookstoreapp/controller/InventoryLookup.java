@@ -36,7 +36,7 @@ final class InventoryLookup {
     static Product pick(List<? extends Product> inventory, int index) throws InvalidValueException {
         Product selected = inventory.get(index);
         if (selected == null) {
-            throw new InvalidValueException("El producto seleccionado no es valido.");
+            throw new InvalidValueException("El producto seleccionado no es válido.");
         }
         return selected;
     }

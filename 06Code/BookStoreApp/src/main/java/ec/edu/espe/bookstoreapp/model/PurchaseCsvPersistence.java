@@ -10,6 +10,11 @@ public class PurchaseCsvPersistence {
     private static final Path REPORT_DIRECTORY = Path.of("reports");
 
     public static Path generatePurchaseReport(List<Purchase> purchases) throws IOException {
+        return generatePurchaseReport(purchases, null, null);
+    }
+
+    public static Path generatePurchaseReport(List<Purchase> purchases, LocalDate from, LocalDate to)
+            throws IOException {
         if (purchases == null || purchases.isEmpty()) {
             throw new IllegalArgumentException("La lista de compras no puede estar vacía.");
         }
@@ -17,7 +22,8 @@ public class PurchaseCsvPersistence {
         try (CsvReportFile csv = CsvReportFile.create(REPORT_DIRECTORY, "reporte_compras_")) {
             CSVPrinter printer = csv.printer();
 
-            printer.printRecord("REPORTE HISTORICO DE COMPRAS - ADQUISICIONES");
+            printer.printRecord("REPORTE DE COMPRAS - ADQUISICIONES");
+            printer.printRecord(ReportFormat.period(from, to));
             printer.println();
 
             printer.printRecord(
