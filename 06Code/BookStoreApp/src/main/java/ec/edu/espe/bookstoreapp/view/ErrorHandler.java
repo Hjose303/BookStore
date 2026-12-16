@@ -53,7 +53,7 @@ public final class ErrorHandler {
         }
         LOGGER.log(Level.SEVERE, action, cause);
         if (cause instanceof MongoSecurityException) {
-            return "La base de datos rechazó las credenciales. Revisa el usuario y la clave en MONGODB_URI.";
+            return "La base de datos rechazó las credenciales. Revisa el usuario y la clave de la conexión.";
         }
         if (cause instanceof MongoTimeoutException || cause instanceof MongoSocketException) {
             return "Sin conexión con la base de datos. Revisa tu internet e inténtalo de nuevo.";

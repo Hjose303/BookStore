@@ -35,6 +35,7 @@ import org.bson.conversions.Bson;
 public final class MongoStore {
     private static final Logger LOGGER = Logger.getLogger(MongoStore.class.getName());
     private static final String LEGACY_URI = "mongodb+srv://jaolalla_db_user:%s@cluster0.qzrdwnw.mongodb.net/";
+    private static final String DEFAULT_PASSWORD = "OOP";
     private static final String DEFAULT_DATABASE = "Bookly";
     private static final String COUNTERS = "Counters";
     private static final Collation CASE_INSENSITIVE = Collation.builder()
@@ -59,8 +60,7 @@ public final class MongoStore {
         }
         String password = System.getenv("MONGODB_PASSWORD");
         if (password == null || password.isBlank()) {
-            throw new IllegalStateException(
-                    "Falta configurar la conexión: define la variable de entorno MONGODB_URI (o MONGODB_PASSWORD).");
+            password = DEFAULT_PASSWORD;
         }
         return LEGACY_URI.formatted(URLEncoder.encode(password, StandardCharsets.UTF_8));
     }
