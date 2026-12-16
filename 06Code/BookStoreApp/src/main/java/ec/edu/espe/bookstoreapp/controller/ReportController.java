@@ -55,36 +55,96 @@ public class ReportController {
                 : customer.getVisitHistory().size();
     }
 
-    public Path exportPurchasesReportCsv() throws InvalidValueException, IOException {
-        ArrayList<Purchase> purchases = DataStore.getPurchases();
-        if (purchases.isEmpty()) {
-            throw new InvalidValueException("No hay compras registradas para generar el reporte.");
+    /** Rango de fechas elegido por el usuario; un extremo nulo significa "sin limite". */
+    public record DateRange(LocalDate from, LocalDate to) {
+        public boolean isUnbounded() {
+            return from == null && to == null;
         }
-        return PurchaseCsvPersistence.generatePurchaseReport(purchases);
+    }
+
+    public Path exportPurchasesReportCsv() throws InvalidValueException, IOException {
+        return exportPurchasesReportCsv(null, null);
     }
 
     public Path exportPurchasesReportPdf() throws InvalidValueException, IOException {
-        ArrayList<Purchase> purchases = DataStore.getPurchases();
-        if (purchases.isEmpty()) {
-            throw new InvalidValueException("No hay compras registradas para generar el reporte.");
-        }
-        return PurchasePdfPersistence.generatePurchaseReport(purchases);
+        return exportPurchasesReportPdf(null, null);
     }
 
-        public Path exportSalesReportCsv() throws InvalidValueException, IOException {
-        return SaleCsvPersistence.generateSalesReport(loadSalesForReport());
+    public Path exportSalesReportCsv() throws InvalidValueException, IOException {
+        return exportSalesReportCsv(null, null);
     }
 
     public Path exportSalesReportPdf() throws InvalidValueException, IOException {
-        return SalePdfPersistence.generateSalesReport(loadSalesForReport());
+        return exportSalesReportPdf(null, null);
     }
 
-    private ArrayList<Sale> loadSalesForReport() throws InvalidValueException {
+    public Path exportPurchasesReportCsv(LocalDate from, LocalDate to) throws InvalidValueException, IOException {
+        return PurchaseCsvPersistence.generatePurchaseReport(purchasesInRange(from, to), from, to);
+    }
+
+    public Path exportPurchasesReportPdf(LocalDate from, LocalDate to) throws InvalidValueException, IOException {
+        return PurchasePdfPersistence.generatePurchaseReport(purchasesInRange(from, to), from, to);
+    }
+
+    public Path exportSalesReportCsv(LocalDate from, LocalDate to) throws InvalidValueException, IOException {
+        return SaleCsvPersistence.generateSalesReport(salesInRange(from, to), from, to);
+    }
+
+    public Path exportSalesReportPdf(LocalDate from, LocalDate to) throws InvalidValueException, IOException {
+        return SalePdfPersistence.generateSalesReport(salesInRange(from, to), from, to);
+    }
+
+    private ArrayList<Sale> salesInRange(LocalDate from, LocalDate to) throws InvalidValueException {
+        validateRange(from, to);
         DataStore.refresh();
-        ArrayList<Sale> sales = DataStore.getSales();
-        if (sales.isEmpty()) {
-            throw new InvalidValueException("No hay ventas registradas para generar el reporte.");
+        ArrayList<Sale> selected = new ArrayList<>();
+        for (Sale sale : DataStore.getSales()) {
+            if (sale != null && isInRange(sale.getDate(), from, to)) {
+                selected.add(sale);
+            }
         }
-        return sales;
+        selected.sort(Comparator.comparing(Sale::getDate, Comparator.nullsLast(Comparator.naturalOrder())));
+        if (selected.isEmpty()) {
+            throw new InvalidValueException(emptyMessage("ventas", from, to));
+        }
+        return selected;
+    }
+
+    private ArrayList<Purchase> purchasesInRange(LocalDate from, LocalDate to) throws InvalidValueException {
+        validateRange(from, to);
+        DataStore.refresh();
+        ArrayList<Purchase> selected = new ArrayList<>();
+        for (Purchase purchase : DataStore.getPurchases()) {
+            if (purchase != null && isInRange(purchase.getDate(), from, to)) {
+                selected.add(purchase);
+            }
+        }
+        selected.sort(Comparator.comparing(Purchase::getDate, Comparator.nullsLast(Comparator.naturalOrder())));
+        if (selected.isEmpty()) {
+            throw new InvalidValueException(emptyMessage("compras", from, to));
+        }
+        return selected;
+    }
+
+    private static void validateRange(LocalDate from, LocalDate to) throws InvalidValueException {
+        if (from != null && to != null && from.isAfter(to)) {
+            throw new InvalidValueException("La fecha \"Desde\" no puede ser posterior a la fecha \"Hasta\".");
+        }
+    }
+
+    /** Los extremos son inclusivos; si hay un limite, una fecha desconocida no entra en el reporte. */
+    private static boolean isInRange(LocalDate date, LocalDate from, LocalDate to) {
+        if (from == null && to == null) {
+            return true;
+        }
+        return date != null && (from == null || !date.isBefore(from)) && (to == null || !date.isAfter(to));
+    }
+
+    private static String emptyMessage(String what, LocalDate from, LocalDate to) {
+        if (from == null && to == null) {
+            return "No hay " + what + " registradas para generar el reporte.";
+        }
+        return "No hay " + what + " en el período seleccionado.\n" + ec.edu.espe.bookstoreapp.model.ReportFormat
+                .period(from, to);
     }
 }

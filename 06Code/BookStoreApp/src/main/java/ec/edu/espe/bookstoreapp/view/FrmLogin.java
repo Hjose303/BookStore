@@ -249,6 +249,10 @@ public class FrmLogin extends javax.swing.JFrame {
                 if (!authController.authenticateWithRetry(userName, password)) {
                     return false;
                 }
+                if (ec.edu.espe.bookstoreapp.model.MongoStore.hasIndexProblems()) {
+                    publish("Corrigiendo catálogos...");
+                    ec.edu.espe.bookstoreapp.controller.CatalogMigration.repairAndReindex();
+                }
                 publish("Cargando datos...");
                 ec.edu.espe.bookstoreapp.controller.DataStore.load();
                 return true;

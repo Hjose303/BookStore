@@ -16,12 +16,16 @@ import org.apache.pdfbox.pdmodel.PDDocument;
 public class SalePdfPersistence {
     private static final Path REPORT_DIRECTORY = Path.of("reports");
     private static final float[] COL_X = {40f, 100f, 215f, 285f, 365f, 415f, 600f, 650f, 720f};
-    private static final String TITLE = "REPORTE HISTÓRICO DE VENTAS";
+    private static final String TITLE = "REPORTE DE VENTAS";
     private static final String[] HEADERS = {
         "Fecha", "Cliente", "Tipo venta", "Pago", "Tipo", "Producto", "Cant.", "P. unit.", "Subtotal"
     };
 
     public static Path generateSalesReport(List<Sale> sales) throws IOException {
+        return generateSalesReport(sales, null, null);
+    }
+
+    public static Path generateSalesReport(List<Sale> sales, LocalDate from, LocalDate to) throws IOException {
         if (sales == null || sales.isEmpty()) {
             throw new IllegalArgumentException("La lista de ventas no puede estar vacía.");
         }
@@ -31,7 +35,7 @@ public class SalePdfPersistence {
                 "reporte_ventas_" + ReportFormat.fileTimestamp() + ".pdf");
 
         try (PDDocument document = new PDDocument()) {
-            PdfReportCursor cursor = new PdfReportCursor(document, TITLE, HEADERS, COL_X);
+            PdfReportCursor cursor = new PdfReportCursor(document, TITLE, ReportFormat.period(from, to), HEADERS, COL_X);
             cursor.newPage(true);
 
             float grandTotal = 0f;

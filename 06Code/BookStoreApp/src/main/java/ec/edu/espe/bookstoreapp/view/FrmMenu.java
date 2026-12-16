@@ -141,29 +141,49 @@ public class FrmMenu extends javax.swing.JFrame {
     }
 
     private void exportPurchasesReportCsv() {
+        var range = ReportRangeDialog.ask(this, "Reporte de compras (CSV)");
+        if (range == null) {
+            return;
+        }
         ReportExporter.export(this, logger,
-                () -> new ec.edu.espe.bookstoreapp.controller.ReportController().exportPurchasesReportCsv(),
+                () -> new ec.edu.espe.bookstoreapp.controller.ReportController()
+                        .exportPurchasesReportCsv(range.from(), range.to()),
                 "Guardar reporte de compras", "Reporte de compras",
                 "No se pudo generar el reporte de compras");
     }
 
     private void exportPurchasesReportPdf() {
+        var range = ReportRangeDialog.ask(this, "Reporte de compras (PDF)");
+        if (range == null) {
+            return;
+        }
         ReportExporter.export(this, logger,
-                () -> new ec.edu.espe.bookstoreapp.controller.ReportController().exportPurchasesReportPdf(),
+                () -> new ec.edu.espe.bookstoreapp.controller.ReportController()
+                        .exportPurchasesReportPdf(range.from(), range.to()),
                 "Guardar reporte de compras (PDF)", "Reporte de compras",
                 "No se pudo generar el reporte de compras en PDF");
     }
 
     private void exportSalesReportCsv() {
+        var range = ReportRangeDialog.ask(this, "Reporte de ventas (CSV)");
+        if (range == null) {
+            return;
+        }
         ReportExporter.export(this, logger,
-                () -> new ec.edu.espe.bookstoreapp.controller.ReportController().exportSalesReportCsv(),
+                () -> new ec.edu.espe.bookstoreapp.controller.ReportController()
+                        .exportSalesReportCsv(range.from(), range.to()),
                 "Guardar reporte de ventas", "Reporte de ventas",
                 "No se pudo generar el reporte de ventas");
     }
 
     private void exportSalesReportPdf() {
+        var range = ReportRangeDialog.ask(this, "Reporte de ventas (PDF)");
+        if (range == null) {
+            return;
+        }
         ReportExporter.export(this, logger,
-                () -> new ec.edu.espe.bookstoreapp.controller.ReportController().exportSalesReportPdf(),
+                () -> new ec.edu.espe.bookstoreapp.controller.ReportController()
+                        .exportSalesReportPdf(range.from(), range.to()),
                 "Guardar reporte de ventas (PDF)", "Reporte de ventas",
                 "No se pudo generar el reporte de ventas en PDF");
     }

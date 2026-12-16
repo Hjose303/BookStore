@@ -42,6 +42,7 @@ public final class MongoStore {
 
     private static MongoClient client;
     private static boolean indexesChecked;
+    private static final List<String> INDEX_PROBLEMS = new ArrayList<>();
 
     private MongoStore() {
     }
@@ -158,9 +159,34 @@ public final class MongoStore {
             indexesChecked = false; // se reintentara en la siguiente operacion
             throw ex;
         } catch (RuntimeException ex) {
-            LOGGER.log(Level.WARNING, "No se pudo crear el indice de " + collection + " (" + keys
-                    + "). Si hay duplicados, ejecute CatalogMigration.", ex);
+            synchronized (INDEX_PROBLEMS) {
+                INDEX_PROBLEMS.add(collection);
+            }
+            String message = ex.getMessage() == null ? ex.getClass().getSimpleName() : ex.getMessage();
+            String reason = message.contains("E11000")
+                    ? "hay nombres repetidos (se comparan sin distinguir mayusculas ni acentos)"
+                    : message.substring(0, Math.min(message.length(), 200));
+            // Una sola linea: el detalle completo del driver llenaba la consola con trazas enormes.
+            LOGGER.log(Level.WARNING, "No se pudo crear el indice unico de {0} {1}: {2}. "
+                    + "Se corrige solo al iniciar sesion o con CatalogMigration --apply.",
+                    new Object[]{collection, keys, reason});
         }
+    }
+
+    /** Indica si algun indice unico no pudo crearse (normalmente por nombres duplicados en un catalogo). */
+    public static boolean hasIndexProblems() {
+        synchronized (INDEX_PROBLEMS) {
+            return !INDEX_PROBLEMS.isEmpty();
+        }
+    }
+
+    /** Vuelve a intentar crear los indices, por ejemplo despues de fusionar duplicados. */
+    public static synchronized void retryIndexes() {
+        synchronized (INDEX_PROBLEMS) {
+            INDEX_PROBLEMS.clear();
+        }
+        indexesChecked = false;
+        ensureIndexes();
     }
 
     

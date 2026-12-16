@@ -8,6 +8,8 @@ import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import org.bson.Document;
 
 public final class CatalogMigration {
@@ -26,7 +28,43 @@ public final class CatalogMigration {
                     List.<String[]>of(new String[]{"Payments", "idPaymentMethod"},
                             new String[]{"Sales", "payment.idPaymentMethod"})));
 
+    private static final Logger LOGGER = Logger.getLogger(CatalogMigration.class.getName());
+    private static final String BACKUPS = "CatalogBackups";
+
     private CatalogMigration() {
+    }
+
+
+    public static void repairAndReindex() {
+        if (!MongoStore.hasIndexProblems()) {
+            return;
+        }
+        try {
+            int groups = 0;
+            for (Catalog catalog : CATALOGS) {
+                groups += migrate(catalog, true);
+            }
+            MongoStore.retryIndexes();
+            LOGGER.log(Level.INFO, "Catalogos reparados: {0} grupo(s) de duplicados fusionados.", groups);
+        } catch (RuntimeException ex) {
+            LOGGER.log(Level.WARNING, "No se pudo reparar los catalogos automaticamente; "
+                    + "ejecute CatalogMigration --apply.", ex);
+        }
+    }
+
+    /** Clave de comparacion equivalente al indice (sin mayusculas ni acentos), pero la ñ sigue siendo otra letra. */
+    private static String key(String text) {
+        return text == null ? "" : TextSearch.normalize(text.replace('ñ', '\u0001').replace('Ñ', '\u0001'));
+    }
+
+    private static void backup(String collection, List<Document> removed) {
+        List<Document> copies = new ArrayList<>();
+        for (Document document : removed) {
+            copies.add(new Document("collection", collection)
+                    .append("backedUpAt", new java.util.Date())
+                    .append("document", document));
+        }
+        MongoStore.collection(BACKUPS).insertMany(copies);
     }
 
     public static void main(String[] args) {
@@ -43,7 +81,10 @@ public final class CatalogMigration {
     private static int migrate(Catalog catalog, boolean apply) {
         Map<String, List<Document>> byName = new LinkedHashMap<>();
         for (Document document : MongoStore.findAll(catalog.collection(), catalog.idField())) {
-            String key = TextSearch.normalize(MongoStore.text(document, catalog.nameField()));
+            String key = key(MongoStore.text(document, catalog.nameField()));
+            if (key.isEmpty()) {
+                continue; 
+            }
             byName.computeIfAbsent(key, k -> new ArrayList<>()).add(document);
         }
         int groups = 0;
@@ -52,7 +93,7 @@ public final class CatalogMigration {
                 continue;
             }
             groups++;
-            int keep = MongoStore.integer(group.get(0), catalog.idField()); // viene ordenado por id ascendente
+            int keep = MongoStore.integer(group.get(0), catalog.idField()); 
             List<Integer> duplicates = new ArrayList<>();
             for (int i = 1; i < group.size(); i++) {
                 duplicates.add(MongoStore.integer(group.get(i), catalog.idField()));
@@ -62,6 +103,7 @@ public final class CatalogMigration {
             if (!apply) {
                 continue;
             }
+            backup(catalog.collection(), group.subList(1, group.size()));
             for (String[] reference : catalog.references()) {
                 repoint(reference[0], reference[1], keep, duplicates);
             }
