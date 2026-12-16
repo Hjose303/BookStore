@@ -4,11 +4,25 @@ import java.awt.BorderLayout;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 import javax.swing.JLabel;
+import ec.edu.espe.bookstoreapp.model.UserProfile;
 
 public class FrmMenu extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmMenu.class.getName());
 
+    private final UserProfile profile;
+    private final String userName;
+    private final java.util.ArrayList<JPanel> history = new java.util.ArrayList<>();
+    private int historyIndex = -1;
+    private javax.swing.JButton btnBack;
+    private javax.swing.JButton btnForward;
+
     public FrmMenu() {
+        this(UserProfile.ADMINISTRADOR, "");
+    }
+
+    public FrmMenu(UserProfile profile, String userName) {
+        this.profile = profile == null ? UserProfile.ADMINISTRADOR : profile;
+        this.userName = userName == null ? "" : userName;
         initComponents();
 
         ec.edu.espe.bookstoreapp.controller.DataStore.load();
@@ -17,7 +31,7 @@ public class FrmMenu extends javax.swing.JFrame {
         Content.setBackground(BooklyTheme.BACKGROUND);
 
         javax.swing.ImageIcon icon = new javax.swing.ImageIcon(
-                getClass().getResource("/images/logo.PNG")
+                getClass().getResource("/images/logo.png")
         );
 
         java.awt.Image img = icon.getImage().getScaledInstance(
@@ -29,7 +43,7 @@ public class FrmMenu extends javax.swing.JFrame {
         lblBookStoreLogo.setHorizontalAlignment(SwingConstants.CENTER);
 
         javax.swing.ImageIcon iconBookly = new javax.swing.ImageIcon(
-                getClass().getResource("/images/booklyLogo.PNG")
+                getClass().getResource("/images/booklyLogo.png")
         );
 
         java.awt.Image imgBookly = iconBookly.getImage().getScaledInstance(
@@ -65,7 +79,11 @@ public class FrmMenu extends javax.swing.JFrame {
 
         centerPanel.setBackground(BooklyTheme.BACKGROUND);
 
-        centerPanel.add(jPanel1, BorderLayout.NORTH);
+        JPanel top = new JPanel(new BorderLayout());
+        top.setBackground(BooklyTheme.BACKGROUND);
+        top.add(jPanel1, BorderLayout.NORTH);
+        top.add(createNavigationBar(), BorderLayout.SOUTH);
+        centerPanel.add(top, BorderLayout.NORTH);
         centerPanel.add(Content, BorderLayout.CENTER);
 
         JPanel mainPanel = new JPanel(new BorderLayout());
@@ -84,6 +102,7 @@ public class FrmMenu extends javax.swing.JFrame {
 
         revalidate();
         repaint();
+        showHome();
     }
 
     private JPanel createSidebar() {
@@ -95,74 +114,200 @@ public class FrmMenu extends javax.swing.JFrame {
 
         SidebarParts.addButton(sidebar, "⌂", "Panel principal", () -> showHome());
 
-        SidebarParts.addSeparator(sidebar);
-
+        // El menú cambia según el perfil de la sesión (ver UserProfile).
         SidebarSection management = new SidebarSection("GESTIÓN", false);
         management.addButton("▤", "Consultar libros", () -> showPanel(new PnlBooks()));
         management.addButton("▧", "Consultar revistas", () -> showPanel(new PnlJournals()));
-        management.addButton("🛒", "Nueva venta", () -> showPanel(new PnlNewSale()));
-        management.addButton("▣", "Registrar compra", () -> showPanel(new PnlPurchase()));
-        sidebar.add(management);
+        if (profile.canSell()) {
+            management.addButton("🛒", "Nueva venta", () -> showPanel(new PnlNewSale()));
+        }
+        if (profile.canManageInventory()) {
+            management.addButton("▣", "Registrar compra", () -> showPanel(new PnlPurchase()));
+        }
+        addSection(sidebar, management);
 
-        SidebarParts.addSeparator(sidebar);
+        if (profile.canManageInventory()) {
+            SidebarSection inventory = new SidebarSection("INVENTARIO", false);
+            inventory.addButton("+", "Agregar libro", () -> showPanel(new PnlAddBook()));
+            inventory.addButton("+", "Agregar revista", () -> showPanel(new PnlAddJournals()));
+            inventory.addButton("✎", "Editar o eliminar libros", () -> showPanel(
+                    new PnlRegistry<>(ec.edu.espe.bookstoreapp.controller.Registries.books(), false, true)));
+            inventory.addButton("✎", "Editar o eliminar revistas", () -> showPanel(
+                    new PnlRegistry<>(ec.edu.espe.bookstoreapp.controller.Registries.journals(), false, true)));
+            addSection(sidebar, inventory);
+        }
 
-        SidebarSection inventory = new SidebarSection("INVENTARIO", false);
-        inventory.addButton("+", "Agregar libro", () -> showPanel(new PnlAddBook()));
-        inventory.addButton("+", "Agregar revista", () -> showPanel(new PnlAddJournals()));
-        sidebar.add(inventory);
-
-        SidebarParts.addSeparator(sidebar);
+        SidebarSection records = new SidebarSection("REGISTROS", false);
+        boolean hasRecords = false;
+        for (ec.edu.espe.bookstoreapp.controller.Registry<?> registry
+                : ec.edu.espe.bookstoreapp.controller.Registries.all()) {
+            boolean customersForSeller = profile.canSell() && "Clientes".equals(registry.title());
+            if (profile.canManageInventory() || customersForSeller) {
+                records.addButton("+", registry.title(), () -> showRegistry(registry));
+                hasRecords = true;
+            }
+        }
+        if (hasRecords) {
+            addSection(sidebar, records);
+        }
 
         SidebarSection reports = new SidebarSection("REPORTES", false);
-        reports.addButton("▥", "Estado económico", () -> showPanel(new PnlEconomicStatus()));
+        if (profile.canSeeReports()) {
+            reports.addButton("▥", "Estado económico", () -> showPanel(new PnlEconomicStatus()));
+        }
         reports.addButton("♙", "Frecuencia de clientes", () -> showPanel(new PnlCustomers()));
-        reports.addButton("▤", "Reporte de compras (CSV)", this::exportPurchasesReportCsv);
-        reports.addButton("▤", "Reporte de compras (PDF)", this::exportPurchasesReportPdf);
+        if (profile.canSeeReports()) {
+            reports.addButton("▤", "Reporte de compras (CSV)", this::exportPurchasesReportCsv);
+            reports.addButton("▤", "Reporte de compras (PDF)", this::exportPurchasesReportPdf);
+        }
         reports.addButton("▤", "Reporte de ventas (CSV)", this::exportSalesReportCsv);
         reports.addButton("▤", "Reporte de ventas (PDF)", this::exportSalesReportPdf);
-        sidebar.add(reports);
+        addSection(sidebar, reports);
 
         sidebar.add(javax.swing.Box.createVerticalGlue());
 
         SidebarParts.addSeparator(sidebar);
 
-        SidebarParts.addButton(sidebar, "↪", "Salir", () -> System.exit(0));
+        SidebarParts.addButton(sidebar, "⇦", "Cerrar sesión", this::logout);
+        SidebarParts.addButton(sidebar, "↪", "Salir", this::confirmExit);
 
         return sidebar;
     }
 
+    private void addSection(JPanel sidebar, SidebarSection section) {
+        SidebarParts.addSeparator(sidebar);
+        sidebar.add(section);
+    }
+
+    private JPanel createNavigationBar() {
+        JPanel bar = new JPanel(new BorderLayout());
+        bar.setBackground(BooklyTheme.BACKGROUND);
+        bar.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 0, BooklyTheme.BORDER));
+
+        JPanel left = new JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 8, 6));
+        left.setOpaque(false);
+        btnBack = new javax.swing.JButton("◀ Atrás");
+        UiStyler.styleButton(btnBack, BooklyTheme.NEUTRAL_BUTTON, 6, 14);
+        btnBack.addActionListener(e -> goBack());
+        btnForward = new javax.swing.JButton("Adelante ▶");
+        UiStyler.styleButton(btnForward, BooklyTheme.NEUTRAL_BUTTON, 6, 14);
+        btnForward.addActionListener(e -> goForward());
+        javax.swing.JButton btnHome = new javax.swing.JButton("⌂ Inicio");
+        UiStyler.styleButton(btnHome, BooklyTheme.NEUTRAL_BUTTON, 6, 14);
+        btnHome.addActionListener(e -> showHome());
+        left.add(btnBack);
+        left.add(btnForward);
+        left.add(btnHome);
+
+        JPanel right = new JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 10, 6));
+        right.setOpaque(false);
+        JLabel lblUser = new JLabel((userName.isEmpty() ? "" : "Usuario: " + userName + "   |   ")
+                + "Perfil: " + profile.getLabel());
+        UiStyler.styleLabel(lblUser, java.awt.Font.PLAIN, 13, BooklyTheme.TEXT_SECONDARY);
+        javax.swing.JButton btnExitNav = new javax.swing.JButton("Salir");
+        UiStyler.styleButton(btnExitNav, BooklyTheme.DANGER, 6, 14);
+        btnExitNav.addActionListener(e -> confirmExit());
+        right.add(lblUser);
+        right.add(btnExitNav);
+
+        bar.add(left, BorderLayout.WEST);
+        bar.add(right, BorderLayout.EAST);
+        return bar;
+    }
+
+    private JPanel createHomePanel() {
+        JPanel home = new JPanel(new java.awt.GridBagLayout());
+        home.setBackground(BooklyTheme.BACKGROUND);
+        JLabel welcome = new JLabel("<html><div style='text-align:center'>Bienvenido"
+                + (userName.isEmpty() ? "" : ", " + userName)
+                + "<br><span style='font-size:13px'>Perfil: " + profile.getLabel()
+                + " · Use el menú lateral para comenzar</span></div></html>", SwingConstants.CENTER);
+        UiStyler.styleLabel(welcome, java.awt.Font.BOLD, 24, BooklyTheme.TEXT);
+        home.add(welcome);
+        return home;
+    }
+
+    private void goBack() {
+        if (historyIndex > 0) {
+            historyIndex--;
+            display(history.get(historyIndex));
+        }
+    }
+
+    private void goForward() {
+        if (historyIndex < history.size() - 1) {
+            historyIndex++;
+            display(history.get(historyIndex));
+        }
+    }
+
+    private void logout() {
+        int option = javax.swing.JOptionPane.showConfirmDialog(this, "¿Desea cerrar la sesión actual?",
+                "Cerrar sesión", javax.swing.JOptionPane.YES_NO_OPTION, javax.swing.JOptionPane.QUESTION_MESSAGE);
+        if (option == javax.swing.JOptionPane.YES_OPTION) {
+            dispose();
+            new FrmLogin().setVisible(true);
+        }
+    }
+
+    private void confirmExit() {
+        int option = javax.swing.JOptionPane.showConfirmDialog(this, "¿Desea salir de Bookly?",
+                "Salir", javax.swing.JOptionPane.YES_NO_OPTION, javax.swing.JOptionPane.QUESTION_MESSAGE);
+        if (option == javax.swing.JOptionPane.YES_OPTION) {
+            System.exit(0);
+        }
+    }
+
     private void exportPurchasesReportCsv() {
+        var range = ReportRangeDialog.ask(this, "Reporte de compras (CSV)");
+        if (range == null) {
+            return;
+        }
         ReportExporter.export(this, logger,
-                () -> new ec.edu.espe.bookstoreapp.controller.ReportController().exportPurchasesReportCsv(),
+                () -> new ec.edu.espe.bookstoreapp.controller.ReportController()
+                        .exportPurchasesReportCsv(range.from(), range.to()),
                 "Guardar reporte de compras", "Reporte de compras",
                 "No se pudo generar el reporte de compras");
     }
 
     private void exportPurchasesReportPdf() {
+        var range = ReportRangeDialog.ask(this, "Reporte de compras (PDF)");
+        if (range == null) {
+            return;
+        }
         ReportExporter.export(this, logger,
-                () -> new ec.edu.espe.bookstoreapp.controller.ReportController().exportPurchasesReportPdf(),
+                () -> new ec.edu.espe.bookstoreapp.controller.ReportController()
+                        .exportPurchasesReportPdf(range.from(), range.to()),
                 "Guardar reporte de compras (PDF)", "Reporte de compras",
                 "No se pudo generar el reporte de compras en PDF");
     }
 
     private void exportSalesReportCsv() {
+        var range = ReportRangeDialog.ask(this, "Reporte de ventas (CSV)");
+        if (range == null) {
+            return;
+        }
         ReportExporter.export(this, logger,
-                () -> new ec.edu.espe.bookstoreapp.controller.ReportController().exportSalesReportCsv(),
+                () -> new ec.edu.espe.bookstoreapp.controller.ReportController()
+                        .exportSalesReportCsv(range.from(), range.to()),
                 "Guardar reporte de ventas", "Reporte de ventas",
                 "No se pudo generar el reporte de ventas");
     }
 
     private void exportSalesReportPdf() {
+        var range = ReportRangeDialog.ask(this, "Reporte de ventas (PDF)");
+        if (range == null) {
+            return;
+        }
         ReportExporter.export(this, logger,
-                () -> new ec.edu.espe.bookstoreapp.controller.ReportController().exportSalesReportPdf(),
+                () -> new ec.edu.espe.bookstoreapp.controller.ReportController()
+                        .exportSalesReportPdf(range.from(), range.to()),
                 "Guardar reporte de ventas (PDF)", "Reporte de ventas",
                 "No se pudo generar el reporte de ventas en PDF");
     }
 
     private void showHome() {
-        Content.removeAll();
-        Content.revalidate();
-        Content.repaint();
+        showPanel(createHomePanel());
     }
 
     @SuppressWarnings("unchecked")
@@ -376,11 +521,29 @@ public class FrmMenu extends javax.swing.JFrame {
         showPanel(new PnlCustomers());
     }//GEN-LAST:event_btmCustomersActionPerformed
 
+    private <T> void showRegistry(ec.edu.espe.bookstoreapp.controller.Registry<T> registry) {
+        showPanel(new PnlRegistry<>(registry, false, profile.canEditRecords()));
+    }
+
+    /** Muestra un panel y lo registra en el historial de navegación (Atrás / Adelante). */
     void showPanel(JPanel p) {
+        while (history.size() > historyIndex + 1) {
+            history.remove(history.size() - 1);
+        }
+        history.add(p);
+        historyIndex = history.size() - 1;
+        display(p);
+    }
+
+    private void display(JPanel p) {
         Content.removeAll();
         Content.add(p, BorderLayout.CENTER);
         Content.revalidate();
         Content.repaint();
+        if (btnBack != null) {
+            btnBack.setEnabled(historyIndex > 0);
+            btnForward.setEnabled(historyIndex < history.size() - 1);
+        }
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

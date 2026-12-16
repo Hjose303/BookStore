@@ -4,3 +4,9 @@
 /06Code/Bookly/build/
 /06Code/BookStoreApp/target/
 /06Code/BookStoreApp/nbproject/
+
+# Archivos generados en ejecucion
+/06Code/BookStoreApp/invoices/
+/06Code/BookStoreApp/reports/
+/06Code/BookStoreApp/logs/
+/installer/out/
