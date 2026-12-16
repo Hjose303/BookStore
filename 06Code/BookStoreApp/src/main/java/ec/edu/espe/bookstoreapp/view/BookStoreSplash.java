@@ -39,7 +39,7 @@ public class BookStoreSplash extends javax.swing.JFrame {
         lblLogo.setText("");
         lblLogo.setHorizontalAlignment(SwingConstants.CENTER);
 
-        lblVersion.setText("Versión 0.1.7");
+        lblVersion.setText("Versión 1.0.16");
         lblVersion.setForeground(BooklyTheme.TEXT_SECONDARY);
         lblVersion.setFont(BooklyTheme.font(java.awt.Font.PLAIN, 13));
         lblVersion.setHorizontalAlignment(SwingConstants.CENTER);

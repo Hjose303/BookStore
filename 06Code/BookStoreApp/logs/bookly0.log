@@ -639,3 +639,7 @@ com.mongodb.DuplicateKeyException: Write failed with error code 11000 and error 
 2026-12-15 16:57:44 INFO ec.edu.espe.bookstoreapp.view.FrmLogin$1 done - Inicio de sesion: Jos
 2026-12-15 17:06:33 WARNING com.mongodb.internal.diagnostics.logging.Loggers shouldUseSLF4J - SLF4J not found on the classpath.  Logging is disabled for the 'org.mongodb.driver' component
 2026-12-15 17:07:20 INFO ec.edu.espe.bookstoreapp.view.FrmLogin$1 done - Inicio de sesion: Jos
+2026-12-15 22:22:32 WARNING com.mongodb.internal.diagnostics.logging.Loggers shouldUseSLF4J - SLF4J not found on the classpath.  Logging is disabled for the 'org.mongodb.driver' component
+2026-12-15 22:22:52 INFO ec.edu.espe.bookstoreapp.view.FrmLogin$1 done - Credenciales incorrectas para el usuario: Julian
+2026-12-15 22:22:58 INFO ec.edu.espe.bookstoreapp.view.FrmLogin$1 done - Credenciales incorrectas para el usuario: Julian
+2026-12-15 22:24:04 INFO ec.edu.espe.bookstoreapp.view.FrmLogin$1 done - Inicio de sesion: Dennis
