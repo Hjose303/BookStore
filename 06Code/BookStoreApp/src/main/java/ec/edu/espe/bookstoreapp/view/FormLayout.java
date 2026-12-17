@@ -19,12 +19,11 @@ import javax.swing.JTextField;
 import javax.swing.SwingWorker;
 import javax.swing.border.EmptyBorder;
 
-
 public final class FormLayout {
+
     private FormLayout() {
     }
 
-    
     public static JPanel page(String title, String subtitle, JComponent content, JComponent actions) {
         JPanel page = new JPanel(new BorderLayout(0, 16));
         page.setBackground(BooklyTheme.BACKGROUND);
@@ -50,12 +49,16 @@ public final class FormLayout {
         center.add(content, c);
 
         page.add(header, BorderLayout.NORTH);
-        page.add(center, BorderLayout.CENTER);
         page.add(actions, BorderLayout.SOUTH);
+        javax.swing.JScrollPane scroll = new javax.swing.JScrollPane(center);
+        scroll.setBorder(null);
+        scroll.setOpaque(false);
+        scroll.getViewport().setOpaque(false);
+        scroll.getVerticalScrollBar().setUnitIncrement(16);
+        page.add(scroll, BorderLayout.CENTER);
         return page;
     }
 
-    
     public static JPanel stack(JComponent... sections) {
         JPanel stack = new JPanel(new GridBagLayout());
         stack.setOpaque(false);
@@ -70,8 +73,8 @@ public final class FormLayout {
         return stack;
     }
 
-    
     public static final class Section {
+
         private final JPanel panel = new JPanel(new GridBagLayout());
         private int column;
         private int row = 1;
@@ -90,7 +93,6 @@ public final class FormLayout {
             panel.add(lbl, c);
         }
 
-        
         public Section field(String label, JComponent input, String hint, boolean wide) {
             if (wide && column == 1) {
                 row += 1;
@@ -131,7 +133,6 @@ public final class FormLayout {
         }
     }
 
-    
     public static JComponent withPicker(JTextField field) {
         JPanel row = new JPanel(new BorderLayout(6, 0));
         row.setOpaque(false);
@@ -149,7 +150,6 @@ public final class FormLayout {
         return row;
     }
 
-    
     public static JPanel actions(JButton... buttons) {
         JPanel bar = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
         bar.setOpaque(false);
@@ -159,7 +159,6 @@ public final class FormLayout {
         return bar;
     }
 
-   
     public static <T> void runInBackground(Component parent, JButton trigger, String busyText, String errorTitle,
             Callable<T> work, Consumer<T> onSuccess) {
         String idleText = trigger.getText();

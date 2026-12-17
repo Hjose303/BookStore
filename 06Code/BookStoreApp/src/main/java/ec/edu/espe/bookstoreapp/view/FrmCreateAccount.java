@@ -166,16 +166,10 @@ public class FrmCreateAccount extends javax.swing.JFrame {
     private void btmCreateAccountActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btmCreateAccountActionPerformed
         String userName = txtUserName.getText().trim();
         String password = new String(pwdPassword.getPassword());
-        String confirmPassword = new String(pwdConfirmPassword.getPassword());
-        final ec.edu.espe.bookstoreapp.model.UserProfile profile = (ec.edu.espe.bookstoreapp.model.UserProfile) JOptionPane.showInputDialog(
-                rootPane, "Seleccione el perfil de la cuenta:", "Crear cuenta", JOptionPane.QUESTION_MESSAGE, null,
-                ec.edu.espe.bookstoreapp.model.UserProfile.values(), ec.edu.espe.bookstoreapp.model.UserProfile.VENDEDOR);
-        if (profile == null) {
-            return;
-        }
-        // Registro en segundo plano: el hash y MongoDB no congelan la ventana.
+        String confirmPassword = new String(pwdConfirmPassword.getPassword());        
+        
         FormLayout.runInBackground(getContentPane(), btmCreateAccount, "Creando...", "No se pudo crear la cuenta",
-                () -> authController.register(userName, password, confirmPassword, profile),
+                () -> authController.register(userName, password, confirmPassword),
                 created -> {
                     if (created) {
                         JOptionPane.showMessageDialog(rootPane, "Cuenta creada. Ya puedes ingresar.", "Crear cuenta",

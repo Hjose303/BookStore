@@ -648,3 +648,10 @@ com.mongodb.DuplicateKeyException: Write failed with error code 11000 and error 
 2026-12-16 00:07:03 INFO ec.edu.espe.bookstoreapp.view.FrmLogin$1 done - Inicio de sesion: Dennis
 2026-12-16 20:18:52 WARNING com.mongodb.internal.diagnostics.logging.Loggers shouldUseSLF4J - SLF4J not found on the classpath.  Logging is disabled for the 'org.mongodb.driver' component
 2026-12-16 20:19:13 INFO ec.edu.espe.bookstoreapp.view.FrmLogin$1 done - Inicio de sesion: Dennis
+2026-12-17 15:28:00 WARNING com.mongodb.internal.diagnostics.logging.Loggers shouldUseSLF4J - SLF4J not found on the classpath.  Logging is disabled for the 'org.mongodb.driver' component
+2026-12-17 15:28:57 INFO ec.edu.espe.bookstoreapp.view.FrmLogin$1 done - Inicio de sesion: Jaolalla
+2026-12-17 15:45:12 WARNING com.mongodb.internal.diagnostics.logging.Loggers shouldUseSLF4J - SLF4J not found on the classpath.  Logging is disabled for the 'org.mongodb.driver' component
+2026-12-17 15:45:47 INFO ec.edu.espe.bookstoreapp.view.FrmLogin$1 done - Inicio de sesion: Jaolalla
+2026-12-17 15:55:48 WARNING com.mongodb.internal.diagnostics.logging.Loggers shouldUseSLF4J - SLF4J not found on the classpath.  Logging is disabled for the 'org.mongodb.driver' component
+2026-12-17 15:56:10 INFO ec.edu.espe.bookstoreapp.view.FrmLogin$1 done - Inicio de sesion: Jaolalla
+2026-12-17 15:58:21 WARNING com.mongodb.internal.diagnostics.logging.Loggers shouldUseSLF4J - SLF4J not found on the classpath.  Logging is disabled for the 'org.mongodb.driver' component

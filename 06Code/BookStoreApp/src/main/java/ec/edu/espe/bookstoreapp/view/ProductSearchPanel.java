@@ -27,12 +27,11 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableModel;
 
-
 public class ProductSearchPanel extends JPanel {
 
-    
     @FunctionalInterface
     public interface Adder {
+
         void add(Product product, int quantity, float unitCost) throws InvalidValueException;
     }
 
@@ -123,15 +122,23 @@ public class ProductSearchPanel extends JPanel {
         btnNewBook.addActionListener(e -> registerNew(true));
         btnNewJournal.addActionListener(e -> registerNew(false));
 
-        JPanel actions = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
+        JPanel inputs = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
+        inputs.setOpaque(false);
+        inputs.add(lblQty);
+        inputs.add(spnQuantity);
+        inputs.add(lblCost);
+        inputs.add(txtCost);
+
+        JPanel buttons = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
+        buttons.setOpaque(false);
+        buttons.add(btnAdd);
+        buttons.add(btnNewBook);
+        buttons.add(btnNewJournal);
+
+        JPanel actions = new JPanel(new java.awt.GridLayout(2, 1, 0, 8));
         actions.setOpaque(false);
-        actions.add(lblQty);
-        actions.add(spnQuantity);
-        actions.add(lblCost);
-        actions.add(txtCost);
-        actions.add(btnAdd);
-        actions.add(btnNewBook);
-        actions.add(btnNewJournal);
+        actions.add(inputs);
+        actions.add(buttons);
 
         UiStyler.styleLabel(lblStatus, Font.PLAIN, 12, BooklyTheme.TEXT_MUTED);
         JPanel bottom = new JPanel(new BorderLayout(0, 6));
@@ -191,13 +198,15 @@ public class ProductSearchPanel extends JPanel {
 
     private ProductSearch.Kind kind() {
         return switch (cmbKind.getSelectedIndex()) {
-            case 1 -> ProductSearch.Kind.BOOKS;
-            case 2 -> ProductSearch.Kind.JOURNALS;
-            default -> ProductSearch.Kind.ALL;
+            case 1 ->
+                ProductSearch.Kind.BOOKS;
+            case 2 ->
+                ProductSearch.Kind.JOURNALS;
+            default ->
+                ProductSearch.Kind.ALL;
         };
     }
 
-    
     public void reload() {
         Product previous = selectedProduct();
         results = ProductSearch.search(txtSearch.getText(), kind(), chkInStock.isVisible() && chkInStock.isSelected());
