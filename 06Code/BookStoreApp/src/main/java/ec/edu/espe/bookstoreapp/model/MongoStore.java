@@ -23,6 +23,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
@@ -43,7 +44,7 @@ public final class MongoStore {
 
     private static MongoClient client;
     private static boolean indexesChecked;
-    private static final List<String> INDEX_PROBLEMS = new ArrayList<>();
+    private static final List<String> INDEX_PROBLEMS = Collections.synchronizedList(new ArrayList<>());
 
     private MongoStore() {
     }
@@ -159,9 +160,7 @@ public final class MongoStore {
             indexesChecked = false; // se reintentara en la siguiente operacion
             throw ex;
         } catch (RuntimeException ex) {
-            synchronized (INDEX_PROBLEMS) {
-                INDEX_PROBLEMS.add(collection);
-            }
+            INDEX_PROBLEMS.add(collection);
             String message = ex.getMessage() == null ? ex.getClass().getSimpleName() : ex.getMessage();
             String reason = message.contains("E11000")
                     ? "hay nombres repetidos (se comparan sin distinguir mayusculas ni acentos)"
@@ -175,16 +174,12 @@ public final class MongoStore {
 
     /** Indica si algun indice unico no pudo crearse (normalmente por nombres duplicados en un catalogo). */
     public static boolean hasIndexProblems() {
-        synchronized (INDEX_PROBLEMS) {
-            return !INDEX_PROBLEMS.isEmpty();
-        }
+        return !INDEX_PROBLEMS.isEmpty();
     }
 
     /** Vuelve a intentar crear los indices, por ejemplo despues de fusionar duplicados. */
     public static synchronized void retryIndexes() {
-        synchronized (INDEX_PROBLEMS) {
-            INDEX_PROBLEMS.clear();
-        }
+        INDEX_PROBLEMS.clear();
         indexesChecked = false;
         ensureIndexes();
     }
