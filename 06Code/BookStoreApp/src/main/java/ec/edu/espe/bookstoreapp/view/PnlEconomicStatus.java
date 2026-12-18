@@ -2,15 +2,15 @@ package ec.edu.espe.bookstoreapp.view;
 
 import ec.edu.espe.bookstoreapp.controller.ReportController;
 import ec.edu.espe.bookstoreapp.exception.InvalidValueException;
+import java.awt.Color;
+import java.awt.Font;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.Date;
 import java.util.Locale;
-import javax.swing.JOptionPane;
-import java.awt.Color;
-import java.awt.Font;
 import javax.swing.BorderFactory;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
 
@@ -33,7 +33,6 @@ public class PnlEconomicStatus extends javax.swing.JPanel {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
-
         jPanel1 = new javax.swing.JPanel();
         lblEconomicStatus = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
@@ -278,9 +277,9 @@ public class PnlEconomicStatus extends javax.swing.JPanel {
         styleDateChooser(jdcEnd);
 
         UiStyler.styleButton(btmCalculate, BooklyTheme.ACCENT, 10, 25);
-        
+
         jPanel4.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 15, 5));
-        jPanel4.removeAll();        
+        jPanel4.removeAll();
         jPanel4.add(btmCalculate);
         jPanel4.revalidate();
         jPanel4.repaint();

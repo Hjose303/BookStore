@@ -8,7 +8,6 @@ import java.util.Map;
 import java.util.Set;
 import org.bson.Document;
 
-
 public class PaymentMongoPersistence {
     private static final String COLLECTION = "Payments";
     private static final String ID_FIELD = "idPayment";
@@ -30,5 +29,9 @@ public class PaymentMongoPersistence {
             payments.put(payment.getIdPayment(), payment);
         }
         return payments;
+    }
+
+    public static int nextId() {
+        return MongoStore.nextId(COLLECTION, COLLECTION, ID_FIELD);
     }
 }

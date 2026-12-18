@@ -3,27 +3,22 @@ package ec.edu.espe.bookstoreapp.controller;
 import ec.edu.espe.bookstoreapp.model.Author;
 import ec.edu.espe.bookstoreapp.model.Book;
 import ec.edu.espe.bookstoreapp.model.Customer;
-import ec.edu.espe.bookstoreapp.model.EducationalLevel;
 import ec.edu.espe.bookstoreapp.model.Editorial;
+import ec.edu.espe.bookstoreapp.model.EducationalLevel;
 import ec.edu.espe.bookstoreapp.model.LiteraryGenre;
 import ec.edu.espe.bookstoreapp.model.Purchase;
 import ec.edu.espe.bookstoreapp.model.PurchaseDetail;
 import ec.edu.espe.bookstoreapp.model.Sale;
 import ec.edu.espe.bookstoreapp.model.SaleDetail;
 import ec.edu.espe.bookstoreapp.model.Supplier;
-import ec.edu.espe.bookstoreapp.model.UserProfile;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * Casos de prueba de la lógica de negocio. Cada prueba indica el caso de uso (UC),
- * el elemento del Product Backlog (PBL) y el requisito del SRS que verifica.
- */
 public class BusinessLogicTest {
-
     private static final LocalDate DAY = LocalDate.of(2026, 3, 10);
 
     private Book book(String title, float price, int stock) {
@@ -44,8 +39,6 @@ public class BusinessLogicTest {
         purchase.addDetailPurchase(new PurchaseDetail(quantity, cost, book));
         return purchase;
     }
-
-    // ---------------------------------------------------------------- UC Record Sale / CALC (total de la venta)
 
     @Test
     @DisplayName("UC Record Sale: el total de la venta es precio x cantidad")
@@ -99,8 +92,6 @@ public class BusinessLogicTest {
         assertEquals(7, book.getStock());
     }
 
-    // ---------------------------------------------------------------- UC Record Purchase / CALC-06
-
     @Test
     @DisplayName("UC Record Purchase: el total de la compra es cantidad x costo")
     public void purchaseTotalIsQuantityTimesCost() {
@@ -118,8 +109,6 @@ public class BusinessLogicTest {
         assertEquals(0f, purchase.computeTotal(), 0.001f);
     }
 
-    // ---------------------------------------------------------------- UC Calculate Net Profit / CALC-03
-
     @Test
     @DisplayName("UC Calculate Net Profit: utilidad = ventas - compras")
     public void netProfitIsSalesMinusPurchases() {
@@ -131,7 +120,7 @@ public class BusinessLogicTest {
 
         float profit = new FinancialCalculator().calculateNetProfit(sales, purchases);
 
-        assertEquals(0f, profit, 0.001f); // 4 x 30 vendidos (120) - 10 x 12 comprados (120)
+        assertEquals(0f, profit, 0.001f);
     }
 
     @Test
@@ -153,8 +142,6 @@ public class BusinessLogicTest {
         assertEquals(-30f, new FinancialCalculator().calculateNetProfit(sales, purchases), 0.001f);
     }
 
-    // ---------------------------------------------------------------- UC Calculate Inventory Movements / CALC-04
-
     @Test
     @DisplayName("UC Calculate Inventory Movements: suma unidades vendidas y compradas")
     public void inventoryMovementsCountSoldAndPurchasedUnits() {
@@ -166,8 +153,6 @@ public class BusinessLogicTest {
 
         assertEquals(10, new FinancialCalculator().calculateInventoryMovements(sales, purchases));
     }
-
-    // ---------------------------------------------------------------- UC Generate Sales Report / CALC-05
 
     @Test
     @DisplayName("UC Generate Sales Report: solo suma ventas dentro del periodo")
@@ -191,50 +176,5 @@ public class BusinessLogicTest {
 
         assertEquals(0f, Operations.totalSalesByPeriod(LocalDate.of(2026, 5, 1), LocalDate.of(2026, 4, 1), sales),
                 0.001f);
-    }
-
-    // ---------------------------------------------------------------- SRS seguridad: perfiles de usuario
-
-    @Test
-    @DisplayName("SRS Seguridad: el Administrador tiene todos los permisos")
-    public void administratorHasAllPermissions() {
-        UserProfile admin = UserProfile.ADMINISTRADOR;
-
-        assertTrue(admin.canSell());
-        assertTrue(admin.canManageInventory());
-        assertTrue(admin.canSeeReports());
-        assertTrue(admin.canEditRecords());
-    }
-
-    @Test
-    @DisplayName("SRS Seguridad: el Vendedor vende pero no administra inventario ni edita registros")
-    public void sellerCanSellButNotManage() {
-        UserProfile seller = UserProfile.VENDEDOR;
-
-        assertTrue(seller.canSell());
-        assertFalse(seller.canManageInventory());
-        assertFalse(seller.canSeeReports());
-        assertFalse(seller.canEditRecords());
-    }
-
-    @Test
-    @DisplayName("SRS Seguridad: el Contador ve reportes pero no vende ni edita")
-    public void accountantCanOnlyReadReports() {
-        UserProfile accountant = UserProfile.CONTADOR;
-
-        assertTrue(accountant.canSeeReports());
-        assertFalse(accountant.canSell());
-        assertFalse(accountant.canManageInventory());
-        assertFalse(accountant.canEditRecords());
-    }
-
-    @Test
-    @DisplayName("SRS Seguridad: una cuenta sin perfil guardado se trata como Administrador")
-    public void legacyAccountsDefaultToAdministrator() {
-        assertEquals(UserProfile.ADMINISTRADOR, UserProfile.fromText(null));
-        assertEquals(UserProfile.ADMINISTRADOR, UserProfile.fromText(""));
-        assertEquals(UserProfile.ADMINISTRADOR, UserProfile.fromText("desconocido"));
-        assertEquals(UserProfile.VENDEDOR, UserProfile.fromText("vendedor"));
-        assertEquals(UserProfile.CONTADOR, UserProfile.fromText(" CONTADOR "));
     }
 }

@@ -15,7 +15,6 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
-
 public class PnlAddBook extends JPanel {
     private static final String[] DEFAULT_LEVELS = {"Básico", "Bachillerato", "Universitario", "General"};
 
@@ -66,7 +65,6 @@ public class PnlAddBook extends JPanel {
         loadLevels();
     }
 
-    
     private void loadLevels() {
         new javax.swing.SwingWorker<List<String>, Void>() {
             @Override

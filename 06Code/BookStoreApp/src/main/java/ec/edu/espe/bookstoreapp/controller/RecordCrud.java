@@ -1,28 +1,20 @@
 package ec.edu.espe.bookstoreapp.controller;
 
-import com.mongodb.client.model.Filters;
-import com.mongodb.client.model.Updates;
 import ec.edu.espe.bookstoreapp.exception.InvalidValueException;
 import ec.edu.espe.bookstoreapp.model.Author;
-import ec.edu.espe.bookstoreapp.model.MongoStore;
+import ec.edu.espe.bookstoreapp.model.RecordRepository;
+import ec.edu.espe.bookstoreapp.model.StorageErrors;
+import ec.edu.espe.bookstoreapp.model.StoredRecord;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.regex.Pattern;
-import org.bson.Document;
-import org.bson.conversions.Bson;
 
-/**
- * Operaciones de actualización (U) y eliminación (D) para las pantallas CRUD.
- * Trabaja sobre las mismas colecciones de MongoDB que ya usan las clases de persistencia
- * y se identifica por el título del {@link Registry} (Clientes, Libros, Autores, ...).
- * Antes de eliminar verifica que el registro no esté referenciado por otro documento.
- */
 public final class RecordCrud {
-
     private static final String BOOKS = "Libros";
     private static final String JOURNALS = "Revistas";
     private static final String CUSTOMERS = "Clientes";
@@ -67,55 +59,52 @@ public final class RecordCrud {
     private RecordCrud() {
     }
 
-    /** Indica si el registro con este título puede editarse y eliminarse. */
     public static boolean supports(String registryTitle) {
         return SPECS.containsKey(registryTitle);
     }
 
-    /** Devuelve los valores actuales del registro (clave del formulario -> texto) para precargar el diálogo. */
     public static Map<String, String> load(String registryTitle, int id) throws InvalidValueException {
         Spec spec = spec(registryTitle);
-        Document document = find(spec, id);
+        StoredRecord record = find(spec, id);
         Map<String, String> values = new LinkedHashMap<>();
         if (BOOKS.equals(registryTitle)) {
-            values.put("title", text(document, "title"));
-            values.put("authors", authorNames(document));
-            values.put("editorial", nameOf("Editorials", "idEditorial", "nameEditorial",
-                    MongoStore.reference(document, "idEditorial")));
+            values.put("title", record.text("title"));
+            values.put("authors", authorNames(record));
+            values.put("editorial",
+                    nameOf("Editorials", "idEditorial", "nameEditorial", record.reference("idEditorial")));
             values.put("genre", nameOf("LiteraryGenres", "idLiteraryGenre", "literaryGenre",
-                    MongoStore.reference(document, "idLiteraryGenre")));
+                    record.reference("idLiteraryGenre")));
             values.put("level", nameOf("EducationalLevels", "idLevel", "nameEducationalLevel",
-                    MongoStore.reference(document, "idLevel")));
-            values.put("price", String.format(java.util.Locale.ROOT, "%.2f", MongoStore.decimal(document, "price")));
-            values.put("stock", String.valueOf(MongoStore.integer(document, "stock")));
-            values.put("state", text(document, "state"));
+                    record.reference("idLevel")));
+            values.put("price", String.format(Locale.ROOT, "%.2f", record.decimal("price")));
+            values.put("stock", String.valueOf(record.integer("stock")));
+            values.put("state", record.text("state"));
         } else if (JOURNALS.equals(registryTitle)) {
-            LocalDate year = MongoStore.date(document, "yearOfPublication");
-            values.put("name", text(document, "title"));
-            values.put("editorial", nameOf("Editorials", "idEditorial", "nameEditorial",
-                    MongoStore.reference(document, "idEditorial")));
+            LocalDate year = record.date("yearOfPublication");
+            values.put("name", record.text("title"));
+            values.put("editorial",
+                    nameOf("Editorials", "idEditorial", "nameEditorial", record.reference("idEditorial")));
             values.put("year", year == null ? "" : String.valueOf(year.getYear()));
-            values.put("price", String.format(java.util.Locale.ROOT, "%.2f", MongoStore.decimal(document, "price")));
-            values.put("stock", String.valueOf(MongoStore.integer(document, "stock")));
-            values.put("state", text(document, "state"));
+            values.put("price", String.format(Locale.ROOT, "%.2f", record.decimal("price")));
+            values.put("stock", String.valueOf(record.integer("stock")));
+            values.put("state", record.text("state"));
         } else {
             for (Map.Entry<String, String> field : spec.textFields().entrySet()) {
-                values.put(field.getKey(), text(document, field.getValue()));
+                values.put(field.getKey(), record.text(field.getValue()));
             }
         }
         return values;
     }
 
-    /** Valida y guarda los cambios del registro en MongoDB. */
     public static void update(String registryTitle, int id, Map<String, String> values)
             throws InvalidValueException {
         Spec spec = spec(registryTitle);
-        Document current = find(spec, id);
+        StoredRecord current = find(spec, id);
         if (CUSTOMERS.equals(registryTitle) && isConsumerFinal(current)) {
             throw new InvalidValueException("El cliente \"" + CatalogService.CONSUMER_FINAL_NAME
                     + "\" es propio del sistema y no se puede modificar.");
         }
-        List<Bson> changes = new ArrayList<>();
+        Map<String, Object> changes = new LinkedHashMap<>();
         if (BOOKS.equals(registryTitle)) {
             bookChanges(values, changes);
         } else if (JOURNALS.equals(registryTitle)) {
@@ -124,37 +113,34 @@ public final class RecordCrud {
             simpleChanges(spec, registryTitle, values, changes);
         }
         try {
-            MongoStore.collection(spec.collection()).updateOne(Filters.eq(spec.idField(), id),
-                    Updates.combine(changes));
+            RecordRepository.update(spec.collection(), spec.idField(), id, changes);
         } catch (RuntimeException ex) {
-            if (MongoStore.isDuplicateKey(ex)) {
+            if (StorageErrors.isDuplicateKey(ex)) {
                 throw new InvalidValueException("Ya existe otro registro con ese nombre o dato único.");
             }
             throw ex;
         }
     }
 
-    /** Elimina el registro si ningún otro documento lo referencia. */
     public static void delete(String registryTitle, int id) throws InvalidValueException {
         Spec spec = spec(registryTitle);
-        Document current = find(spec, id);
+        StoredRecord current = find(spec, id);
         if (CUSTOMERS.equals(registryTitle) && isConsumerFinal(current)) {
             throw new InvalidValueException("El cliente \"" + CatalogService.CONSUMER_FINAL_NAME
                     + "\" es propio del sistema y no se puede eliminar.");
         }
         for (Ref ref : spec.refs()) {
-            long uses = MongoStore.collection(ref.collection()).countDocuments(Filters.eq(ref.field(), id));
+            long uses = RecordRepository.countReferences(ref.collection(), ref.field(), id);
             if (uses > 0) {
                 throw new InvalidValueException("No se puede eliminar: está en uso en " + uses + " registro(s) de "
                         + describe(ref.collection()) + ". Elimine o cambie esos registros primero.");
             }
         }
-        MongoStore.collection(spec.collection()).deleteOne(Filters.eq(spec.idField(), id));
+        RecordRepository.delete(spec.collection(), spec.idField(), id);
     }
 
-    // ------------------------------------------------------------------ cambios por tipo
-
-    private static void simpleChanges(Spec spec, String title, Map<String, String> values, List<Bson> changes)
+    private static void simpleChanges(Spec spec, String title, Map<String, String> values,
+            Map<String, Object> changes)
             throws InvalidValueException {
         for (Map.Entry<String, String> field : spec.textFields().entrySet()) {
             String text = CatalogService.clean(values.get(field.getKey()));
@@ -169,7 +155,7 @@ public final class RecordCrud {
             if (!text.isEmpty()) {
                 validateOptional(title, field.getKey(), text);
             }
-            changes.add(Updates.set(field.getValue(), text.isEmpty() ? null : text));
+            changes.put(field.getValue(), text.isEmpty() ? null : text);
         }
     }
 
@@ -189,7 +175,8 @@ public final class RecordCrud {
         }
     }
 
-    private static void bookChanges(Map<String, String> values, List<Bson> changes) throws InvalidValueException {
+    private static void bookChanges(Map<String, String> values, Map<String, Object> changes)
+            throws InvalidValueException {
         String title = CatalogService.clean(values.get("title"));
         if (title.isEmpty()) {
             throw new InvalidValueException("El título es obligatorio.");
@@ -206,17 +193,15 @@ public final class RecordCrud {
         if (authorIds.isEmpty()) {
             throw new InvalidValueException("Indique al menos un autor.");
         }
-        changes.add(Updates.set("title", title));
-        changes.add(Updates.set("authorIds", authorIds));
-        changes.add(Updates.set("idEditorial",
-                CatalogService.getOrCreateEditorial(values.get("editorial")).getIdEditorial()));
-        changes.add(Updates.set("idLiteraryGenre",
-                CatalogService.getOrCreateGenre(values.get("genre")).getIdLiteraryGenre()));
-        changes.add(Updates.set("idLevel", CatalogService.getOrCreateLevel(values.get("level")).getIdLevel()));
+        changes.put("title", title);
+        changes.put("authorIds", authorIds);
+        changes.put("idEditorial", CatalogService.getOrCreateEditorial(values.get("editorial")).getIdEditorial());
+        changes.put("idLiteraryGenre", CatalogService.getOrCreateGenre(values.get("genre")).getIdLiteraryGenre());
+        changes.put("idLevel", CatalogService.getOrCreateLevel(values.get("level")).getIdLevel());
         addPriceStockState(values, changes);
     }
 
-    private static void journalChanges(Map<String, String> values, List<Bson> changes)
+    private static void journalChanges(Map<String, String> values, Map<String, Object> changes)
             throws InvalidValueException {
         String name = CatalogService.clean(values.get("name"));
         if (name.isEmpty()) {
@@ -229,14 +214,13 @@ public final class RecordCrud {
             throw new InvalidValueException("El año de publicación debe ser un número.");
         }
         Operations.requireInRange(year, 1900, LocalDate.now().getYear() + 1, "año de publicación");
-        changes.add(Updates.set("title", name));
-        changes.add(Updates.set("idEditorial",
-                CatalogService.getOrCreateEditorial(values.get("editorial")).getIdEditorial()));
-        changes.add(Updates.set("yearOfPublication", MongoStore.format(LocalDate.of(year, 1, 1))));
+        changes.put("title", name);
+        changes.put("idEditorial", CatalogService.getOrCreateEditorial(values.get("editorial")).getIdEditorial());
+        changes.put("yearOfPublication", RecordRepository.dateValue(LocalDate.of(year, 1, 1)));
         addPriceStockState(values, changes);
     }
 
-    private static void addPriceStockState(Map<String, String> values, List<Bson> changes)
+    private static void addPriceStockState(Map<String, String> values, Map<String, Object> changes)
             throws InvalidValueException {
         float price;
         int stock;
@@ -250,12 +234,10 @@ public final class RecordCrud {
         if (stock < 0) {
             throw new InvalidValueException("El stock no puede ser negativo.");
         }
-        changes.add(Updates.set("price", MongoStore.number(price)));
-        changes.add(Updates.set("stock", stock));
-        changes.add(Updates.set("state", CatalogService.clean(values.get("state"))));
+        changes.put("price", RecordRepository.numberValue(price));
+        changes.put("stock", stock);
+        changes.put("state", CatalogService.clean(values.get("state")));
     }
-
-    // ------------------------------------------------------------------ utilidades
 
     private static Spec spec(String registryTitle) throws InvalidValueException {
         Spec spec = SPECS.get(registryTitle);
@@ -265,34 +247,25 @@ public final class RecordCrud {
         return spec;
     }
 
-    private static Document find(Spec spec, int id) throws InvalidValueException {
-        Document document = MongoStore.collection(spec.collection()).find(Filters.eq(spec.idField(), id)).first();
-        if (document == null) {
+    private static StoredRecord find(Spec spec, int id) throws InvalidValueException {
+        StoredRecord record = RecordRepository.findById(spec.collection(), spec.idField(), id);
+        if (record == null) {
             throw new InvalidValueException("El registro ya no existe. Actualice la lista.");
         }
-        return document;
+        return record;
     }
 
-    private static boolean isConsumerFinal(Document customer) {
-        return CatalogService.CONSUMER_FINAL_NAME.equalsIgnoreCase(text(customer, "name"));
-    }
-
-    private static String text(Document document, String field) {
-        String value = MongoStore.text(document, field);
-        return value == null ? "" : value;
+    private static boolean isConsumerFinal(StoredRecord customer) {
+        return CatalogService.CONSUMER_FINAL_NAME.equalsIgnoreCase(customer.text("name"));
     }
 
     private static String nameOf(String collection, String idField, String nameField, Integer id) {
-        if (id == null) {
-            return "";
-        }
-        Document found = MongoStore.collection(collection).find(Filters.eq(idField, id)).first();
-        return found == null ? "" : text(found, nameField);
+        return RecordRepository.nameOf(collection, idField, nameField, id);
     }
 
-    private static String authorNames(Document book) {
+    private static String authorNames(StoredRecord book) {
         List<String> names = new ArrayList<>();
-        for (Integer authorId : MongoStore.ids(book, "authorIds")) {
+        for (Integer authorId : book.ids("authorIds")) {
             String name = nameOf("Authors", "idAuthor", "name", authorId);
             if (!name.isEmpty()) {
                 names.add(name);

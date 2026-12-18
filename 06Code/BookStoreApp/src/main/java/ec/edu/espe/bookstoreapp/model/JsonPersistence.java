@@ -2,14 +2,14 @@ package ec.edu.espe.bookstoreapp.model;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import com.google.gson.reflect.TypeToken;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.TypeAdapter;
 import com.google.gson.TypeAdapterFactory;
+import com.google.gson.reflect.TypeToken;
 import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonToken;
 import com.google.gson.stream.JsonWriter;
-
 import java.io.IOException;
 import java.io.Reader;
 import java.io.Writer;
@@ -23,7 +23,13 @@ import java.util.List;
 public class JsonPersistence {
     private static final Path DATA_DIRECTORY = Path.of("data");
 
-    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().registerTypeAdapter(LocalDate.class, new TypeAdapter<LocalDate>() {
+    private static final Gson GSON = new GsonBuilder()
+            .setPrettyPrinting()
+            .registerTypeAdapter(LocalDate.class, new LocalDateAdapter())
+            .registerTypeAdapterFactory(new ProductAdapterFactory())
+            .create();
+
+    private static class LocalDateAdapter extends TypeAdapter<LocalDate> {
         @Override
         public void write(JsonWriter out, LocalDate date) throws IOException {
             if (date == null) {
@@ -34,20 +40,14 @@ public class JsonPersistence {
         }
 
         @Override
-        public LocalDate read(
-                JsonReader in
-        ) throws IOException {
-            if (in.peek()
-                    == com.google.gson.stream.JsonToken.NULL) {
+        public LocalDate read(JsonReader in) throws IOException {
+            if (in.peek() == JsonToken.NULL) {
                 in.nextNull();
                 return null;
             }
-
             return LocalDate.parse(in.nextString());
         }
-    })
-            .registerTypeAdapterFactory(new ProductAdapterFactory())
-            .create();
+    }
 
     private static class ProductAdapterFactory implements TypeAdapterFactory {
         private static final String TYPE_FIELD = "productType";
@@ -98,43 +98,29 @@ public class JsonPersistence {
         return GSON;
     }
 
-    public static <T> void saveList(
-            String fileName,
-            List<T> data
-    ) {
+    public static <T> void saveList(String fileName, List<T> data) {
         try {
             Files.createDirectories(DATA_DIRECTORY);
-
             Path file = DATA_DIRECTORY.resolve(fileName);
-
             try (Writer writer = Files.newBufferedWriter(file)) {
                 GSON.toJson(data, writer);
             }
         } catch (IOException e) {
-            throw new RuntimeException(
-                    "Error al guardar " + fileName, e);
+            throw new RuntimeException("Error al guardar " + fileName, e);
         }
     }
 
-    public static <T> ArrayList<T> loadList(
-            String fileName,
-            TypeToken<ArrayList<T>> typeToken
-    ) {
+    public static <T> ArrayList<T> loadList(String fileName, TypeToken<ArrayList<T>> typeToken) {
         Path file = DATA_DIRECTORY.resolve(fileName);
-
         if (!Files.exists(file)) {
             return new ArrayList<>();
         }
-
         try (Reader reader = Files.newBufferedReader(file)) {
             Type type = typeToken.getType();
-
             ArrayList<T> data = GSON.fromJson(reader, type);
-
             return data == null ? new ArrayList<>() : data;
         } catch (IOException | RuntimeException e) {
-            throw new RuntimeException(
-                    "Error al cargar " + fileName, e);
+            throw new RuntimeException("Error al cargar " + fileName, e);
         }
     }
 }

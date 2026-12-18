@@ -5,7 +5,8 @@ import java.time.LocalDate;
 public class Journal extends Product {
     private LocalDate yearOfPublication;
 
-    public Journal(String title, float price, int stock, String state, Editorial editorial, LocalDate yearOfPublication) {
+    public Journal(String title, float price, int stock, String state, Editorial editorial,
+            LocalDate yearOfPublication) {
         super(title, price, stock, state, editorial);
         this.yearOfPublication = yearOfPublication;
     }

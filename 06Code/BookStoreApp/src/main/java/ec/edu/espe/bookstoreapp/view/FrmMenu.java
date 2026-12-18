@@ -1,31 +1,29 @@
 package ec.edu.espe.bookstoreapp.view;
 
+import ec.edu.espe.bookstoreapp.controller.DataStore;
+import ec.edu.espe.bookstoreapp.controller.Registries;
+import ec.edu.espe.bookstoreapp.controller.Registry;
+import ec.edu.espe.bookstoreapp.controller.ReportController;
 import java.awt.BorderLayout;
+import java.util.logging.Logger;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
-import javax.swing.JLabel;
-import ec.edu.espe.bookstoreapp.model.UserProfile;
 
 public class FrmMenu extends javax.swing.JFrame {
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmMenu.class.getName());
+    private static final Logger LOGGER = Logger.getLogger(FrmMenu.class.getName());
 
-    private final UserProfile profile;
     private final String userName;
-    private final java.util.ArrayList<JPanel> history = new java.util.ArrayList<>();
-    private int historyIndex = -1;
-    private javax.swing.JButton btnBack;
-    private javax.swing.JButton btnForward;
 
     public FrmMenu() {
-        this(UserProfile.ADMINISTRADOR, "");
+        this("");
     }
 
-    public FrmMenu(UserProfile profile, String userName) {
-        this.profile = profile == null ? UserProfile.ADMINISTRADOR : profile;
+    public FrmMenu(String userName) {
         this.userName = userName == null ? "" : userName;
         initComponents();
 
-        ec.edu.espe.bookstoreapp.controller.DataStore.load();
+        DataStore.load();
 
         Content.setLayout(new BorderLayout());
         Content.setBackground(BooklyTheme.BACKGROUND);
@@ -82,7 +80,6 @@ public class FrmMenu extends javax.swing.JFrame {
         JPanel top = new JPanel(new BorderLayout());
         top.setBackground(BooklyTheme.BACKGROUND);
         top.add(jPanel1, BorderLayout.NORTH);
-        top.add(createNavigationBar(), BorderLayout.SOUTH);
         centerPanel.add(top, BorderLayout.NORTH);
         centerPanel.add(Content, BorderLayout.CENTER);
 
@@ -114,52 +111,33 @@ public class FrmMenu extends javax.swing.JFrame {
 
         SidebarParts.addButton(sidebar, "⌂", "Panel principal", () -> showHome());
 
-        // El menú cambia según el perfil de la sesión (ver UserProfile).
         SidebarSection management = new SidebarSection("GESTIÓN", false);
         management.addButton("▤", "Consultar libros", () -> showPanel(new PnlBooks()));
         management.addButton("▧", "Consultar revistas", () -> showPanel(new PnlJournals()));
-        if (profile.canSell()) {
-            management.addButton("🛒", "Nueva venta", () -> showPanel(new PnlNewSale()));
-        }
-        if (profile.canManageInventory()) {
-            management.addButton("▣", "Registrar compra", () -> showPanel(new PnlPurchase()));
-        }
+        management.addButton("🛒", "Nueva venta", () -> showPanel(new PnlNewSale()));
+        management.addButton("▣", "Registrar compra", () -> showPanel(new PnlPurchase()));
         addSection(sidebar, management);
 
-        if (profile.canManageInventory()) {
-            SidebarSection inventory = new SidebarSection("INVENTARIO", false);
-            inventory.addButton("+", "Agregar libro", () -> showPanel(new PnlAddBook()));
-            inventory.addButton("+", "Agregar revista", () -> showPanel(new PnlAddJournals()));
-            inventory.addButton("✎", "Editar o eliminar libros", () -> showPanel(
-                    new PnlRegistry<>(ec.edu.espe.bookstoreapp.controller.Registries.books(), false, true)));
-            inventory.addButton("✎", "Editar o eliminar revistas", () -> showPanel(
-                    new PnlRegistry<>(ec.edu.espe.bookstoreapp.controller.Registries.journals(), false, true)));
-            addSection(sidebar, inventory);
-        }
+        SidebarSection inventory = new SidebarSection("INVENTARIO", false);
+        inventory.addButton("+", "Agregar libro", () -> showPanel(new PnlAddBook()));
+        inventory.addButton("+", "Agregar revista", () -> showPanel(new PnlAddJournals()));
+        inventory.addButton("✎", "Editar o eliminar libros", () -> showPanel(
+                new PnlRegistry<>(Registries.books(), false, true)));
+        inventory.addButton("✎", "Editar o eliminar revistas", () -> showPanel(
+                new PnlRegistry<>(Registries.journals(), false, true)));
+        addSection(sidebar, inventory);
 
         SidebarSection records = new SidebarSection("REGISTROS", false);
-        boolean hasRecords = false;
-        for (ec.edu.espe.bookstoreapp.controller.Registry<?> registry
-                : ec.edu.espe.bookstoreapp.controller.Registries.all()) {
-            boolean customersForSeller = profile.canSell() && "Clientes".equals(registry.title());
-            if (profile.canManageInventory() || customersForSeller) {
-                records.addButton("+", registry.title(), () -> showRegistry(registry));
-                hasRecords = true;
-            }
+        for (Registry<?> registry : Registries.all()) {
+            records.addButton("+", registry.title(), () -> showRegistry(registry));
         }
-        if (hasRecords) {
-            addSection(sidebar, records);
-        }
+        addSection(sidebar, records);
 
         SidebarSection reports = new SidebarSection("REPORTES", false);
-        if (profile.canSeeReports()) {
-            reports.addButton("▥", "Estado económico", () -> showPanel(new PnlEconomicStatus()));
-        }
+        reports.addButton("▥", "Estado económico", () -> showPanel(new PnlEconomicStatus()));
         reports.addButton("♙", "Frecuencia de clientes", () -> showPanel(new PnlCustomers()));
-        if (profile.canSeeReports()) {
-            reports.addButton("▤", "Reporte de compras (CSV)", this::exportPurchasesReportCsv);
-            reports.addButton("▤", "Reporte de compras (PDF)", this::exportPurchasesReportPdf);
-        }
+        reports.addButton("▤", "Reporte de compras (CSV)", this::exportPurchasesReportCsv);
+        reports.addButton("▤", "Reporte de compras (PDF)", this::exportPurchasesReportPdf);
         reports.addButton("▤", "Reporte de ventas (CSV)", this::exportSalesReportCsv);
         reports.addButton("▤", "Reporte de ventas (PDF)", this::exportSalesReportPdf);
         addSection(sidebar, reports);
@@ -179,66 +157,16 @@ public class FrmMenu extends javax.swing.JFrame {
         sidebar.add(section);
     }
 
-    private JPanel createNavigationBar() {
-        JPanel bar = new JPanel(new BorderLayout());
-        bar.setBackground(BooklyTheme.BACKGROUND);
-        bar.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 0, BooklyTheme.BORDER));
-
-        JPanel left = new JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 8, 6));
-        left.setOpaque(false);
-        btnBack = new javax.swing.JButton("◀ Atrás");
-        UiStyler.styleButton(btnBack, BooklyTheme.NEUTRAL_BUTTON, 6, 14);
-        btnBack.addActionListener(e -> goBack());
-        btnForward = new javax.swing.JButton("Adelante ▶");
-        UiStyler.styleButton(btnForward, BooklyTheme.NEUTRAL_BUTTON, 6, 14);
-        btnForward.addActionListener(e -> goForward());
-        javax.swing.JButton btnHome = new javax.swing.JButton("⌂ Inicio");
-        UiStyler.styleButton(btnHome, BooklyTheme.NEUTRAL_BUTTON, 6, 14);
-        btnHome.addActionListener(e -> showHome());
-        left.add(btnBack);
-        left.add(btnForward);
-        left.add(btnHome);
-
-        JPanel right = new JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 10, 6));
-        right.setOpaque(false);
-        JLabel lblUser = new JLabel((userName.isEmpty() ? "" : "Usuario: " + userName + "   |   ")
-                + "Perfil: " + profile.getLabel());
-        UiStyler.styleLabel(lblUser, java.awt.Font.PLAIN, 13, BooklyTheme.TEXT_SECONDARY);
-        javax.swing.JButton btnExitNav = new javax.swing.JButton("Salir");
-        UiStyler.styleButton(btnExitNav, BooklyTheme.DANGER, 6, 14);
-        btnExitNav.addActionListener(e -> confirmExit());
-        right.add(lblUser);
-        right.add(btnExitNav);
-
-        bar.add(left, BorderLayout.WEST);
-        bar.add(right, BorderLayout.EAST);
-        return bar;
-    }
-
     private JPanel createHomePanel() {
         JPanel home = new JPanel(new java.awt.GridBagLayout());
         home.setBackground(BooklyTheme.BACKGROUND);
         JLabel welcome = new JLabel("<html><div style='text-align:center'>Bienvenido"
                 + (userName.isEmpty() ? "" : ", " + userName)
-                + "<br><span style='font-size:13px'>Perfil: " + profile.getLabel()
-                + " · Use el menú lateral para comenzar</span></div></html>", SwingConstants.CENTER);
+                + "<br><span style='font-size:13px'>Use el menú lateral para comenzar</span></div></html>",
+                SwingConstants.CENTER);
         UiStyler.styleLabel(welcome, java.awt.Font.BOLD, 24, BooklyTheme.TEXT);
         home.add(welcome);
         return home;
-    }
-
-    private void goBack() {
-        if (historyIndex > 0) {
-            historyIndex--;
-            display(history.get(historyIndex));
-        }
-    }
-
-    private void goForward() {
-        if (historyIndex < history.size() - 1) {
-            historyIndex++;
-            display(history.get(historyIndex));
-        }
     }
 
     private void logout() {
@@ -263,8 +191,8 @@ public class FrmMenu extends javax.swing.JFrame {
         if (range == null) {
             return;
         }
-        ReportExporter.export(this, logger,
-                () -> new ec.edu.espe.bookstoreapp.controller.ReportController()
+        ReportExporter.export(this, LOGGER,
+                () -> new ReportController()
                         .exportPurchasesReportCsv(range.from(), range.to()),
                 "Guardar reporte de compras", "Reporte de compras",
                 "No se pudo generar el reporte de compras");
@@ -275,8 +203,8 @@ public class FrmMenu extends javax.swing.JFrame {
         if (range == null) {
             return;
         }
-        ReportExporter.export(this, logger,
-                () -> new ec.edu.espe.bookstoreapp.controller.ReportController()
+        ReportExporter.export(this, LOGGER,
+                () -> new ReportController()
                         .exportPurchasesReportPdf(range.from(), range.to()),
                 "Guardar reporte de compras (PDF)", "Reporte de compras",
                 "No se pudo generar el reporte de compras en PDF");
@@ -287,8 +215,8 @@ public class FrmMenu extends javax.swing.JFrame {
         if (range == null) {
             return;
         }
-        ReportExporter.export(this, logger,
-                () -> new ec.edu.espe.bookstoreapp.controller.ReportController()
+        ReportExporter.export(this, LOGGER,
+                () -> new ReportController()
                         .exportSalesReportCsv(range.from(), range.to()),
                 "Guardar reporte de ventas", "Reporte de ventas",
                 "No se pudo generar el reporte de ventas");
@@ -299,8 +227,8 @@ public class FrmMenu extends javax.swing.JFrame {
         if (range == null) {
             return;
         }
-        ReportExporter.export(this, logger,
-                () -> new ec.edu.espe.bookstoreapp.controller.ReportController()
+        ReportExporter.export(this, LOGGER,
+                () -> new ReportController()
                         .exportSalesReportPdf(range.from(), range.to()),
                 "Guardar reporte de ventas (PDF)", "Reporte de ventas",
                 "No se pudo generar el reporte de ventas en PDF");
@@ -521,29 +449,15 @@ public class FrmMenu extends javax.swing.JFrame {
         showPanel(new PnlCustomers());
     }//GEN-LAST:event_btmCustomersActionPerformed
 
-    private <T> void showRegistry(ec.edu.espe.bookstoreapp.controller.Registry<T> registry) {
-        showPanel(new PnlRegistry<>(registry, false, profile.canEditRecords()));
+    private <T> void showRegistry(Registry<T> registry) {
+        showPanel(new PnlRegistry<>(registry, false, true));
     }
 
-    /** Muestra un panel y lo registra en el historial de navegación (Atrás / Adelante). */
     void showPanel(JPanel p) {
-        while (history.size() > historyIndex + 1) {
-            history.remove(history.size() - 1);
-        }
-        history.add(p);
-        historyIndex = history.size() - 1;
-        display(p);
-    }
-
-    private void display(JPanel p) {
         Content.removeAll();
         Content.add(p, BorderLayout.CENTER);
         Content.revalidate();
         Content.repaint();
-        if (btnBack != null) {
-            btnBack.setEnabled(historyIndex > 0);
-            btnForward.setEnabled(historyIndex < history.size() - 1);
-        }
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

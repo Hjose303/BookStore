@@ -42,8 +42,6 @@ public class BookController {
         Book book = Operations.addBook(inventory, title.trim(), authors, editorial.trim(),
                 price, stock, state, genre.trim(), level);
         try {
-            // Operations.addBook crea editorial/autores/genero nuevos en memoria; aqui se sustituyen por los
-            // registros que ya existen en MongoDB (o se crean una sola vez) para no duplicar colecciones.
             book.setEditorial(CatalogService.getOrCreateEditorial(editorial));
             book.setLiteraryGenre(CatalogService.getOrCreateGenre(genre));
             book.setEducationalLevel(level == null || level.isBlank() ? null : CatalogService.getOrCreateLevel(level));

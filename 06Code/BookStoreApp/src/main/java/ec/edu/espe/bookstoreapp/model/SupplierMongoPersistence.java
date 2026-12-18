@@ -33,4 +33,8 @@ public class SupplierMongoPersistence {
                 .append("address", supplier.getAddress());
         MongoStore.upsert(COLLECTION, ID_FIELD, supplier.getIdSupplier(), document);
     }
+
+    public static int nextId() {
+        return MongoStore.nextId(COLLECTION, COLLECTION, ID_FIELD);
+    }
 }

@@ -17,7 +17,6 @@ import java.awt.Insets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
-import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
@@ -33,7 +32,6 @@ import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableModel;
 
 public class PnlNewSale extends JPanel {
-
     private final NewSaleController saleController = new NewSaleController();
     private final ProductSearchPanel searchPanel;
     private final JTextField txtCustomer = new JTextField();
@@ -57,7 +55,7 @@ public class PnlNewSale extends JPanel {
         }
     };
     private final JTable cartTable = new JTable(cartModel);
-    private Customer customer; // null = Consumidor Final
+    private Customer customer;
 
     public PnlNewSale() {
         super(new BorderLayout(0, 12));
@@ -93,11 +91,9 @@ public class PnlNewSale extends JPanel {
         UiStyler.styleTitle(title, 22);
         add(title, BorderLayout.NORTH);
 
-        
         JPanel left = card("1. Buscar y agregar productos");
         left.add(searchPanel, BorderLayout.CENTER);
 
-        
         JPanel customerBox = new JPanel(new GridBagLayout());
         customerBox.setOpaque(false);
         GridBagConstraints gc = new GridBagConstraints();
@@ -235,7 +231,7 @@ public class PnlNewSale extends JPanel {
         UiStyler.styleLabel(l, Font.BOLD, 13, BooklyTheme.TEXT_SECONDARY);
         return l;
     }
-    
+
     private void loadFromDatabase() {
         btnProcess.setEnabled(false);
         say("Cargando datos...", BooklyTheme.TEXT_MUTED);

@@ -52,7 +52,6 @@ public class BookMongoPersistence {
         return books;
     }
 
-    
     public static void saveBook(Book book) {
         if (book == null) {
             return;
@@ -91,5 +90,18 @@ public class BookMongoPersistence {
                 .append("authorIds", authorIds)
                 .append("idLiteraryGenre", genre == null ? null : genre.getIdLiteraryGenre())
                 .append("idLevel", level == null ? null : level.getIdLevel());
+    }
+
+    public static boolean adjustStock(int idProduct, int delta) {
+        return MongoStore.adjust(COLLECTION, ID_FIELD, idProduct, "stock", delta);
+    }
+
+    public static List<String> loadRawJson() {
+        List<String> items = new ArrayList<>();
+        for (Document document : MongoStore.findAll(COLLECTION, ID_FIELD)) {
+            document.remove("_id");
+            items.add(document.toJson());
+        }
+        return items;
     }
 }

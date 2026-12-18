@@ -22,16 +22,13 @@ import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.KeyStroke;
 import javax.swing.SpinnerNumberModel;
-import javax.swing.border.EmptyBorder;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableModel;
 
 public class ProductSearchPanel extends JPanel {
-
     @FunctionalInterface
     public interface Adder {
-
         void add(Product product, int quantity, float unitCost) throws InvalidValueException;
     }
 
@@ -223,11 +220,13 @@ public class ProductSearchPanel extends JPanel {
         if (keep >= 0) {
             table.setRowSelectionInterval(keep, keep);
         } else if (!results.isEmpty() && !txtSearch.getText().isBlank()) {
-            table.setRowSelectionInterval(0, 0); // Enter agrega el primer resultado
+            table.setRowSelectionInterval(0, 0);
         }
         if (results.isEmpty()) {
-            say(txtSearch.getText().isBlank() ? "No hay productos registrados. Use \"+ Libro\" o \"+ Revista\"."
-                    : "Sin resultados para \"" + txtSearch.getText().trim() + "\". Puede registrarlo con \"+ Libro\" o \"+ Revista\".",
+            String hint = "Use \"+ Libro\" o \"+ Revista\".";
+            say(txtSearch.getText().isBlank() ? "No hay productos registrados. " + hint
+                    : "Sin resultados para \"" + txtSearch.getText().trim() + "\". Puede registrarlo con "
+                            + "\"+ Libro\" o \"+ Revista\".",
                     BooklyTheme.WARNING);
         }
     }

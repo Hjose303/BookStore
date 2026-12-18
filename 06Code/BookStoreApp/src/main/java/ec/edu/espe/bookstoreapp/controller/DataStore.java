@@ -6,22 +6,22 @@ import ec.edu.espe.bookstoreapp.model.Customer;
 import ec.edu.espe.bookstoreapp.model.CustomerMongoPersistence;
 import ec.edu.espe.bookstoreapp.model.Journal;
 import ec.edu.espe.bookstoreapp.model.JournalMongoPersistence;
-import ec.edu.espe.bookstoreapp.model.MongoStore;
+import ec.edu.espe.bookstoreapp.model.PaymentMongoPersistence;
 import ec.edu.espe.bookstoreapp.model.Product;
 import ec.edu.espe.bookstoreapp.model.Purchase;
 import ec.edu.espe.bookstoreapp.model.PurchaseDetail;
+import ec.edu.espe.bookstoreapp.model.PurchaseDetailMongoPersistence;
 import ec.edu.espe.bookstoreapp.model.PurchaseMongoPersistence;
 import ec.edu.espe.bookstoreapp.model.Sale;
 import ec.edu.espe.bookstoreapp.model.SaleDetail;
+import ec.edu.espe.bookstoreapp.model.SaleDetailMongoPersistence;
 import ec.edu.espe.bookstoreapp.model.SaleMongoPersistence;
 import ec.edu.espe.bookstoreapp.model.Supplier;
 import ec.edu.espe.bookstoreapp.model.SupplierMongoPersistence;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.function.ToIntFunction;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -47,7 +47,6 @@ public class DataStore {
         try {
             LegacyMigration.run();
         } catch (RuntimeException ex) {
-            // La importacion de datos antiguos (carpeta data/) es opcional: si falla no debe impedir el ingreso.
             LOGGER.log(Level.WARNING, "No se pudo importar los datos antiguos de la carpeta data/.", ex);
         }
         fetch();
@@ -114,31 +113,30 @@ public class DataStore {
         suppliers.add(supplier);
     }
 
-    
     private static void assignSaleIds(Sale sale) {
-        sale.setIdSale(MongoStore.nextId("Sales", "Sales", "idSale"));
+        sale.setIdSale(SaleMongoPersistence.nextId());
         if (sale.getPayment() != null) {
-            sale.getPayment().setIdPayment(MongoStore.nextId("Payments", "Payments", "idPayment"));
+            sale.getPayment().setIdPayment(PaymentMongoPersistence.nextId());
         }
         for (SaleDetail detail : sale.getDetails()) {
-            detail.setIdDetail(MongoStore.nextId("SaleDetails", "SaleDetails", "idDetail"));
+            detail.setIdDetail(SaleDetailMongoPersistence.nextId());
         }
     }
 
     private static void assignPurchaseIds(Purchase purchase) {
-        purchase.setIdPurchase(MongoStore.nextId("Purchases", "Purchases", "idPurchase"));
+        purchase.setIdPurchase(PurchaseMongoPersistence.nextId());
         for (PurchaseDetail detail : purchase.getDetails()) {
-            detail.setIdPurchaseDetail(
-                    MongoStore.nextId("PurchaseDetails", "PurchaseDetails", "idPurchaseDetail"));
+            detail.setIdPurchaseDetail(PurchaseDetailMongoPersistence.nextId());
         }
     }
 
     private static boolean adjustStock(Product product, int delta) {
-        String collection = product instanceof Book ? BookMongoPersistence.COLLECTION : JournalMongoPersistence.COLLECTION;
-        return MongoStore.adjust(collection, "idProduct", product.getIdProduct(), "stock", delta);
+        if (product instanceof Book) {
+            return BookMongoPersistence.adjustStock(product.getIdProduct(), delta);
+        }
+        return JournalMongoPersistence.adjustStock(product.getIdProduct(), delta);
     }
 
-    
     public static synchronized void saveSale(Sale sale) {
         load();
         assignSaleIds(sale);
@@ -164,7 +162,6 @@ public class DataStore {
             throw ex;
         }
         try {
-            // La venta ya quedo guardada: si falla solo el historial de visitas se registra y no se revierte.
             CustomerMongoPersistence.addVisit(sale.getCustomer(), sale.getDate());
         } catch (RuntimeException ex) {
             LOGGER.log(Level.WARNING, "Venta " + sale.getIdSale() + " guardada, pero no se pudo registrar la visita "

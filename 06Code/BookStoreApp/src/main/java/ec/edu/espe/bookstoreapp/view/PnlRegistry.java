@@ -9,7 +9,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 import java.util.function.Consumer;
-import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -22,7 +21,6 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableModel;
-
 
 public class PnlRegistry<T> extends JPanel {
     private final Registry<T> registry;
@@ -47,9 +45,6 @@ public class PnlRegistry<T> extends JPanel {
         this(registry, pickMode, !pickMode);
     }
 
-    /**
-     * @param allowManage muestra los botones Editar y Eliminar (solo perfiles con permiso y fuera del modo selección)
-     */
     public PnlRegistry(Registry<T> registry, boolean pickMode, boolean allowManage) {
         super(new BorderLayout(0, 12));
         this.registry = registry;

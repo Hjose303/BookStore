@@ -14,7 +14,6 @@ import javax.swing.KeyStroke;
 import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
 
-
 public final class EntityPickerDialog<T> extends JDialog {
     private T chosen;
 
@@ -56,7 +55,6 @@ public final class EntityPickerDialog<T> extends JDialog {
         setLocationRelativeTo(parent);
     }
 
-    
     public static <T> T pick(Component parent, Registry<T> registry) {
         EntityPickerDialog<T> dialog = new EntityPickerDialog<>(parent, registry);
         dialog.setVisible(true);

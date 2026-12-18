@@ -4,15 +4,13 @@ import com.mongodb.client.model.Filters;
 import com.mongodb.client.model.Updates;
 import org.bson.Document;
 
-
 public class AdministratorMongoPersistence {
     private static final String COLLECTION = "Accounts";
     private static final String ID_FIELD = "idAdmin";
     private static final String USER_FIELD = "userName";
-    
+
     private static final String LEGACY_USER_FIELD = "username";
 
-    
     public static boolean saveAdministrator(Administrator administrator) {
         if (findByUserName(administrator.getUsername()) != null) {
             return false;
@@ -21,11 +19,10 @@ public class AdministratorMongoPersistence {
         try {
             MongoStore.collection(COLLECTION).insertOne(new Document(ID_FIELD, administrator.getIdAdmin())
                     .append(USER_FIELD, administrator.getUsername())
-                    .append("password", administrator.getPassword())
-                    .append("profile", administrator.getProfile().name()));
+                    .append("password", administrator.getPassword()));
         } catch (RuntimeException ex) {
             if (MongoStore.isDuplicateKey(ex)) {
-                return false; // otro equipo registro el mismo usuario al mismo tiempo
+                return false;
             }
             throw ex;
         }
@@ -45,11 +42,9 @@ public class AdministratorMongoPersistence {
         Administrator administrator = new Administrator(
                 MongoStore.text(document, userField), MongoStore.text(document, "password"));
         administrator.setIdAdmin(MongoStore.integer(document, ID_FIELD));
-        administrator.setProfile(UserProfile.fromText(MongoStore.text(document, "profile")));
         return administrator;
     }
 
-    
     public static void updatePassword(Administrator administrator, String previousStored, String newStoredPassword) {
         MongoStore.collection(COLLECTION).updateOne(
                 Filters.and(Filters.eq("password", previousStored),

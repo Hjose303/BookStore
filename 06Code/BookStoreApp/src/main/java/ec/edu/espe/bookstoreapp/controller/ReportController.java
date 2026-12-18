@@ -5,9 +5,10 @@ import ec.edu.espe.bookstoreapp.model.Customer;
 import ec.edu.espe.bookstoreapp.model.Purchase;
 import ec.edu.espe.bookstoreapp.model.PurchaseCsvPersistence;
 import ec.edu.espe.bookstoreapp.model.PurchasePdfPersistence;
+import ec.edu.espe.bookstoreapp.model.ReportFormat;
+import ec.edu.espe.bookstoreapp.model.Sale;
 import ec.edu.espe.bookstoreapp.model.SaleCsvPersistence;
 import ec.edu.espe.bookstoreapp.model.SalePdfPersistence;
-import ec.edu.espe.bookstoreapp.model.Sale;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.time.LocalDate;
@@ -55,7 +56,6 @@ public class ReportController {
                 : customer.getVisitHistory().size();
     }
 
-    /** Rango de fechas elegido por el usuario; un extremo nulo significa "sin limite". */
     public record DateRange(LocalDate from, LocalDate to) {
         public boolean isUnbounded() {
             return from == null && to == null;
@@ -132,7 +132,6 @@ public class ReportController {
         }
     }
 
-    /** Los extremos son inclusivos; si hay un limite, una fecha desconocida no entra en el reporte. */
     private static boolean isInRange(LocalDate date, LocalDate from, LocalDate to) {
         if (from == null && to == null) {
             return true;
@@ -144,7 +143,7 @@ public class ReportController {
         if (from == null && to == null) {
             return "No hay " + what + " registradas para generar el reporte.";
         }
-        return "No hay " + what + " en el período seleccionado.\n" + ec.edu.espe.bookstoreapp.model.ReportFormat
+        return "No hay " + what + " en el período seleccionado.\n" + ReportFormat
                 .period(from, to);
     }
 }

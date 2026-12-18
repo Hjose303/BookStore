@@ -1,11 +1,14 @@
 package ec.edu.espe.bookstoreapp.view;
 
 import ec.edu.espe.bookstoreapp.controller.AuthController;
+import ec.edu.espe.bookstoreapp.controller.StartupController;
+import ec.edu.espe.bookstoreapp.model.Administrator;
+import java.util.logging.Logger;
 import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
 
 public class FrmLogin extends javax.swing.JFrame {
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmLogin.class.getName());
+    private static final Logger LOGGER = Logger.getLogger(FrmLogin.class.getName());
 
     private final AuthController authController = new AuthController();
 
@@ -28,7 +31,7 @@ public class FrmLogin extends javax.swing.JFrame {
 
         jLabel2.setText("Usuario");
         jLabel3.setText("Contraseña");
-        // Enter en cualquiera de los campos inicia sesion.
+
         getRootPane().setDefaultButton(btmLogin);
         UiStyler.styleLabels(java.awt.Font.PLAIN, 14, BooklyTheme.TEXT, jLabel2, jLabel3);
 
@@ -242,19 +245,14 @@ public class FrmLogin extends javax.swing.JFrame {
             return;
         }
         setBusy(true, "Verificando...");
-        // Validacion y carga de datos fuera del hilo de la interfaz: la ventana nunca se congela.
+
         new javax.swing.SwingWorker<Boolean, String>() {
             @Override
             protected Boolean doInBackground() {
                 if (!authController.authenticateWithRetry(userName, password)) {
                     return false;
                 }
-                if (ec.edu.espe.bookstoreapp.model.MongoStore.hasIndexProblems()) {
-                    publish("Corrigiendo catálogos...");
-                    ec.edu.espe.bookstoreapp.controller.CatalogMigration.repairAndReindex();
-                }
-                publish("Cargando datos...");
-                ec.edu.espe.bookstoreapp.controller.DataStore.load();
+                StartupController.prepareData(message -> publish(message));
                 return true;
             }
 
@@ -268,12 +266,12 @@ public class FrmLogin extends javax.swing.JFrame {
                 setBusy(false, "Ingresar");
                 try {
                     if (get()) {
-                        logger.info("Inicio de sesion: " + userName);
-                        ec.edu.espe.bookstoreapp.model.Administrator session = authController.getCurrentAdmin();
-                        new FrmMenu(session.getProfile(), session.getUsername()).setVisible(true);
+                        LOGGER.info("Inicio de sesion: " + userName);
+                        Administrator session = authController.getCurrentAdmin();
+                        new FrmMenu(session.getUsername()).setVisible(true);
                         FrmLogin.this.dispose();
                     } else {
-                        logger.info("Credenciales incorrectas para el usuario: " + userName);
+                        LOGGER.info("Credenciales incorrectas para el usuario: " + userName);
                         JOptionPane.showMessageDialog(rootPane, "Usuario o contraseña incorrectos.",
                                 "Iniciar sesión", JOptionPane.WARNING_MESSAGE);
                         pwdPassword.setText("");

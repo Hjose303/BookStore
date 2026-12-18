@@ -1,12 +1,12 @@
 package ec.edu.espe.bookstoreapp.view;
 
-import ec.edu.espe.bookstoreapp.controller.Operations;
 import ec.edu.espe.bookstoreapp.controller.AuthController;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.swing.JOptionPane;
-import javax.swing.SwingConstants;
 
 public class FrmCreateAccount extends javax.swing.JFrame {
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmCreateAccount.class.getName());
+    private static final Logger LOGGER = Logger.getLogger(FrmCreateAccount.class.getName());
 
     private final AuthController authController = new AuthController();
 
@@ -166,8 +166,8 @@ public class FrmCreateAccount extends javax.swing.JFrame {
     private void btmCreateAccountActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btmCreateAccountActionPerformed
         String userName = txtUserName.getText().trim();
         String password = new String(pwdPassword.getPassword());
-        String confirmPassword = new String(pwdConfirmPassword.getPassword());        
-        
+        String confirmPassword = new String(pwdConfirmPassword.getPassword());
+
         FormLayout.runInBackground(getContentPane(), btmCreateAccount, "Creando...", "No se pudo crear la cuenta",
                 () -> authController.register(userName, password, confirmPassword),
                 created -> {
@@ -193,7 +193,7 @@ public class FrmCreateAccount extends javax.swing.JFrame {
                 }
             }
         } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
+            LOGGER.log(Level.SEVERE, null, ex);
         }
 
         java.awt.EventQueue.invokeLater(() -> new FrmCreateAccount().setVisible(true));

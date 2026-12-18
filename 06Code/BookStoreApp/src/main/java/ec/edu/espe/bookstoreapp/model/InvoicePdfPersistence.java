@@ -3,15 +3,16 @@ package ec.edu.espe.bookstoreapp.model;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import org.apache.pdfbox.pdmodel.PDDocument;
+import org.apache.pdfbox.pdmodel.PDPage;
+import org.apache.pdfbox.pdmodel.PDPageContentStream;
+import org.apache.pdfbox.pdmodel.common.PDRectangle;
+
 import static ec.edu.espe.bookstoreapp.model.PdfSupport.FONT;
 import static ec.edu.espe.bookstoreapp.model.PdfSupport.FONT_BOLD;
 import static ec.edu.espe.bookstoreapp.model.PdfSupport.text;
 import static ec.edu.espe.bookstoreapp.model.ReportFormat.fit;
 import static ec.edu.espe.bookstoreapp.model.ReportFormat.money;
-import org.apache.pdfbox.pdmodel.PDDocument;
-import org.apache.pdfbox.pdmodel.PDPage;
-import org.apache.pdfbox.pdmodel.PDPageContentStream;
-import org.apache.pdfbox.pdmodel.common.PDRectangle;
 
 public class InvoicePdfPersistence {
     private static final Path INVOICE_DIRECTORY = Path.of("invoices");

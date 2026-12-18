@@ -7,7 +7,6 @@ import java.util.Base64;
 import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
 
-
 public final class PasswordHasher {
     private static final String PREFIX = "pbkdf2";
     private static final int ITERATIONS = 600_000;

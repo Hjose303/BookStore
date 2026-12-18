@@ -99,13 +99,11 @@ public final class UiStyler {
         });
     }
 
-    
     @SuppressWarnings("unchecked")
     public static void styleComboBox(JComboBox<?> comboBox) {
         comboBox.setUI(new javax.swing.plaf.basic.BasicComboBoxUI() {
             @Override
             public void paintCurrentValueBackground(java.awt.Graphics g, java.awt.Rectangle bounds, boolean hasFocus) {
-                // La UI basica pinta con UIManager "ComboBox.background" (claro) e ignora el color del componente.
                 g.setColor(comboBox.getBackground());
                 g.fillRect(bounds.x, bounds.y, bounds.width, bounds.height);
             }
@@ -216,7 +214,7 @@ public final class UiStyler {
         table.getTableHeader().setBackground(BooklyTheme.TABLE_HEADER);
         table.getTableHeader().setForeground(BooklyTheme.TABLE_TEXT);
         table.getTableHeader().setReorderingAllowed(false);
-        // Nimbus ignora setBackground/setForeground del encabezado: se usa un renderizador propio.
+
         table.getTableHeader().setDefaultRenderer(new HeaderRenderer());
         if (table.getParent() instanceof javax.swing.JViewport viewport) {
             viewport.setBackground(BooklyTheme.TABLE_BG);
@@ -230,7 +228,6 @@ public final class UiStyler {
         table.setDefaultRenderer(Double.class, new ZebraRenderer(SwingConstants.RIGHT));
     }
 
-    
     private static final class ZebraRenderer extends DefaultTableCellRenderer {
         private final int alignment;
 
@@ -254,7 +251,6 @@ public final class UiStyler {
         }
     }
 
-    
     private static final class HeaderRenderer extends DefaultTableCellRenderer {
         HeaderRenderer() {
             setHorizontalAlignment(SwingConstants.CENTER);

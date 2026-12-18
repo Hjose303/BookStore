@@ -51,4 +51,8 @@ public class JournalMongoPersistence {
                 .append("yearOfPublication", MongoStore.format(journal.getYearOfPublication()));
         MongoStore.upsert(COLLECTION, ID_FIELD, journal.getIdProduct(), document);
     }
+
+    public static boolean adjustStock(int idProduct, int delta) {
+        return MongoStore.adjust(COLLECTION, ID_FIELD, idProduct, "stock", delta);
+    }
 }

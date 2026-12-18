@@ -5,7 +5,6 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import org.bson.Document;
 
-
 public class SaleDetailMongoPersistence {
     private static final String COLLECTION = "SaleDetails";
     private static final String ID_FIELD = "idDetail";
@@ -21,5 +20,9 @@ public class SaleDetailMongoPersistence {
             details.put(detail.getIdDetail(), detail);
         }
         return details;
+    }
+
+    public static int nextId() {
+        return MongoStore.nextId(COLLECTION, COLLECTION, ID_FIELD);
     }
 }

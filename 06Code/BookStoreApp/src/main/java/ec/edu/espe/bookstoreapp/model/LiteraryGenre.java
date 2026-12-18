@@ -4,7 +4,7 @@ public class LiteraryGenre {
     private static int idCurrentGenre = 1;
     private int idLiteraryGenre;
     private String literaryGenre;
-    
+
     private String location;
 
     public LiteraryGenre() {

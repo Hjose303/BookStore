@@ -2,12 +2,12 @@ package ec.edu.espe.bookstoreapp.view;
 
 import ec.edu.espe.bookstoreapp.controller.ReportController;
 import ec.edu.espe.bookstoreapp.model.Customer;
-import javax.swing.table.DefaultTableModel;
 import java.awt.Color;
 import java.awt.Font;
 import javax.swing.BorderFactory;
 import javax.swing.JLabel;
 import javax.swing.border.EmptyBorder;
+import javax.swing.table.DefaultTableModel;
 
 public class PnlCustomers extends javax.swing.JPanel {
     private final ReportController reportController = new ReportController();

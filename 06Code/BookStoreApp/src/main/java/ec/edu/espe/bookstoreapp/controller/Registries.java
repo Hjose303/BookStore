@@ -15,12 +15,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 
-
 public final class Registries {
     private Registries() {
     }
 
-    
     public static List<Registry<?>> all() {
         return List.of(customers(), suppliers(), authors(), editorials(), genres(), levels(), paymentMethods());
     }
@@ -50,8 +48,6 @@ public final class Registries {
     private static FieldSpec name(String key, String label) {
         return FieldSpec.text(key, label, true, "");
     }
-
-
 
     public static Registry<Author> authors() {
         return new Registry<>("Autores", "autor", new String[]{"ID", "Nombre"},
@@ -99,8 +95,6 @@ public final class Registries {
                 v -> CatalogService.registerPaymentMethod(value(v, "name")));
     }
 
-    // ------------------------------------------------------------------ personas
-
     public static Registry<Customer> customers() {
         return new Registry<>("Clientes", "cliente",
                 new String[]{"ID", "Nombre", "Cédula/RUC", "Correo", "Teléfono", "Visitas"},
@@ -133,8 +127,6 @@ public final class Registries {
                 v -> CatalogService.registerSupplier(value(v, "name"), value(v, "taxId"), value(v, "phone"),
                         value(v, "email"), value(v, "address")));
     }
-
-    // ------------------------------------------------------------------ productos
 
     private static String number(String text) {
         return text == null ? "" : text.trim().replace(',', '.');

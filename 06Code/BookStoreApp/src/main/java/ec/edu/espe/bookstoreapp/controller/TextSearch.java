@@ -3,7 +3,6 @@ package ec.edu.espe.bookstoreapp.controller;
 import java.text.Normalizer;
 import java.util.Locale;
 
-
 public final class TextSearch {
     private TextSearch() {
     }
@@ -16,7 +15,6 @@ public final class TextSearch {
         return decomposed.replaceAll("\\p{M}+", "").toLowerCase(Locale.ROOT).trim();
     }
 
-    
     public static boolean matches(String query, String... fields) {
         String normalizedQuery = normalize(query);
         if (normalizedQuery.isEmpty()) {

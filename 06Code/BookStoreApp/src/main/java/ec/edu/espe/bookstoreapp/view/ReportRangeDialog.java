@@ -22,10 +22,6 @@ import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
 
-/**
- * Ventana para elegir el rango de fechas (Desde / Hasta) de un reporte. Devuelve null si el usuario cancela;
- * un extremo vacío significa "sin límite" y los dos vacíos equivalen a todo el historial.
- */
 final class ReportRangeDialog extends JDialog {
     private final JDateChooser jdcFrom = new JDateChooser();
     private final JDateChooser jdcTo = new JDateChooser();

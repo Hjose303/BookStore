@@ -1,12 +1,14 @@
 package ec.edu.espe.bookstoreapp.view;
 
 import ec.edu.espe.bookstoreapp.controller.BookController;
-
-import javax.swing.JOptionPane;
+import ec.edu.espe.bookstoreapp.model.Author;
+import ec.edu.espe.bookstoreapp.model.Book;
 import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Font;
+import java.util.ArrayList;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.border.EmptyBorder;
 
 public class PnlBooks extends javax.swing.JPanel {
@@ -21,7 +23,6 @@ public class PnlBooks extends javax.swing.JPanel {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
-
         jPanel1 = new javax.swing.JPanel();
         lblBooks = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
@@ -257,21 +258,21 @@ public class PnlBooks extends javax.swing.JPanel {
     }//GEN-LAST:event_btmAddActionPerformed
 
     private void search() {
-        java.util.ArrayList<ec.edu.espe.bookstoreapp.model.Book> result = bookController.search(
+        ArrayList<Book> result = bookController.search(
                 txtTitle.getText(), txtAuthor.getText(), chkOnlyStock.isSelected());
 
         javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) tblBooks.getModel();
         model.setRowCount(0);
 
-        for (ec.edu.espe.bookstoreapp.model.Book book : result) {
+        for (Book book : result) {
             StringBuilder authors = new StringBuilder();
             if (book.getAuthor() != null) {
-                for (ec.edu.espe.bookstoreapp.model.Author a : book.getAuthor()) {
-                    if (a != null && a.getName() != null && !a.getName().isBlank()) {
+                for (Author author : book.getAuthor()) {
+                    if (author != null && author.getName() != null && !author.getName().isBlank()) {
                         if (authors.length() > 0) {
                             authors.append(", ");
                         }
-                        authors.append(a.getName().trim());
+                        authors.append(author.getName().trim());
                     }
                 }
             }

@@ -5,13 +5,14 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.List;
+import org.apache.pdfbox.pdmodel.PDDocument;
+
 import static ec.edu.espe.bookstoreapp.model.PdfReportCursor.LINE;
 import static ec.edu.espe.bookstoreapp.model.PdfReportCursor.MARGIN;
 import static ec.edu.espe.bookstoreapp.model.PdfSupport.FONT;
 import static ec.edu.espe.bookstoreapp.model.PdfSupport.FONT_BOLD;
 import static ec.edu.espe.bookstoreapp.model.ReportFormat.fit;
 import static ec.edu.espe.bookstoreapp.model.ReportFormat.money;
-import org.apache.pdfbox.pdmodel.PDDocument;
 
 public class SalePdfPersistence {
     private static final Path REPORT_DIRECTORY = Path.of("reports");

@@ -12,7 +12,6 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
-
 public class PnlAddJournals extends JPanel {
     private final JournalController journalController = new JournalController();
     private final JTextField txtName = new JTextField();

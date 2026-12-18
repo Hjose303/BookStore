@@ -33,7 +33,6 @@ public class SaleDetail {
         return computeSubtotal(getUnitPrice(), quantityProduct);
     }
 
-    
     public float getUnitPrice() {
         if (unitPrice > 0.0f || product == null) {
             return unitPrice;

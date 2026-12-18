@@ -26,7 +26,6 @@ public class CustomerMongoPersistence {
         return customers;
     }
 
-    
     public static void addVisit(Customer customer, LocalDate date) {
         if (customer != null && date != null) {
             MongoStore.push(COLLECTION, ID_FIELD, customer.getIdCustomer(), "visitHistory", MongoStore.format(date));
@@ -50,5 +49,9 @@ public class CustomerMongoPersistence {
                 .append("phone", customer.getPhone())
                 .append("visitHistory", visits);
         MongoStore.upsert(COLLECTION, ID_FIELD, customer.getIdCustomer(), document);
+    }
+
+    public static int nextId() {
+        return MongoStore.nextId(COLLECTION, COLLECTION, ID_FIELD);
     }
 }

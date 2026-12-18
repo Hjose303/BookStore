@@ -9,10 +9,11 @@ import ec.edu.espe.bookstoreapp.model.PurchaseDetail;
 import ec.edu.espe.bookstoreapp.model.Supplier;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class NewPurchaseController {
-    private static final java.util.logging.Logger LOGGER =
-            java.util.logging.Logger.getLogger(NewPurchaseController.class.getName());
+    private static final Logger LOGGER = Logger.getLogger(NewPurchaseController.class.getName());
 
     public static class PurchaseLine {
         private final Product product;
@@ -100,7 +101,6 @@ public class NewPurchaseController {
         return total;
     }
 
-    
     public PurchaseResult registerPurchase(Supplier supplier) throws InvalidValueException {
         if (supplier == null) {
             throw new InvalidValueException("Elige o registra el proveedor.");
@@ -127,7 +127,7 @@ public class NewPurchaseController {
                 detail.getProduct().updateStock(-detail.getStockPurchase());
             }
             purchases.remove(purchase);
-            LOGGER.log(java.util.logging.Level.SEVERE, "Error al guardar la compra", ex);
+            LOGGER.log(Level.SEVERE, "Error al guardar la compra", ex);
             throw new InvalidValueException("No se pudo guardar la compra. No se sumó stock y la lista se conserva; "
                     + "revisa la conexión e inténtalo de nuevo.");
         }

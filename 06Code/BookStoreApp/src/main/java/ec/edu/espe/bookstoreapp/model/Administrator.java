@@ -5,7 +5,6 @@ public class Administrator {
     private int idAdmin;
     private String username;
     private String password;
-    private UserProfile profile = UserProfile.ADMINISTRADOR;
 
     public Administrator() {
         this.idAdmin = idCurrent++;
@@ -15,11 +14,6 @@ public class Administrator {
         this.idAdmin = idCurrent++;
         this.username = username;
         this.password = password;
-    }
-
-    public Administrator(String username, String password, UserProfile profile) {
-        this(username, password);
-        setProfile(profile);
     }
 
     public boolean validateCredentials(String username, String password) {
@@ -61,20 +55,11 @@ public class Administrator {
         this.password = password;
     }
 
-    public UserProfile getProfile() {
-        return profile;
-    }
-
-    public void setProfile(UserProfile profile) {
-        this.profile = profile == null ? UserProfile.ADMINISTRADOR : profile;
-    }
-
     @Override
     public String toString() {
         return "Administrator{"
                 + "idAdmin=" + idAdmin
                 + ", username='" + username + '\''
-                + ", profile=" + profile
                 + '}';
     }
 }

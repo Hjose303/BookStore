@@ -15,7 +15,6 @@ import ec.edu.espe.bookstoreapp.model.Journal;
 import ec.edu.espe.bookstoreapp.model.JournalMongoPersistence;
 import ec.edu.espe.bookstoreapp.model.JsonPersistence;
 import ec.edu.espe.bookstoreapp.model.LiteraryGenre;
-import ec.edu.espe.bookstoreapp.model.MongoStore;
 import ec.edu.espe.bookstoreapp.model.Product;
 import ec.edu.espe.bookstoreapp.model.Purchase;
 import ec.edu.espe.bookstoreapp.model.PurchaseMongoPersistence;
@@ -24,7 +23,6 @@ import ec.edu.espe.bookstoreapp.model.SaleMongoPersistence;
 import ec.edu.espe.bookstoreapp.model.Supplier;
 import ec.edu.espe.bookstoreapp.model.SupplierMongoPersistence;
 import java.util.ArrayList;
-import org.bson.Document;
 
 final class LegacyMigration {
     private static final Gson BOOK_GSON = new Gson();
@@ -58,8 +56,7 @@ final class LegacyMigration {
         for (Supplier supplier : suppliers) {
             SupplierMongoPersistence.saveSupplier(supplier);
         }
-        // Editoriales, autores, generos, niveles y metodos de pago se resuelven por nombre (una sola vez cada
-        // uno) antes de guardar: la version anterior creaba un registro nuevo por cada libro o venta.
+
         for (Book book : books) {
             resolveCatalogs(book);
         }
@@ -91,9 +88,8 @@ final class LegacyMigration {
 
     private static ArrayList<Book> loadLegacyBooks() {
         ArrayList<Book> books = new ArrayList<>();
-        for (Document document : MongoStore.findAll(BookMongoPersistence.COLLECTION, BookMongoPersistence.ID_FIELD)) {
-            document.remove("_id");
-            books.add(BOOK_GSON.fromJson(document.toJson(), Book.class));
+        for (String json : BookMongoPersistence.loadRawJson()) {
+            books.add(BOOK_GSON.fromJson(json, Book.class));
         }
         return books;
     }
@@ -101,9 +97,8 @@ final class LegacyMigration {
     private static ArrayList<Sale> loadLegacySales() {
         ArrayList<Sale> sales = new ArrayList<>();
         Gson gson = JsonPersistence.gson();
-        for (Document document : MongoStore.findAll(SaleMongoPersistence.COLLECTION, SaleMongoPersistence.ID_FIELD)) {
-            document.remove("_id");
-            sales.add(gson.fromJson(document.toJson(), Sale.class));
+        for (String json : SaleMongoPersistence.loadRawJson()) {
+            sales.add(gson.fromJson(json, Sale.class));
         }
         if (!sales.isEmpty()) {
             return sales;
@@ -128,7 +123,6 @@ final class LegacyMigration {
         T get() throws InvalidValueException;
     }
 
-    
     private static <T> T resolve(CatalogLookup<T> lookup) {
         try {
             return lookup.get();

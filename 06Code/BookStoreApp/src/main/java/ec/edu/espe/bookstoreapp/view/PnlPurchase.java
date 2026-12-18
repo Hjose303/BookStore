@@ -24,7 +24,6 @@ import javax.swing.SwingWorker;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 
-
 public class PnlPurchase extends JPanel {
     private final NewPurchaseController purchaseController = new NewPurchaseController();
     private final ProductSearchPanel searchPanel;

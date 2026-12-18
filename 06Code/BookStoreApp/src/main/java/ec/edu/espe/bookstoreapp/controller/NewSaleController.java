@@ -14,10 +14,11 @@ import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class NewSaleController {
-    private static final java.util.logging.Logger LOGGER =
-            java.util.logging.Logger.getLogger(NewSaleController.class.getName());
+    private static final Logger LOGGER = Logger.getLogger(NewSaleController.class.getName());
 
     public static class CartLine {
         private final Product product;
@@ -84,7 +85,7 @@ public class NewSaleController {
     }
 
     private final ArrayList<CartLine> cart = new ArrayList<>();
-    
+
     public int availableFor(Product product) {
         return product == null ? 0 : Math.max(0, product.getStock() - quantityInCart(product));
     }
@@ -125,7 +126,7 @@ public class NewSaleController {
         }
         return total;
     }
-    
+
     public SaleResult processSale(Customer customer, String paidText, String saleType, String paymentMethodName)
             throws InvalidValueException {
         if (cart.isEmpty()) {
@@ -139,7 +140,8 @@ public class NewSaleController {
         }
         float total = getTotal();
         if (paid < total) {
-            throw new InvalidValueException(String.format("El monto abonado ($%.2f) es menor al total ($%.2f).", paid, total));
+            throw new InvalidValueException(
+                    String.format("El monto abonado ($%.2f) es menor al total ($%.2f).", paid, total));
         }
                 if (paymentMethodName == null || !CatalogService.PAYMENT_METHOD_NAMES.contains(paymentMethodName)) {
             throw new InvalidValueException("Selecciona el método de pago: Efectivo, Transferencia o Tarjeta.");
@@ -151,8 +153,9 @@ public class NewSaleController {
             method = CatalogService.getOrCreatePaymentMethod(paymentMethodName);
             buyer = customer != null ? customer : CatalogService.consumerFinal();
         } catch (RuntimeException ex) {
-            LOGGER.log(java.util.logging.Level.SEVERE, "Error al leer cliente/metodo de pago", ex);
-            throw new InvalidValueException("No se pudo leer la base de datos. Revisa la conexión e inténtalo de nuevo.");
+            LOGGER.log(Level.SEVERE, "Error al leer cliente/metodo de pago", ex);
+            throw new InvalidValueException(
+                    "No se pudo leer la base de datos. Revisa la conexión e inténtalo de nuevo.");
         }
 
         Sale sale = Operations.createSale(buyer, saleType);
@@ -186,9 +189,9 @@ public class NewSaleController {
             if (!buyer.getVisitHistory().isEmpty()) {
                 buyer.getVisitHistory().remove(buyer.getVisitHistory().size() - 1);
             }
-            LOGGER.log(java.util.logging.Level.SEVERE, "Error al guardar la venta", ex);
-            throw new InvalidValueException("No se pudo guardar la venta. No se descontó stock y el carrito se conserva; "
-                    + "revisa la conexión e inténtalo de nuevo.");
+            LOGGER.log(Level.SEVERE, "Error al guardar la venta", ex);
+            throw new InvalidValueException("No se pudo guardar la venta. No se descontó stock y el carrito se "
+                    + "conserva; revisa la conexión e inténtalo de nuevo.");
         }
 
         StringBuilder invoiceInfo = new StringBuilder();
@@ -197,13 +200,13 @@ public class NewSaleController {
         try {
             csvFile = InvoiceCsvPersistence.generateInvoice(sale);
         } catch (java.io.IOException ex) {
-            LOGGER.log(java.util.logging.Level.WARNING, "Error al generar factura CSV", ex);
+            LOGGER.log(Level.WARNING, "Error al generar factura CSV", ex);
             invoiceInfo.append("\nNo se pudo generar la factura CSV (detalle en la carpeta logs).");
         }
         try {
             pdfFile = InvoicePdfPersistence.generateInvoice(sale);
         } catch (java.io.IOException ex) {
-            LOGGER.log(java.util.logging.Level.WARNING, "Error al generar factura PDF", ex);
+            LOGGER.log(Level.WARNING, "Error al generar factura PDF", ex);
             invoiceInfo.append("\nNo se pudo generar la factura PDF (detalle en la carpeta logs).");
         }
 

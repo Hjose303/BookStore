@@ -1,5 +1,6 @@
 package ec.edu.espe.bookstoreapp.model;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -8,33 +9,46 @@ import org.bson.Document;
 public class PaymentMethodMongoPersistence {
     private static final String COLLECTION = "PaymentMethods";
     private static final String ID_FIELD = "idPaymentMethod";
+    private static final String NAME_FIELD = "namePaymentMethod";
 
-    public static java.util.ArrayList<PaymentMethod> loadAll() {
-        java.util.ArrayList<PaymentMethod> all = new java.util.ArrayList<>();
+    public static ArrayList<PaymentMethod> loadAll() {
+        ArrayList<PaymentMethod> all = new ArrayList<>();
         for (Document document : MongoStore.findAll(COLLECTION, ID_FIELD)) {
-            PaymentMethod item = new PaymentMethod(MongoStore.text(document, "namePaymentMethod"));
-            item.setIdPaymentMethod(MongoStore.integer(document, ID_FIELD));
-            all.add(item);
+            all.add(fromDocument(document));
         }
         return all;
     }
 
     public static Map<Integer, PaymentMethod> loadByIds(Collection<Integer> ids) {
-        Map<Integer, PaymentMethod> methods = new LinkedHashMap<>();
+        Map<Integer, PaymentMethod> found = new LinkedHashMap<>();
         for (Document document : MongoStore.findByIds(COLLECTION, ID_FIELD, ids)) {
-            PaymentMethod method = new PaymentMethod(MongoStore.text(document, "namePaymentMethod"));
-            method.setIdPaymentMethod(MongoStore.integer(document, ID_FIELD));
-            methods.put(method.getIdPaymentMethod(), method);
+            PaymentMethod item = fromDocument(document);
+            found.put(item.getIdPaymentMethod(), item);
         }
-        return methods;
+        return found;
     }
 
-    public static void savePaymentMethod(PaymentMethod method) {
-        if (method == null) {
+    public static PaymentMethod findByName(String name) {
+        Document document = MongoStore.findByName(COLLECTION, NAME_FIELD, name);
+        return document == null ? null : fromDocument(document);
+    }
+
+    public static int nextId() {
+        return MongoStore.nextId(COLLECTION, COLLECTION, ID_FIELD);
+    }
+
+    public static void savePaymentMethod(PaymentMethod item) {
+        if (item == null) {
             return;
         }
-        Document document = new Document(ID_FIELD, method.getIdPaymentMethod())
-                .append("namePaymentMethod", method.getNamePaymentMethod());
-        MongoStore.upsert(COLLECTION, ID_FIELD, method.getIdPaymentMethod(), document);
+        Document document = new Document(ID_FIELD, item.getIdPaymentMethod())
+                .append(NAME_FIELD, item.getNamePaymentMethod());
+        MongoStore.upsert(COLLECTION, ID_FIELD, item.getIdPaymentMethod(), document);
+    }
+
+    private static PaymentMethod fromDocument(Document document) {
+        PaymentMethod item = new PaymentMethod(MongoStore.text(document, NAME_FIELD));
+        item.setIdPaymentMethod(MongoStore.integer(document, ID_FIELD));
+        return item;
     }
 }

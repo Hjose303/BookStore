@@ -10,7 +10,6 @@ import java.util.logging.SimpleFormatter;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 
-
 public final class AppLog {
     private static final Logger LOGGER = Logger.getLogger(AppLog.class.getName());
     private static final Path DIRECTORY = Path.of("logs");
@@ -19,7 +18,6 @@ public final class AppLog {
     private AppLog() {
     }
 
-    
     public static String location() {
         return "la carpeta logs";
     }

@@ -9,8 +9,8 @@ import com.mongodb.client.MongoClients;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.model.Collation;
 import com.mongodb.client.model.CollationStrength;
-import com.mongodb.client.model.FindOneAndUpdateOptions;
 import com.mongodb.client.model.Filters;
+import com.mongodb.client.model.FindOneAndUpdateOptions;
 import com.mongodb.client.model.IndexOptions;
 import com.mongodb.client.model.Indexes;
 import com.mongodb.client.model.Projections;
@@ -31,7 +31,6 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.bson.Document;
 import org.bson.conversions.Bson;
-
 
 public final class MongoStore {
     private static final Logger LOGGER = Logger.getLogger(MongoStore.class.getName());
@@ -89,7 +88,6 @@ public final class MongoStore {
         return client;
     }
 
-    
     public static void ping() {
         client().getDatabase(databaseName()).runCommand(new Document("ping", 1));
     }
@@ -104,7 +102,6 @@ public final class MongoStore {
         return client().getDatabase(databaseName()).getCollection(name);
     }
 
-    
     private static synchronized void ensureIndexes() {
         if (indexesChecked) {
             return;
@@ -157,7 +154,7 @@ public final class MongoStore {
         try {
             raw(collection).createIndex(keys, options);
         } catch (com.mongodb.MongoTimeoutException | com.mongodb.MongoSocketException ex) {
-            indexesChecked = false; // se reintentara en la siguiente operacion
+            indexesChecked = false;
             throw ex;
         } catch (RuntimeException ex) {
             INDEX_PROBLEMS.add(collection);
@@ -165,26 +162,23 @@ public final class MongoStore {
             String reason = message.contains("E11000")
                     ? "hay nombres repetidos (se comparan sin distinguir mayusculas ni acentos)"
                     : message.substring(0, Math.min(message.length(), 200));
-            // Una sola linea: el detalle completo del driver llenaba la consola con trazas enormes.
+
             LOGGER.log(Level.WARNING, "No se pudo crear el indice unico de {0} {1}: {2}. "
                     + "Se corrige solo al iniciar sesion o con CatalogMigration --apply.",
                     new Object[]{collection, keys, reason});
         }
     }
 
-    /** Indica si algun indice unico no pudo crearse (normalmente por nombres duplicados en un catalogo). */
     public static boolean hasIndexProblems() {
         return !INDEX_PROBLEMS.isEmpty();
     }
 
-    /** Vuelve a intentar crear los indices, por ejemplo despues de fusionar duplicados. */
     public static synchronized void retryIndexes() {
         INDEX_PROBLEMS.clear();
         indexesChecked = false;
         ensureIndexes();
     }
 
-    
     public static int nextId(String sequence, String... collectionAndIdField) {
         MongoCollection<Document> counters = raw(COUNTERS);
         long max = 0;
@@ -208,7 +202,6 @@ public final class MongoStore {
         return updated == null ? 1 : integer(updated, "seq");
     }
 
-    
     public static boolean adjust(String collection, String idField, int id, String field, int delta) {
         Bson filter = delta < 0
                 ? Filters.and(Filters.eq(idField, id), Filters.gte(field, -delta))
@@ -216,7 +209,6 @@ public final class MongoStore {
         return collection(collection).updateOne(filter, Updates.inc(field, delta)).getMatchedCount() > 0;
     }
 
-    
     public static Document findByName(String collection, String field, String value) {
         return collection(collection).find(Filters.eq(field, value)).collation(CASE_INSENSITIVE).first();
     }
@@ -274,7 +266,6 @@ public final class MongoStore {
         }
     }
 
-    
     private static Integer toInteger(Object value) {
         if (value instanceof Number number) {
             return number.intValue();
@@ -369,7 +360,6 @@ public final class MongoStore {
         return result;
     }
 
-    
     public static List<Document> documents(Document document, String key) {
         List<Document> result = new ArrayList<>();
         if (document.get(key) instanceof List<?> values) {
@@ -386,7 +376,6 @@ public final class MongoStore {
         return document.get(key) instanceof Document child ? child : null;
     }
 
-    
     public static void push(String collection, String idField, int id, String field, Object value) {
         collection(collection).updateOne(Filters.eq(idField, id), Updates.push(field, value));
     }

@@ -1,15 +1,15 @@
 package ec.edu.espe.bookstoreapp.view;
 
 import ec.edu.espe.bookstoreapp.controller.JournalController;
-
-import javax.swing.JOptionPane;
+import ec.edu.espe.bookstoreapp.model.Journal;
 import java.awt.Color;
 import java.awt.Font;
+import java.util.ArrayList;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.border.EmptyBorder;
 
 public class PnlJournals extends javax.swing.JPanel {
-
     private final JournalController journalController = new JournalController();
 
     public PnlJournals() {
@@ -21,7 +21,6 @@ public class PnlJournals extends javax.swing.JPanel {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
-
         jPanel5 = new javax.swing.JPanel();
         lblJournals = new javax.swing.JLabel();
         jPanel6 = new javax.swing.JPanel();
@@ -220,7 +219,7 @@ public class PnlJournals extends javax.swing.JPanel {
         setBackground(BooklyTheme.BACKGROUND);
         setBorder(new EmptyBorder(15, 20, 15, 20));
 
-        jPanel5.setBackground(BooklyTheme.BACKGROUND);        
+        jPanel5.setBackground(BooklyTheme.BACKGROUND);
         jPanel6.setBackground(BooklyTheme.PANEL);
         jPanel7.setBackground(BooklyTheme.BACKGROUND);
 
@@ -242,16 +241,16 @@ public class PnlJournals extends javax.swing.JPanel {
 
         UiStyler.styleTable(tblJournals);
 
-        UiStyler.styleScrollPane(jScrollPane2);                
+        UiStyler.styleScrollPane(jScrollPane2);
     }
 
     private void search() {
-        java.util.ArrayList<ec.edu.espe.bookstoreapp.model.Journal> result = journalController.search(txtTitle.getText());
+        ArrayList<Journal> result = journalController.search(txtTitle.getText());
 
         javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) tblJournals.getModel();
         model.setRowCount(0);
 
-        for (ec.edu.espe.bookstoreapp.model.Journal journal : result) {
+        for (Journal journal : result) {
             model.addRow(new Object[]{
                 journal.getTitle(),
                 journal.getEditorial() != null ? journal.getEditorial().getNameEditorial() : "N/A",

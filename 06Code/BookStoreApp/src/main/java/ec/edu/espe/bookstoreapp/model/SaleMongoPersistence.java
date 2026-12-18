@@ -7,10 +7,9 @@ import java.util.Map;
 import java.util.Set;
 import org.bson.Document;
 
-
 public class SaleMongoPersistence {
-    public static final String COLLECTION = "Sales";
-    public static final String ID_FIELD = "idSale";
+    private static final String COLLECTION = "Sales";
+    private static final String ID_FIELD = "idSale";
 
     public static ArrayList<Sale> loadSales(Map<Integer, Product> products, Map<Integer, Customer> customers) {
         ArrayList<Document> documents = MongoStore.findAll(COLLECTION, ID_FIELD);
@@ -121,5 +120,18 @@ public class SaleMongoPersistence {
                 .append("idCustomer", customer == null ? null : customer.getIdCustomer())
                 .append("payment", paymentDocument)
                 .append("details", details);
+    }
+
+    public static int nextId() {
+        return MongoStore.nextId(COLLECTION, COLLECTION, ID_FIELD);
+    }
+
+    public static List<String> loadRawJson() {
+        List<String> items = new ArrayList<>();
+        for (Document document : MongoStore.findAll(COLLECTION, ID_FIELD)) {
+            document.remove("_id");
+            items.add(document.toJson());
+        }
+        return items;
     }
 }

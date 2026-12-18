@@ -6,7 +6,6 @@ import java.util.Map;
 import java.util.Set;
 import org.bson.Document;
 
-
 public class PurchaseMongoPersistence {
     private static final String COLLECTION = "Purchases";
     private static final String ID_FIELD = "idPurchase";
@@ -77,5 +76,9 @@ public class PurchaseMongoPersistence {
                 .append("idSupplier", supplier == null ? null : supplier.getIdSupplier())
                 .append("details", details);
         MongoStore.upsert(COLLECTION, ID_FIELD, purchase.getIdPurchase(), document);
+    }
+
+    public static int nextId() {
+        return MongoStore.nextId(COLLECTION, COLLECTION, ID_FIELD);
     }
 }

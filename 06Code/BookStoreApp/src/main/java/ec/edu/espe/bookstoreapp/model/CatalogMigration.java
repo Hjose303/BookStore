@@ -1,12 +1,13 @@
-package ec.edu.espe.bookstoreapp.controller;
+package ec.edu.espe.bookstoreapp.model;
 
 import com.mongodb.client.model.Filters;
 import com.mongodb.client.model.Updates;
-import ec.edu.espe.bookstoreapp.model.MongoStore;
+import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -34,7 +35,6 @@ public final class CatalogMigration {
     private CatalogMigration() {
     }
 
-
     public static void repairAndReindex() {
         if (!MongoStore.hasIndexProblems()) {
             return;
@@ -52,9 +52,13 @@ public final class CatalogMigration {
         }
     }
 
-    /** Clave de comparacion equivalente al indice (sin mayusculas ni acentos), pero la ñ sigue siendo otra letra. */
     private static String key(String text) {
-        return text == null ? "" : TextSearch.normalize(text.replace('ñ', '\u0001').replace('Ñ', '\u0001'));
+        return text == null ? "" : normalize(text.replace('ñ', '\u0001').replace('Ñ', '\u0001'));
+    }
+
+    private static String normalize(String text) {
+        String decomposed = Normalizer.normalize(text, Normalizer.Form.NFD);
+        return decomposed.replaceAll("\\p{M}+", "").toLowerCase(Locale.ROOT).trim();
     }
 
     private static void backup(String collection, List<Document> removed) {
@@ -83,7 +87,7 @@ public final class CatalogMigration {
         for (Document document : MongoStore.findAll(catalog.collection(), catalog.idField())) {
             String key = key(MongoStore.text(document, catalog.nameField()));
             if (key.isEmpty()) {
-                continue; 
+                continue;
             }
             byName.computeIfAbsent(key, k -> new ArrayList<>()).add(document);
         }
@@ -93,7 +97,7 @@ public final class CatalogMigration {
                 continue;
             }
             groups++;
-            int keep = MongoStore.integer(group.get(0), catalog.idField()); 
+            int keep = MongoStore.integer(group.get(0), catalog.idField());
             List<Integer> duplicates = new ArrayList<>();
             for (int i = 1; i < group.size(); i++) {
                 duplicates.add(MongoStore.integer(group.get(i), catalog.idField()));

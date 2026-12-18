@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 
-
 public record Registry<T>(
         String title,
         String singular,
@@ -15,7 +14,6 @@ public record Registry<T>(
         Function<T, Object[]> row,
         Function<T, String> label,
         Creator<T> creator) {
-
     @FunctionalInterface
     public interface Creator<T> {
         T create(Map<String, String> values) throws InvalidValueException;

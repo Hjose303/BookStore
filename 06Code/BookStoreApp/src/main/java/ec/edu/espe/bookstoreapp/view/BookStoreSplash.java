@@ -1,9 +1,12 @@
 package ec.edu.espe.bookstoreapp.view;
 
+import ec.edu.espe.bookstoreapp.controller.StartupController;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.swing.SwingConstants;
 
 public class BookStoreSplash extends javax.swing.JFrame {
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(BookStoreSplash.class.getName());
+    private static final Logger LOGGER = Logger.getLogger(BookStoreSplash.class.getName());
 
     public BookStoreSplash() {
         initComponents();
@@ -57,12 +60,11 @@ public class BookStoreSplash extends javax.swing.JFrame {
         pack();
         setLocationRelativeTo(null);
 
-        // Comprueba la conexion a MongoDB mientras se muestra la pantalla de inicio.
         final java.util.concurrent.atomic.AtomicReference<String> connectionError =
                 new java.util.concurrent.atomic.AtomicReference<>();
         new Thread(() -> {
             try {
-                ec.edu.espe.bookstoreapp.model.MongoStore.ping();
+                StartupController.checkConnection();
             } catch (RuntimeException ex) {
                 connectionError.set(ErrorHandler.userMessage("Fallo la comprobacion inicial de MongoDB", ex));
             }
@@ -168,7 +170,7 @@ public class BookStoreSplash extends javax.swing.JFrame {
                 }
             }
         } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
+            LOGGER.log(Level.SEVERE, null, ex);
         }
 
         java.awt.EventQueue.invokeLater(() -> new BookStoreSplash().setVisible(true));

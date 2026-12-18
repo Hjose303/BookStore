@@ -22,7 +22,6 @@ public final class ReportFormat {
 
     private static final DateTimeFormatter PERIOD_FORMAT = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
-    /** Texto del periodo del reporte: "Periodo: 01/12/2026 al 15/12/2026", "desde ...", "hasta ..." o todo el historial. */
     public static String period(LocalDate from, LocalDate to) {
         if (from != null && to != null && from.isAfter(to)) {
             LocalDate swap = from;

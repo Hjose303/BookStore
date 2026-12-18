@@ -20,7 +20,6 @@ import javax.swing.SwingWorker;
 import javax.swing.border.EmptyBorder;
 
 public final class FormLayout {
-
     private FormLayout() {
     }
 
@@ -74,7 +73,6 @@ public final class FormLayout {
     }
 
     public static final class Section {
-
         private final JPanel panel = new JPanel(new GridBagLayout());
         private int column;
         private int row = 1;

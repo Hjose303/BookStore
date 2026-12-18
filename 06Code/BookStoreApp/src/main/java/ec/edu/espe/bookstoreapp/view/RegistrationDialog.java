@@ -16,8 +16,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ExecutionException;
-import javax.swing.AbstractAction;
-import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JComponent;
@@ -29,7 +27,6 @@ import javax.swing.KeyStroke;
 import javax.swing.SwingUtilities;
 import javax.swing.SwingWorker;
 import javax.swing.border.EmptyBorder;
-
 
 public final class RegistrationDialog<T> extends JDialog {
     private final Registry<T> registry;
@@ -58,18 +55,12 @@ public final class RegistrationDialog<T> extends JDialog {
         setLocationRelativeTo(parent);
     }
 
-    
     public static <T> T show(Component parent, Registry<T> registry) {
         RegistrationDialog<T> dialog = new RegistrationDialog<>(parent, registry);
         dialog.setVisible(true);
         return dialog.created;
     }
 
-    /**
-     * Abre el formulario con los datos actuales del registro para modificarlo.
-     *
-     * @return true si los cambios se guardaron en la base de datos
-     */
     public static <T> boolean edit(Component parent, Registry<T> registry, int id) {
         Map<String, String> current;
         try {
