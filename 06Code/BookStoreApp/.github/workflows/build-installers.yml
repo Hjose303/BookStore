@@ -1,0 +1,45 @@
+name: Build installers (Linux y Mac)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      - name: Dependencias de empaquetado
+        run: sudo apt-get update && sudo apt-get install -y fakeroot dpkg-dev rpm
+      - name: Generar .deb
+        run: |
+          chmod +x packaging/build-linux.sh
+          TYPE=deb ./packaging/build-linux.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BookStoreApp-linux-deb
+          path: build/dist/*.deb
+
+  mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      - name: Generar .dmg
+        run: |
+          chmod +x packaging/build-mac.sh
+          ./packaging/build-mac.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BookStoreApp-mac-dmg
+          path: build/dist/*.dmg
