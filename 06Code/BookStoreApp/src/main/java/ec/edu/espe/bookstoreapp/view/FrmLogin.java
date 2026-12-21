@@ -5,7 +5,6 @@ import ec.edu.espe.bookstoreapp.controller.StartupController;
 import ec.edu.espe.bookstoreapp.model.Administrator;
 import java.util.logging.Logger;
 import javax.swing.JOptionPane;
-import javax.swing.SwingConstants;
 
 public class FrmLogin extends javax.swing.JFrame {
     private static final Logger LOGGER = Logger.getLogger(FrmLogin.class.getName());
@@ -43,18 +42,8 @@ public class FrmLogin extends javax.swing.JFrame {
         UiStyler.styleButton(btmLogin, BooklyTheme.ACCENT, 10, 25);
         btmLogin.setFont(BooklyTheme.font(java.awt.Font.BOLD, 14));
 
-        jPanel4.setBackground(BooklyTheme.PANEL);
-        jPanel4.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 5, 8, 5));
-
-        UiStyler.styleLabel(lblAskCreateAccount, java.awt.Font.PLAIN, 12, BooklyTheme.TEXT_SECONDARY);
-        lblAskCreateAccount.setHorizontalAlignment(SwingConstants.CENTER);
-
         jPanel5.setBackground(BooklyTheme.PANEL);
         jPanel5.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 10, 12, 10));
-
-        btmCreateAccount.setText("Crear cuenta");
-        UiStyler.styleButton(btmCreateAccount, BooklyTheme.NEUTRAL_BUTTON, 9, 15);
-        btmCreateAccount.setFont(BooklyTheme.font(java.awt.Font.BOLD, 12));
 
         UiStyler.styleButton(btmCancel, BooklyTheme.NEUTRAL_BUTTON, 9, 15);
         btmCancel.setFont(BooklyTheme.font(java.awt.Font.PLAIN, 12));
@@ -75,10 +64,7 @@ public class FrmLogin extends javax.swing.JFrame {
         pwdPassword = new javax.swing.JPasswordField();
         jPanel3 = new javax.swing.JPanel();
         btmLogin = new javax.swing.JButton();
-        jPanel4 = new javax.swing.JPanel();
-        lblAskCreateAccount = new javax.swing.JLabel();
         jPanel5 = new javax.swing.JPanel();
-        btmCreateAccount = new javax.swing.JButton();
         btmCancel = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -154,27 +140,6 @@ public class FrmLogin extends javax.swing.JFrame {
                 .addContainerGap(18, Short.MAX_VALUE))
         );
 
-        lblAskCreateAccount.setText("¿No tienes cuenta?");
-
-        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
-        jPanel4.setLayout(jPanel4Layout);
-        jPanel4Layout.setHorizontalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(lblAskCreateAccount)
-                .addContainerGap())
-        );
-        jPanel4Layout.setVerticalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel4Layout.createSequentialGroup()
-                .addComponent(lblAskCreateAccount)
-                .addContainerGap(8, Short.MAX_VALUE))
-        );
-
-        btmCreateAccount.setText("Crear cuenta");
-        btmCreateAccount.addActionListener(this::btmCreateAccountActionPerformed);
-
         btmCancel.setText("Salir");
         btmCancel.addActionListener(this::btmCancelActionPerformed);
 
@@ -185,15 +150,12 @@ public class FrmLogin extends javax.swing.JFrame {
             .addGroup(jPanel5Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(btmCancel)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(btmCreateAccount)
-                .addGap(39, 39, 39))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel5Layout.setVerticalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel5Layout.createSequentialGroup()
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btmCreateAccount)
                     .addComponent(btmCancel))
                 .addGap(0, 0, Short.MAX_VALUE))
         );
@@ -202,7 +164,6 @@ public class FrmLogin extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
                 .addGap(0, 0, 0)
@@ -222,8 +183,6 @@ public class FrmLogin extends javax.swing.JFrame {
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, 0)
                 .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, 0)
-                .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, 0)
                 .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
@@ -266,12 +225,12 @@ public class FrmLogin extends javax.swing.JFrame {
                 setBusy(false, "Ingresar");
                 try {
                     if (get()) {
-                        LOGGER.info("Inicio de sesion: " + userName);
+                        LOGGER.info(() -> "Inicio de sesion: " + userName);
                         Administrator session = authController.getCurrentAdmin();
                         new FrmMenu(session.getUsername()).setVisible(true);
                         FrmLogin.this.dispose();
                     } else {
-                        LOGGER.info("Credenciales incorrectas para el usuario: " + userName);
+                        LOGGER.info(() -> "Credenciales incorrectas para el usuario: " + userName);
                         JOptionPane.showMessageDialog(rootPane, "Usuario o contraseña incorrectos.",
                                 "Iniciar sesión", JOptionPane.WARNING_MESSAGE);
                         pwdPassword.setText("");
@@ -288,30 +247,21 @@ public class FrmLogin extends javax.swing.JFrame {
 
     private void setBusy(boolean busy, String buttonText) {
         btmLogin.setEnabled(!busy);
-        btmCreateAccount.setEnabled(!busy);
         txtUserName.setEnabled(!busy);
         pwdPassword.setEnabled(!busy);
         btmLogin.setText(buttonText);
         setCursor(busy ? java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.WAIT_CURSOR) : null);
     }
 
-    private void btmCreateAccountActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btmCreateAccountActionPerformed
-        FrmCreateAccount frmCreateAccount = new FrmCreateAccount();
-        frmCreateAccount.setVisible(true);
-    }//GEN-LAST:event_btmCreateAccountActionPerformed
-
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btmCancel;
-    private javax.swing.JButton btmCreateAccount;
     private javax.swing.JButton btmLogin;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
-    private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
-    private javax.swing.JLabel lblAskCreateAccount;
     private javax.swing.JLabel lblRegister;
     private javax.swing.JPasswordField pwdPassword;
     private javax.swing.JTextField txtUserName;

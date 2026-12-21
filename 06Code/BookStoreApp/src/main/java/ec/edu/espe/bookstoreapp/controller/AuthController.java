@@ -1,17 +1,13 @@
 package ec.edu.espe.bookstoreapp.controller;
 
-import ec.edu.espe.bookstoreapp.exception.InvalidValueException;
 import ec.edu.espe.bookstoreapp.model.Administrator;
 import ec.edu.espe.bookstoreapp.model.AdministratorMongoPersistence;
 import ec.edu.espe.bookstoreapp.model.StorageErrors;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import java.util.regex.Pattern;
 
 public class AuthController {
     private static final Logger LOGGER = Logger.getLogger(AuthController.class.getName());
-    private static final Pattern USER_NAME = Pattern.compile("^[A-Za-z0-9._-]{3,30}$");
-    private static final int MIN_PASSWORD = 6;
     private static final int MAX_ATTEMPTS = 3;
 
     private Administrator currentAdmin;
@@ -32,6 +28,7 @@ public class AuthController {
         RuntimeException last = null;
         for (int attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
             try {
+                UserController.ensureDefaultAdministrator();
                 return authenticate(userName, password);
             } catch (RuntimeException ex) {
                 if (!StorageErrors.isConnectionFailure(ex)) {
@@ -82,24 +79,6 @@ public class AuthController {
         }
         this.currentAdmin = administrator;
         return true;
-    }
-
-    public boolean register(String userName, String password, String confirmPassword)
-            throws InvalidValueException {
-        String user = userName == null ? "" : userName.trim();
-        if (user.isEmpty() || password == null || password.isEmpty()) {
-            throw new InvalidValueException("Ingresa usuario y contraseña.");
-        }
-        if (!USER_NAME.matcher(user).matches()) {
-            throw new InvalidValueException("Usuario: 3 a 30 caracteres, sin espacios (letras, números, . _ -).");
-        }
-        if (password.length() < MIN_PASSWORD) {
-            throw new InvalidValueException("La contraseña debe tener al menos " + MIN_PASSWORD + " caracteres.");
-        }
-        if (!password.equals(confirmPassword)) {
-            throw new InvalidValueException("Las contraseñas no coinciden.");
-        }
-        return AdministratorMongoPersistence.saveAdministrator(new Administrator(user, PasswordHasher.hash(password)));
     }
 
     public void logout() {

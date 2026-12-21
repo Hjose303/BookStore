@@ -15,7 +15,7 @@ import static ec.edu.espe.bookstoreapp.model.ReportFormat.fit;
 import static ec.edu.espe.bookstoreapp.model.ReportFormat.money;
 
 public class InvoicePdfPersistence {
-    private static final Path INVOICE_DIRECTORY = Path.of("invoices");
+    private static final Path INVOICE_DIRECTORY = AppPaths.dir("invoices");
 
     private static final float MARGIN = 50f;
     private static final float LINE = 16f;

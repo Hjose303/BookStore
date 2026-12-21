@@ -7,7 +7,7 @@ import java.util.List;
 import org.apache.commons.csv.CSVPrinter;
 
 public class PurchaseCsvPersistence {
-    private static final Path REPORT_DIRECTORY = Path.of("reports");
+    private static final Path REPORT_DIRECTORY = AppPaths.dir("reports");
 
     public static Path generatePurchaseReport(List<Purchase> purchases) throws IOException {
         return generatePurchaseReport(purchases, null, null);

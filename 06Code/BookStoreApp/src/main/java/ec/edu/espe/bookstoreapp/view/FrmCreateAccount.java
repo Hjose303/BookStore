@@ -1,14 +1,15 @@
 package ec.edu.espe.bookstoreapp.view;
 
-import ec.edu.espe.bookstoreapp.controller.AuthController;
+import ec.edu.espe.bookstoreapp.controller.UserController;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JOptionPane;
 
 public class FrmCreateAccount extends javax.swing.JFrame {
+
     private static final Logger LOGGER = Logger.getLogger(FrmCreateAccount.class.getName());
 
-    private final AuthController authController = new AuthController();
+    
 
     public FrmCreateAccount() {
         initComponents();
@@ -169,17 +170,14 @@ public class FrmCreateAccount extends javax.swing.JFrame {
         String confirmPassword = new String(pwdConfirmPassword.getPassword());
 
         FormLayout.runInBackground(getContentPane(), btmCreateAccount, "Creando...", "No se pudo crear la cuenta",
-                () -> authController.register(userName, password, confirmPassword),
+                () -> {
+                    UserController.create(userName, password, confirmPassword);
+                    return Boolean.TRUE;
+                },
                 created -> {
-                    if (created) {
-                        JOptionPane.showMessageDialog(rootPane, "Cuenta creada. Ya puedes ingresar.", "Crear cuenta",
-                                JOptionPane.INFORMATION_MESSAGE);
-                        dispose();
-                    } else {
-                        JOptionPane.showMessageDialog(rootPane, "Ese usuario ya existe. Elige otro.", "Crear cuenta",
-                                JOptionPane.WARNING_MESSAGE);
-                        txtUserName.requestFocusInWindow();
-                    }
+                    JOptionPane.showMessageDialog(rootPane, "Usuario creado correctamente.", "Crear cuenta",
+                            JOptionPane.INFORMATION_MESSAGE);
+                    dispose();
                 });
     }//GEN-LAST:event_btmCreateAccountActionPerformed
 

@@ -5,7 +5,7 @@ import java.nio.file.Path;
 import org.apache.commons.csv.CSVPrinter;
 
 public class InvoiceCsvPersistence {
-    private static final Path INVOICE_DIRECTORY = Path.of("invoices");
+    private static final Path INVOICE_DIRECTORY = AppPaths.dir("invoices");
 
     public static Path generateInvoice(Sale sale) throws IOException {
         if (sale == null) {

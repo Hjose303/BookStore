@@ -1,5 +1,6 @@
 package ec.edu.espe.bookstoreapp.view;
 
+import ec.edu.espe.bookstoreapp.model.AppPaths;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -12,7 +13,7 @@ import javax.swing.SwingUtilities;
 
 public final class AppLog {
     private static final Logger LOGGER = Logger.getLogger(AppLog.class.getName());
-    private static final Path DIRECTORY = Path.of("logs");
+    private static final Path DIRECTORY = AppPaths.dir("logs");
     private static boolean initialized;
 
     private AppLog() {

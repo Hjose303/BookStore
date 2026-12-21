@@ -21,7 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class JsonPersistence {
-    private static final Path DATA_DIRECTORY = Path.of("data");
+    private static final Path DATA_DIRECTORY = AppPaths.dir("data");
 
     private static final Gson GSON = new GsonBuilder()
             .setPrettyPrinting()

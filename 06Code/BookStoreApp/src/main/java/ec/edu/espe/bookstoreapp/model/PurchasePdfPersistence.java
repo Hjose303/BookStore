@@ -15,7 +15,7 @@ import static ec.edu.espe.bookstoreapp.model.ReportFormat.fit;
 import static ec.edu.espe.bookstoreapp.model.ReportFormat.money;
 
 public class PurchasePdfPersistence {
-    private static final Path REPORT_DIRECTORY = Path.of("reports");
+    private static final Path REPORT_DIRECTORY = AppPaths.dir("reports");
     private static final float[] COL_X = {40f, 95f, 145f, 380f, 425f, 495f, 565f, 710f};
     private static final String TITLE = "REPORTE DE COMPRAS - ADQUISICIONES";
     private static final String[] HEADERS = {

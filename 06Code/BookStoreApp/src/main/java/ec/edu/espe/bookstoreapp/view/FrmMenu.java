@@ -142,6 +142,10 @@ public class FrmMenu extends javax.swing.JFrame {
         reports.addButton("▤", "Reporte de ventas (PDF)", this::exportSalesReportPdf);
         addSection(sidebar, reports);
 
+        SidebarSection administration = new SidebarSection("ADMINISTRACIÓN", false);
+        administration.addButton("♙", "Usuarios del sistema", () -> showPanel(new PnlUsers(userName)));
+        addSection(sidebar, administration);
+
         sidebar.add(javax.swing.Box.createVerticalGlue());
 
         SidebarParts.addSeparator(sidebar);
